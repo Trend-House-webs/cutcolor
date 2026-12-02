@@ -14,6 +14,7 @@ interface PageConfig {
   description: string;
   canonical: string;
   expectedH1: string;
+  isArticle?: boolean;
   breadcrumb?: { name: string; url: string }[];
 }
 
@@ -21,18 +22,21 @@ const PAGES: PageConfig[] = [
   {
     path: '/',
     view: 'home',
-    title: 'Free AI Background Remover & Color Changer — CutColor',
-    description: 'Remove image backgrounds online for free with CutColor, download a transparent PNG, or add a solid-color background. No account or watermark required.',
+    title: 'CutColor – Free Background Remover & BG Color Changer Online',
+    description:
+      'Remove image backgrounds and change photo background colors online for free. Fast browser-based image cutout and transparent PNG maker—no signup or watermark.',
     canonical: `${SITE_ORIGIN}/`,
-    expectedH1: 'Free AI Background Remover',
+    expectedH1: 'Free Background Remover',
   },
   {
     path: '/how-it-works',
     view: 'how-it-works',
-    title: 'How CutColor Works — In-Browser WebAssembly Background Removal Pipeline',
-    description: 'Explore how CutColor runs neural segmentation (isnet_fp16) in browser memory via WebAssembly, preserves untouched original RGB pixels, and keeps photos on your device.',
+    title: 'How CutColor Works — Browser-Based Background Remover & Client-Side Pipeline',
+    description:
+      'Explore how CutColor runs as a private browser-based background remover using ONNX Runtime WebAssembly (isnet_fp16) with zero server photo uploads.',
     canonical: `${SITE_ORIGIN}/how-it-works`,
     expectedH1: 'How CutColor Works: In-Browser Background Removal Pipeline',
+    isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
       { name: 'How It Works', url: `${SITE_ORIGIN}/how-it-works` },
@@ -42,7 +46,8 @@ const PAGES: PageConfig[] = [
     path: '/about',
     view: 'about',
     title: 'About CutColor — Client-Side Background Removal Architecture',
-    description: "Explore CutColor's client-side architecture using ONNX Runtime, WebAssembly, and HTML5 Canvas for fast, private in-browser background removal.",
+    description:
+      "Explore CutColor's client-side architecture using ONNX Runtime, WebAssembly, and HTML5 Canvas for fast, private in-browser background removal.",
     canonical: `${SITE_ORIGIN}/about`,
     expectedH1: 'About CutColor',
     breadcrumb: [
@@ -54,7 +59,8 @@ const PAGES: PageConfig[] = [
     path: '/contact',
     view: 'contact',
     title: 'Contact & Feedback — CutColor Support & Bug Reports',
-    description: 'Submit feedback, feature ideas, edge-case reports, or bug notifications to the CutColor team.',
+    description:
+      'Submit feedback, feature ideas, edge-case reports, or bug notifications to the CutColor team.',
     canonical: `${SITE_ORIGIN}/contact`,
     expectedH1: 'Contact &amp; Feedback',
     breadcrumb: [
@@ -66,7 +72,8 @@ const PAGES: PageConfig[] = [
     path: '/privacy',
     view: 'privacy',
     title: 'Privacy Policy — CutColor Local Processing & Cookie Disclosures',
-    description: 'Learn how CutColor processes images locally in browser memory via WebAssembly without uploading photos, and review Google AdSense cookie disclosures.',
+    description:
+      'Learn how CutColor processes images locally in browser memory via WebAssembly without uploading photos, and review Google AdSense cookie disclosures.',
     canonical: `${SITE_ORIGIN}/privacy`,
     expectedH1: 'CutColor Privacy Policy',
     breadcrumb: [
@@ -77,8 +84,9 @@ const PAGES: PageConfig[] = [
   {
     path: '/terms',
     view: 'terms',
-    title: 'Terms of Use — CutColor AI Background Remover',
-    description: "Terms of use, open-source AGPLv3 attribution, and acceptable use guidelines for CutColor's free client-side image editing application.",
+    title: 'Terms of Use — CutColor Background Remover & BG Color Changer',
+    description:
+      "Terms of use, open-source AGPLv3 attribution, and acceptable use guidelines for CutColor's free client-side image editing application.",
     canonical: `${SITE_ORIGIN}/terms`,
     expectedH1: 'CutColor Terms of Use',
     breadcrumb: [
@@ -89,10 +97,12 @@ const PAGES: PageConfig[] = [
   {
     path: '/how-to-make-a-background-transparent',
     view: 'transparent-png-guide',
-    title: 'How to Make an Image Background Transparent (32-Bit RGBA PNG Guide) — CutColor',
-    description: 'Learn how 32-bit RGBA alpha transparency works, why JPEG files flatten transparent backgrounds to white, and how to verify cutout transparency after export.',
+    title: 'Transparent PNG Maker Guide: Make Background Transparent Free — CutColor',
+    description:
+      'Learn how to make an image background transparent free, preserve 32-bit RGBA transparent PNG alpha channel data, and export clean full-resolution PNG cutouts.',
     canonical: `${SITE_ORIGIN}/how-to-make-a-background-transparent`,
-    expectedH1: 'How to Make an Image Background Transparent',
+    expectedH1: 'How to Make an Image Background Transparent Free (32-Bit PNG Maker Guide)',
+    isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
       { name: 'How It Works', url: `${SITE_ORIGIN}/how-it-works` },
@@ -102,27 +112,37 @@ const PAGES: PageConfig[] = [
   {
     path: '/white-background-for-product-photos',
     view: 'white-background-guide',
-    title: 'Make Product Photo Backgrounds White (#FFFFFF) Online — CutColor',
-    description: 'Place single product photos on a pure white (#FFFFFF) background in your browser. Includes product lighting tips and honest tool scope (no batch or auto-crop).',
+    title: 'Add White Background to Product Photos Online (#FFFFFF White BG Maker) — CutColor',
+    description:
+      'Use CutColor as a product bg remover and white bg maker to add a pure white (#FFFFFF) background to ecommerce photo cutouts or ID portraits in your browser.',
     canonical: `${SITE_ORIGIN}/white-background-for-product-photos`,
-    expectedH1: 'Make Product Photo Backgrounds White Online',
+    expectedH1: 'Add a White Background to Product Photos Online (#FFFFFF White BG Maker)',
+    isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
       { name: 'How It Works', url: `${SITE_ORIGIN}/how-it-works` },
-      { name: 'White Background for Product Photos', url: `${SITE_ORIGIN}/white-background-for-product-photos` },
+      {
+        name: 'White Background for Product Photos',
+        url: `${SITE_ORIGIN}/white-background-for-product-photos`,
+      },
     ],
   },
   {
     path: '/change-photo-background-color',
     view: 'change-color-guide',
-    title: 'Change a Photo Background Color Online (17 Presets & Custom HEX) — CutColor',
-    description: 'Replace image backgrounds with 17 studio solid color presets or custom #RRGGBB HEX codes in your browser, with color-contrast tips for headshots and avatars.',
+    title: 'BG Color Changer Guide: Cut Out Image & Add Solid Color Background — CutColor',
+    description:
+      'Cut out an image and add a solid color background online. Use 17 studio presets or custom HEX codes for profile pic backgrounds, DP cutouts, and portraits.',
     canonical: `${SITE_ORIGIN}/change-photo-background-color`,
-    expectedH1: 'Change a Photo Background Color Online',
+    expectedH1: 'Change a Photo Background Color Online (BG Color Changer &amp; HEX Guide)',
+    isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
       { name: 'How It Works', url: `${SITE_ORIGIN}/how-it-works` },
-      { name: 'Change Photo Background Color', url: `${SITE_ORIGIN}/change-photo-background-color` },
+      {
+        name: 'Change Photo Background Color',
+        url: `${SITE_ORIGIN}/change-photo-background-color`,
+      },
     ],
   },
 ];
@@ -214,26 +234,63 @@ async function prerenderAllPages() {
     );
     pageHtml = pageHtml.replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"/i,
-      `<meta name="twitter:description" content="${page.description}"`
+      `<meta property="twitter:description" content="${page.description}"`.replace('property="twitter:description"', 'name="twitter:description"')
     );
     pageHtml = pageHtml.replace(
       /<meta\s+name="twitter:url"\s+content="[^"]*"/i,
       `<meta name="twitter:url" content="${page.canonical}"`
     );
 
-    // 6. Schema.org Structured Data: Inject BreadcrumbList for supporting pages
+    // 6. Schema.org Structured Data: Inject BreadcrumbList (and Article for guide pages)
     if (page.breadcrumb && page.breadcrumb.length > 0) {
-      const breadcrumbSchema = {
-        '@context': 'https://schema.org',
+      const breadcrumbNode = {
         '@type': 'BreadcrumbList',
-        'itemListElement': page.breadcrumb.map((item, idx) => ({
+        itemListElement: page.breadcrumb.map((item, idx) => ({
           '@type': 'ListItem',
-          'position': idx + 1,
-          'name': item.name,
-          'item': item.url,
+          position: idx + 1,
+          name: item.name,
+          item: item.url,
         })),
       };
-      const jsonLdString = JSON.stringify(breadcrumbSchema, null, 2);
+
+      const structuredDataPayload = page.isArticle
+        ? {
+            '@context': 'https://schema.org',
+            '@graph': [
+              breadcrumbNode,
+              {
+                '@type': 'Article',
+                headline: page.title,
+                description: page.description,
+                mainEntityOfPage: {
+                  '@type': 'WebPage',
+                  '@id': page.canonical,
+                },
+                author: {
+                  '@type': 'Organization',
+                  name: 'CutColor',
+                  url: `${SITE_ORIGIN}/`,
+                },
+                publisher: {
+                  '@type': 'Organization',
+                  name: 'CutColor',
+                  url: `${SITE_ORIGIN}/`,
+                  logo: {
+                    '@type': 'ImageObject',
+                    url: `${SITE_ORIGIN}/favicon.svg`,
+                  },
+                },
+                datePublished: '2026-03-01',
+                dateModified: '2026-03-31',
+              },
+            ],
+          }
+        : {
+            '@context': 'https://schema.org',
+            ...breadcrumbNode,
+          };
+
+      const jsonLdString = JSON.stringify(structuredDataPayload, null, 2);
       pageHtml = pageHtml.replace(
         /<script type="application\/ld\+json">[\s\S]*?<\/script>/i,
         `<script type="application/ld+json">\n${jsonLdString}\n    </script>`

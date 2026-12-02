@@ -56,17 +56,16 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
             </nav>
 
             <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
-              Single-Item Product Photography Guide
+              Single-Item Product &amp; White Backdrop Guide
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-              Make Product Photo Backgrounds White Online
+              Add a White Background to Product Photos Online (#FFFFFF White BG Maker)
             </h1>
             <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
-              Learn how to photograph and isolate single products onto a pure white (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[14px] font-mono">#FFFFFF</code>) background in your browser, prevent white-on-white edge bleed, and understand CutColor&apos;s exact capabilities and boundaries.
+              Learn how to use a browser-based product bg remover and white bg maker to add a white background (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[14px] font-mono">#FFFFFF</code>) to an ecommerce photo cutout, or change a passport photo background color to white online while understanding CutColor&apos;s exact boundaries.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
                 Pure White (#FFFFFF / RGB 255, 255, 255)
               </span>
               <span>•</span>
@@ -83,10 +82,10 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                 <div>
                   <h2 className="text-[20px] font-headline font-bold text-[#111827]">
-                    Original Desk Shot vs. Pure White (#FFFFFF) Composite
+                    Ecommerce Photo Cutout: Desk Shot vs. Pure White (#FFFFFF) Composite
                   </h2>
                   <p className="text-[13px] text-[#6B7280]">
-                    Real output from CutColor&apos;s in-browser <code className="font-mono text-[12px]">isnet_fp16</code> model composited over solid <code className="font-mono text-[12px]">#FFFFFF</code>.
+                    Real output from CutColor&apos;s in-browser <code className="font-mono text-[12px]">isnet_fp16</code> product bg remover composited over solid <code className="font-mono text-[12px]">#FFFFFF</code>.
                   </p>
                 </div>
                 <span className="text-[12px] font-mono bg-white px-3 py-1 rounded-lg border border-[#E5E7EB] text-[#111827] self-start sm:self-auto">
@@ -120,7 +119,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
                   >
                     <img
                       src="/assets/samples/headphones_transparent.png"
-                      alt="Product cutout composited on pure white #FFFFFF background"
+                      alt="Ecommerce photo cutout composited on pure white #FFFFFF background"
                       width={600}
                       height={448}
                       loading="lazy"
@@ -139,10 +138,10 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
             {/* 2. Lighting & Shooting Setup for Clean Product Edges */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Photography &amp; Lighting Tips for Clean White Cutouts
+                Photography &amp; Lighting Tips to Add a White Background Cleanly
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                Even a physical white poster board or lightbox usually photographs as off-white or light gray (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#E5E7EB</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#F3F4F6</code>) because of camera exposure metering. Removing the background and filling the canvas with <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#FFFFFF</code> guarantees uniform digital white, provided the source photo has clear edge contrast:
+                Even a physical white poster board or lightbox usually photographs as off-white or light gray (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#E5E7EB</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#F3F4F6</code>) because of camera exposure metering. Using a digital white bg maker to fill the canvas with <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#FFFFFF</code> ensures uniform digital white, provided the source photo has clear edge contrast:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-[13px]">
@@ -183,11 +182,11 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
               <div className="flex items-center gap-2">
                 <span className="material-symbols-outlined text-[22px] text-amber-700">info</span>
                 <h2 className="text-[19px] font-headline font-bold text-amber-950">
-                  Real Tool Limits for Product Photography (Read Before Starting)
+                  Real Tool Limits for Product &amp; ID Photos (Read Before Starting)
                 </h2>
               </div>
               <p className="text-[14px] text-amber-950 leading-relaxed">
-                CutColor is a lightweight, single-image background remover and solid-color compositor. It does <strong>not</strong> certify or guarantee compliance with specific third-party marketplace rules. Please keep these exact technical boundaries in mind:
+                CutColor is a lightweight, single-image background remover and solid-color compositor. Whether you want to add a white background to a store item or change a passport photo background color to white online for a general badge or profile portrait, please note that CutColor does <strong>not</strong> certify or guarantee compliance with official government ID or third-party marketplace rules:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">

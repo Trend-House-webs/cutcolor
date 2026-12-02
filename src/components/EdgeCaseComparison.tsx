@@ -4,50 +4,57 @@ interface ComparisonSample {
   id: string;
   title: string;
   category: string;
-  qualityTier: 'High Accuracy' | 'Moderate / Edge Case';
+  qualityTier: 'High Accuracy' | 'Edge-Case Review';
   originalUrl: string;
   cutoutUrl: string;
-  solidBgHex: string;
-  solidBgName: string;
+  beforeAlt: string;
+  afterAlt: string;
+  afterBgStyle?: React.CSSProperties;
+  afterLabel: string;
   observation: string;
 }
 
 const COMPARISON_SAMPLES: ComparisonSample[] = [
   {
     id: 'product-hardware',
-    title: 'Hard-Edged Product Photography',
-    category: 'High-Contrast Studio Object',
+    title: 'High-Contrast Product Cutout',
+    category: 'Transparent PNG Maker Output',
     qualityTier: 'High Accuracy',
     originalUrl: '/assets/samples/headphones_original.jpg',
     cutoutUrl: '/assets/samples/headphones_transparent.png',
-    solidBgHex: '#FFFFFF',
-    solidBgName: 'White (#FFFFFF)',
+    beforeAlt: 'Original studio headphones product photo before background removal',
+    afterAlt: 'Before and after free background remover cutout on a product photo',
+    afterLabel: 'After (Transparent PNG)',
     observation:
-      'Defined physical edges and clear contrast between the product silhouette and background allow the in-browser model (isnet_fp16) to produce clean alpha boundaries.',
+      'Defined physical edges and clear contrast between the product silhouette and background allow the in-browser model (isnet_fp16) to produce clean 32-bit alpha boundaries.',
   },
   {
-    id: 'executive-portrait',
-    title: 'Studio & Office Headshot',
-    category: 'Distinct Subject Separation',
+    id: 'white-bg-example',
+    title: 'Pure White (#FFFFFF) Background Swap',
+    category: 'White Background Replacement',
     qualityTier: 'High Accuracy',
     originalUrl: '/assets/samples/male_portrait_headshot.jpg',
     cutoutUrl: '/assets/samples/male_portrait_cutout.png',
-    solidBgHex: '#1E3A8A',
-    solidBgName: 'Navy (#1E3A8A)',
+    beforeAlt: 'Original portrait photo before changing background to white',
+    afterAlt: 'Change photo background color to white online example',
+    afterBgStyle: { backgroundColor: '#FFFFFF' },
+    afterLabel: 'After (White #FFFFFF)',
     observation:
-      'Even lighting on shoulders and hair with depth separation from the background produces smooth alpha transitions (alpha values 8–248) suitable for solid backdrops.',
+      'Even lighting on shoulders and hair with depth separation from the background produces smooth alpha transitions (alpha values 8–248) when composited onto pure white (#FFFFFF).',
   },
   {
-    id: 'textured-hair-portrait',
-    title: 'Textured Hair & Complex Lighting',
-    category: 'Edge-Case Evaluation',
-    qualityTier: 'Moderate / Edge Case',
+    id: 'custom-hex-portrait',
+    title: 'Custom HEX Solid Color & Textured Hair',
+    category: 'Solid Color & Edge-Case Evaluation',
+    qualityTier: 'Edge-Case Review',
     originalUrl: '/assets/samples/casual_male_portrait.jpg',
     cutoutUrl: '/assets/samples/casual_male_cutout.png',
-    solidBgHex: '#F3F4F6',
-    solidBgName: 'Light Gray (#F3F4F6)',
+    beforeAlt: 'Original casual portrait with textured hair and complex lighting',
+    afterAlt: 'Solid color background changer custom HEX portrait cutout',
+    afterBgStyle: { backgroundColor: '#1E3A8A' },
+    afterLabel: 'After (Navy #1E3A8A)',
     observation:
-      'Fine outer hair strands and shadows sharing similar luminance with the original background can show slight edge softness when placed against high-contrast fills.',
+      'Fine outer hair strands and shadows sharing similar luminance with the original background can show slight edge softness when placed against high-contrast custom HEX fills.',
   },
 ];
 
@@ -55,19 +62,19 @@ export const EdgeCaseComparison: React.FC = () => {
   return (
     <section
       className="py-16 md:py-20 bg-[#F9FAFB] border-b border-[#E5E7EB]"
-      id="what-works-best"
+      id="real-results-and-limitations"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-12">
         {/* Section Header */}
         <div className="max-w-3xl">
-          <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
+          <p className="text-[12px] font-semibold text-[#4F46E5] tracking-wide mb-1.5">
             First-Hand Evidence &amp; Benchmarks
-          </span>
-          <h2 className="text-[26px] sm:text-[32px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-            Before &amp; After Showcase: What Works Best &amp; Known Limitations
+          </p>
+          <h2 className="text-[26px] sm:text-[34px] font-headline font-bold text-[#111827] tracking-tight text-balance">
+            Real Results, Difficult Edges &amp; Known Limitations
           </h2>
           <p className="text-[15px] text-[#4B5563] mt-2 leading-relaxed">
-            CutColor runs an open-source neural segmentation model (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[13px] font-mono">isnet_fp16</code>) locally in your browser at a 1024×1024 inference grid and maps the resulting alpha mask back onto your full-resolution RGB pixels. Here is how real outputs perform across different subject types.
+            CutColor runs an open-source neural segmentation model (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[13px] font-mono">isnet_fp16</code>) locally in your browser at a 1024×1024 inference grid and maps the resulting alpha mask back onto your full-resolution RGB pixels. Inspect how real cutouts perform across different image types.
           </p>
         </div>
 
@@ -76,7 +83,7 @@ export const EdgeCaseComparison: React.FC = () => {
           {COMPARISON_SAMPLES.map(sample => (
             <div
               key={sample.id}
-              className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-xs flex flex-col justify-between"
+              className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden flex flex-col justify-between"
             >
               <div>
                 {/* Card Header */}
@@ -88,7 +95,7 @@ export const EdgeCaseComparison: React.FC = () => {
                     <span className="text-[12px] text-[#6B7280]">{sample.category}</span>
                   </div>
                   <span
-                    className={`text-[11px] font-semibold px-2.5 py-1 rounded-full shrink-0 ${
+                    className={`text-[11px] font-semibold px-2.5 py-1 rounded-md shrink-0 ${
                       sample.qualityTier === 'High Accuracy'
                         ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
                         : 'bg-amber-50 text-amber-800 border border-amber-200'
@@ -104,11 +111,12 @@ export const EdgeCaseComparison: React.FC = () => {
                     <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg bg-[#F3F4F6]">
                       <img
                         src={sample.originalUrl}
-                        alt={`${sample.title} — original input photo`}
+                        alt={sample.beforeAlt}
                         width={600}
                         height={448}
                         loading="lazy"
                         decoding="async"
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
                     </div>
@@ -118,19 +126,25 @@ export const EdgeCaseComparison: React.FC = () => {
                   </div>
 
                   <div className="relative p-2">
-                    <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg checkerboard-pattern-sm">
+                    <div
+                      className={`aspect-[1200/896] w-full overflow-hidden rounded-lg border border-[#E5E7EB]/60 ${
+                        sample.afterBgStyle ? '' : 'checkerboard-pattern-sm'
+                      }`}
+                      style={sample.afterBgStyle}
+                    >
                       <img
                         src={sample.cutoutUrl}
-                        alt={`${sample.title} — transparent PNG cutout`}
+                        alt={sample.afterAlt}
                         width={600}
                         height={448}
                         loading="lazy"
                         decoding="async"
+                        referrerPolicy="no-referrer"
                         className="w-full h-full object-cover"
                       />
                     </div>
                     <span className="mt-1.5 block text-center text-[11px] font-medium text-[#4F46E5]">
-                      After (Alpha PNG)
+                      {sample.afterLabel}
                     </span>
                   </div>
                 </div>
@@ -144,50 +158,50 @@ export const EdgeCaseComparison: React.FC = () => {
           ))}
         </div>
 
-        {/* Structured Comparison: What Works Cleanly vs. Challenging Edge Cases */}
+        {/* Structured Comparison: What Works Best vs. Known Limitations */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* What Works Best */}
-          <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-xs space-y-3">
+          <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] space-y-3">
             <div className="flex items-center gap-2.5">
               <span className="material-symbols-outlined text-[20px] text-emerald-600">
                 check_circle
               </span>
               <h3 className="font-headline font-bold text-[17px] text-[#111827]">
-                What Works Cleanly
+                What Works Best
               </h3>
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#4B5563] list-disc pl-5 leading-relaxed">
               <li>
-                <strong>High-Contrast Studio Products:</strong> Footwear, electronics, packaged goods, bottles, and hard-edged items photographed against distinct backgrounds.
+                <strong>High-Contrast Products:</strong> Footwear, electronics, packaged goods, bottles, and hard-edged objects photographed against distinct backgrounds.
               </li>
               <li>
-                <strong>Portraits with Clear Foreground Separation:</strong> Headshots and upper-body portraits where lighting separates hair and shoulders from the wall or outdoor backdrop.
+                <strong>Portraits with Clear Subject-to-Background Separation:</strong> Headshots, profile pictures (DPs), and upper-body portraits where lighting separates hair and shoulders from the wall or backdrop.
               </li>
               <li>
-                <strong>Full Original RGB Fidelity:</strong> Because CutColor applies the alpha mask onto your untouched original RGB pixels, subject text, labels, and textures are not degraded or downscaled.
+                <strong>Full Original RGB Fidelity:</strong> Because CutColor applies the alpha mask onto your untouched original RGB pixels, subject text, labels, and textures are never downscaled or altered.
               </li>
             </ul>
           </div>
 
-          {/* Known Limitations & Edge Cases */}
-          <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] shadow-xs space-y-3">
+          {/* Known Limitations */}
+          <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] space-y-3">
             <div className="flex items-center gap-2.5">
               <span className="material-symbols-outlined text-[20px] text-amber-600">
                 report_problem
               </span>
               <h3 className="font-headline font-bold text-[17px] text-[#111827]">
-                Challenging Edge Cases &amp; Known Limitations
+                Known Limitations &amp; Difficult Edges
               </h3>
             </div>
             <ul className="space-y-2.5 text-[13px] text-[#4B5563] list-disc pl-5 leading-relaxed">
               <li>
-                <strong>Fine Stray Hair &amp; Fur:</strong> Individual flyaway hair strands or fuzzy pet fur against busy backgrounds may appear slightly softened due to the 1024×1024 inference mask resolution.
+                <strong>Single-Image Workflow Only:</strong> CutColor processes one photo at a time in your browser—no bulk/batch editing, no automatic marketplace cropping, and no synthetic drop shadows.
               </li>
               <li>
-                <strong>Semi-Transparent Glass, Mesh &amp; Veils:</strong> Clear glassware, plastic bottles, sheer lace, or bicycle spokes can retain partial background tint behind translucent areas.
+                <strong>Fine Stray Hair &amp; Semi-Transparent Glass:</strong> Individual flyaway hair strands, fuzzy fur, clear glassware, or sheer mesh may retain minor background tint or softness due to the 1024×1024 inference grid.
               </li>
               <li>
-                <strong>Low-Contrast Boundaries:</strong> A white shirt against a white wall or dark hair against deep shadows shares pixel luminance, which can cause minor edge clipping.
+                <strong>Low-Contrast Boundaries:</strong> Backgrounds closely matching the subject color (such as a white shirt against a white wall or dark hair against dark shadows) may need manual review.
               </li>
             </ul>
           </div>

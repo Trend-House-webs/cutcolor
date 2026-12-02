@@ -92,14 +92,31 @@ export default function App({ initialView }: AppProps = {}) {
     if (initialView) return initialView;
     if (typeof window !== 'undefined' && window.location) {
       const path = window.location.pathname.replace(/\/$/, '');
+      if (path === '' || path === '/index.html') return 'home';
       if (path === '/privacy') return 'privacy';
       if (path === '/terms') return 'terms';
       if (path === '/about') return 'about';
       if (path === '/contact') return 'contact';
       if (path === '/how-it-works') return 'how-it-works';
-      if (path === '/how-to-make-a-background-transparent') return 'transparent-png-guide';
-      if (path === '/white-background-for-product-photos') return 'white-background-guide';
-      if (path === '/change-photo-background-color') return 'change-color-guide';
+      if (
+        path === '/how-to-make-a-background-transparent' ||
+        path === '/guides/transparent-png'
+      ) {
+        return 'transparent-png-guide';
+      }
+      if (
+        path === '/white-background-for-product-photos' ||
+        path === '/guides/white-product-background'
+      ) {
+        return 'white-background-guide';
+      }
+      if (
+        path === '/change-photo-background-color' ||
+        path === '/guides/change-background-color'
+      ) {
+        return 'change-color-guide';
+      }
+      return 'not-found';
     }
     return 'home';
   };
@@ -395,6 +412,49 @@ export default function App({ initialView }: AppProps = {}) {
             />
           </React.Suspense>
         );
+      case 'not-found':
+        return (
+          <>
+            <Header
+              currentView={currentView}
+              onNavigateHome={navigateHome}
+              onTriggerUpload={handleTriggerUpload}
+              onOpenHelpModal={handleOpenHelpModal}
+            />
+            <main className="flex-1 flex items-center justify-center py-16 px-4 bg-[#F9FAFB]">
+              <div className="max-w-lg w-full bg-white p-8 rounded-2xl border border-[#E5E7EB] text-center space-y-5 shadow-xs">
+                <div className="inline-flex items-center justify-center px-3 py-1 rounded-md bg-indigo-50 border border-indigo-200 text-[#4F46E5] font-mono text-[13px] font-semibold">
+                  404 • Page Not Found
+                </div>
+                <h1 className="text-[28px] sm:text-[32px] font-headline font-bold text-[#111827]">
+                  We couldn&apos;t find that page
+                </h1>
+                <p className="text-[15px] text-[#4B5563] leading-relaxed">
+                  The URL you requested does not exist on CutColor. Return to our free browser-based background remover and BG color changer tool or browse our guides below.
+                </p>
+                <div className="flex flex-wrap items-center justify-center gap-3 pt-2">
+                  <a
+                    href="/"
+                    onClick={e => {
+                      e.preventDefault();
+                      navigateHome();
+                    }}
+                    className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[14px] font-semibold px-5 py-2.5 rounded-xl transition-colors"
+                  >
+                    Open Background Remover Tool
+                  </a>
+                  <a
+                    href="/how-it-works"
+                    className="bg-white hover:bg-[#F9FAFB] text-[#111827] border border-[#E5E7EB] text-[14px] font-semibold px-5 py-2.5 rounded-xl transition-colors"
+                  >
+                    How CutColor Works
+                  </a>
+                </div>
+              </div>
+            </main>
+            <Footer onOpenLegalModal={handleOpenLegalModal} onNavigateHome={navigateHome} />
+          </>
+        );
       default:
         return (
           <>
@@ -412,11 +472,11 @@ export default function App({ initialView }: AppProps = {}) {
                 fileInputRef={fileInputRef}
               />
 
-              <ShowcaseSection />
+              <HowItWorksSection />
 
               <EdgeCaseComparison />
 
-              <HowItWorksSection />
+              <ShowcaseSection />
 
               <UseCasesSection
                 onSelectUseCase={handleSelectUseCase}

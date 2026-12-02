@@ -81,21 +81,20 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
             </nav>
 
             <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
-              Solid Color Replacement &amp; HEX Palette Guide
+              Solid Color Background &amp; HEX Palette Guide
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-              Change a Photo Background Color Online
+              Change a Photo Background Color Online (BG Color Changer &amp; HEX Guide)
             </h1>
             <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
-              Explore how to replace a photo&apos;s background with any of CutColor&apos;s 17 solid color presets or a custom 6-digit HEX code (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[14px] font-mono">#RRGGBB</code>), and choose the right color contrast for portraits, avatars, and brand visuals.
+              Learn how to cut out an image and add a solid color background in your browser. Use CutColor as a fast photo color changer, DP background changer, profile pic bg editor, or casual passport bg changer with 17 studio presets and custom 6-digit HEX codes (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[14px] font-mono">#RRGGBB</code>).
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
                 17 Presets + Custom #RRGGBB
               </span>
               <span>•</span>
-              <span>Real-Time HTML5 Canvas Color Swapping</span>
+              <span>Real-Time HTML5 Canvas BG Color Changer</span>
             </div>
           </div>
         </section>
@@ -106,10 +105,10 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
             {/* 1. Visual Color-Swap Showcase */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Side-by-Side Solid Color Background Examples
+                Cut Out Image and Add Solid Color Background Examples
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                Once a photo is segmented once in browser memory, switching solid background colors happens instantaneously on the HTML5 2D Canvas without re-running the neural network:
+                Once a photo is segmented once in browser memory, switching solid background colors for a profile pic bg, badge headshot, or display picture happens instantaneously on the HTML5 2D Canvas without re-running the neural network:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">

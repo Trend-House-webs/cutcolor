@@ -93,11 +93,10 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
               How CutColor Works: In-Browser Background Removal Pipeline
             </h1>
             <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed">
-              An under-the-hood look at how CutColor executes neural image segmentation locally inside your browser using WebAssembly, preserves untouched original RGB pixels, and isolates your photos from external servers.
+              An under-the-hood look at how CutColor operates as a browser based background remover and private background remover with no upload—executing client-side image cutout inference locally via WebAssembly while preserving untouched original RGB pixels.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
+              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
                 ONNX Runtime WebAssembly
               </span>
               <span>•</span>
@@ -113,10 +112,10 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
             <div className="space-y-6">
               <div>
                 <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                  The 4-Stage Client-Side Processing Pipeline
+                  The 4-Stage Client-Side Image Cutout Pipeline
                 </h2>
                 <p className="text-[15px] text-[#4B5563] mt-1">
-                  Every image processed in CutColor passes through four deterministic stages inside your browser tab:
+                  Every photo processed in CutColor passes through four deterministic stages inside your browser tab without uploading files to an external processing server:
                 </p>
               </div>
 

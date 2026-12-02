@@ -60,6 +60,9 @@ function statusAndRoutingPlugin(): Plugin {
       '/how-to-make-a-background-transparent',
       '/white-background-for-product-photos',
       '/change-photo-background-color',
+      '/guides/transparent-png',
+      '/guides/white-product-background',
+      '/guides/change-background-color',
     ];
 
     if (
@@ -134,6 +137,9 @@ function statusAndRoutingPlugin(): Plugin {
       '/how-to-make-a-background-transparent',
       '/white-background-for-product-photos',
       '/change-photo-background-color',
+      '/guides/transparent-png',
+      '/guides/white-product-background',
+      '/guides/change-background-color',
     ];
 
     // In preview mode, serve prerendered clean routes

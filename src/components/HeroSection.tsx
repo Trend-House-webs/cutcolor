@@ -66,21 +66,18 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
         {/* Copy Anchor */}
-        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-12">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#F3F4F6] border border-[#E5E7EB] mb-4">
-            <span className="w-2 h-2 rounded-full bg-[#10B981]" />
-            <span className="text-[12px] font-mono text-[#4B5563] font-medium tracking-wide">
-              Browser-Direct AI Engine • 100% In-Memory
-            </span>
-          </div>
+        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
+          <p className="text-[12px] font-mono text-[#4B5563] font-medium tracking-wide mb-3">
+            Browser-Based Background Remover · Local In-Memory Processing · No Upload Queue
+          </p>
 
-          <h1 className="text-[32px] sm:text-[44px] md:text-[52px] font-headline font-extrabold text-[#111827] tracking-tight leading-[1.15] mb-4 text-balance">
-            Free AI Background Remover<br className="hidden sm:inline" />{' '}
-            <span className="text-[#4F46E5]">and Color Changer</span>
+          <h1 className="text-[32px] sm:text-[44px] md:text-[50px] font-headline font-extrabold text-[#111827] tracking-tight leading-[1.15] mb-4 text-balance">
+            Free Background Remover &amp; Instant{' '}
+            <span className="text-[#4F46E5]">BG Color Changer</span>
           </h1>
 
-          <p className="text-[15px] sm:text-[17px] text-[#6B7280] max-w-2xl mx-auto leading-relaxed">
-            Remove image backgrounds online for free, download a transparent PNG, or add a solid-color background. No account or watermark required.
+          <p className="text-[15px] sm:text-[17px] text-[#4B5563] max-w-2xl mx-auto leading-relaxed">
+            Cut out your image subject cleanly, create transparent PNGs, or swap photo backgrounds to pure white or any custom color in seconds—directly in your browser with no signup and no watermark.
           </p>
         </div>
 
@@ -116,11 +113,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               </div>
 
               <h2 className="font-headline font-semibold text-[18px] sm:text-[20px] text-[#111827] mb-1">
-                Upload Your Image
+                Upload Your Image to Remove BG
               </h2>
 
               <p className="text-[13px] sm:text-[14px] text-[#6B7280] mb-5 sm:mb-6">
-                Drag and drop your image here or click browse
+                Drag and drop your photo here, or click to browse from your device
               </p>
 
               <button
@@ -129,35 +126,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   e.stopPropagation();
                   fileInputRef.current?.click();
                 }}
-                className="inline-flex items-center gap-2 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white text-[13px] sm:text-[14px] font-medium px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xs transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
+                className="inline-flex items-center gap-2 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white text-[13px] sm:text-[14px] font-medium px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xs transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer whitespace-nowrap"
               >
                 <span className="material-symbols-outlined text-[18px] sm:text-[20px]">add_photo_alternate</span>
                 <span>Choose Image</span>
               </button>
 
-              {/* Metadata info */}
-              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-4 mt-5 sm:mt-6 text-[12px] text-[#6B7280]">
-                <span className="flex items-center gap-1 font-medium">
-                  <span className="material-symbols-outlined text-[16px] text-[#10B981]">check_circle</span>
-                  JPG, PNG, WebP
-                </span>
-                <span className="text-[#D1D5DB]">•</span>
-                <span className="flex items-center gap-1">
-                  <span className="material-symbols-outlined text-[16px] text-[#6B7280]">straighten</span>
-                  Max 10MB
-                </span>
-                <span className="text-[#D1D5DB]">•</span>
-                <span className="flex items-center gap-1 text-[#4F46E5] font-medium">
-                  <span className="material-symbols-outlined text-[16px]">bolt</span>
-                  Instant AI processing
-                </span>
+              {/* Supported Input & Output Formats Metadata */}
+              <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-3 mt-5 sm:mt-6 text-[12px] text-[#4B5563]">
+                <span><strong>Input:</strong> JPG, PNG, WebP (Max 10 MB)</span>
+                <span aria-hidden="true">·</span>
+                <span><strong>Output:</strong> Transparent PNG, Solid Color PNG/JPG</span>
+                <span aria-hidden="true">·</span>
+                <span className="text-[#4F46E5] font-medium">No Signup or Watermark</span>
               </div>
             </div>
 
             {/* Browser Security Tag */}
             <div className="mt-4 pt-3.5 border-t border-[#E5E7EB] flex items-center justify-center gap-2 text-[12px] text-[#6B7280] text-center">
               <span className="material-symbols-outlined text-[16px] text-[#10B981] shrink-0">shield</span>
-              <span>Images are processed locally in your browser memory via WebAssembly.</span>
+              <span>Free browser-based background remover — images are processed locally in your browser memory via WebAssembly.</span>
             </div>
           </div>
 

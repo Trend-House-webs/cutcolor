@@ -125,39 +125,87 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
           ))}
         </div>
 
-        {/* Informative Guide Links Banner */}
-        <div className="mt-10 p-5 rounded-xl bg-white border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
-          <div className="flex items-center gap-3">
-            <span className="material-symbols-outlined text-[#4F46E5] text-[24px] hidden sm:inline">menu_book</span>
-            <div>
-              <p className="text-[14px] font-medium text-[#111827]">
-                Looking for step-by-step walkthroughs and formatting advice?
-              </p>
-              <p className="text-[12px] text-[#6B7280]">
-                Explore our practical guides for transparent cutouts, e-commerce white backdrops, and solid color palettes.
-              </p>
-            </div>
+        {/* Section 4: H2 Explore Focused Guides (Strong internal linking with natural anchor text) */}
+        <div className="mt-16 pt-12 border-t border-[#E5E7EB]">
+          <div className="max-w-3xl mb-8">
+            <p className="text-[12px] font-semibold text-[#4F46E5] tracking-wide mb-1">
+              In-Depth Tutorials &amp; Technical Documentation
+            </p>
+            <h2 className="text-[24px] sm:text-[30px] font-headline font-bold text-[#111827] tracking-tight">
+              Explore Focused Guides
+            </h2>
+            <p className="text-[14px] sm:text-[15px] text-[#4B5563] mt-1.5 leading-relaxed">
+              Learn how to preserve 32-bit PNG transparency, prepare clean white product shots, choose solid background colors for profile pictures, or inspect our client-side WebAssembly pipeline.
+            </p>
           </div>
-          <div className="flex flex-wrap items-center justify-center gap-3 text-[13px] font-semibold">
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             <a
               href="/how-to-make-a-background-transparent"
-              className="text-[#4F46E5] hover:underline whitespace-nowrap"
+              className="p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#4F46E5] transition-all flex flex-col justify-between group"
             >
-              Transparent PNGs →
+              <div>
+                <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
+                  Transparent PNG Maker &amp; Alpha Channel Guide
+                </h3>
+                <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  How 32-bit RGBA alpha channels work, why JPG flattens transparency to white, and how to verify PNG cutouts.
+                </p>
+              </div>
+              <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
+                <span>Make Background Transparent Free →</span>
+              </span>
             </a>
-            <span className="text-[#D1D5DB] hidden sm:inline">|</span>
+
             <a
               href="/white-background-for-product-photos"
-              className="text-[#4F46E5] hover:underline whitespace-nowrap"
+              className="p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#4F46E5] transition-all flex flex-col justify-between group"
             >
-              White Product Photos →
+              <div>
+                <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
+                  White Background Maker for Product &amp; ID Photos
+                </h3>
+                <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  Lighting setup tips to prevent white-on-white bleed, applying pure #FFFFFF, and honest single-image tool limits.
+                </p>
+              </div>
+              <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
+                <span>Add White Background to Photos →</span>
+              </span>
             </a>
-            <span className="text-[#D1D5DB] hidden sm:inline">|</span>
+
             <a
               href="/change-photo-background-color"
-              className="text-[#4F46E5] hover:underline whitespace-nowrap"
+              className="p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#4F46E5] transition-all flex flex-col justify-between group"
             >
-              Change Color Guide →
+              <div>
+                <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
+                  Solid Color Background &amp; DP Color Changer Guide
+                </h3>
+                <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  Using 17 preset color swatches and custom #RRGGBB HEX codes for profile pictures (DPs), headshots, and banners.
+                </p>
+              </div>
+              <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
+                <span>Change Photo Background Color →</span>
+              </span>
+            </a>
+
+            <a
+              href="/how-it-works"
+              className="p-5 rounded-2xl bg-white border border-[#E5E7EB] hover:border-[#4F46E5] transition-all flex flex-col justify-between group"
+            >
+              <div>
+                <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
+                  How Our Browser-Based Background Remover Works
+                </h3>
+                <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  Inside the client-side WebAssembly segmentation pipeline, full-resolution RGB preservation, and local memory privacy.
+                </p>
+              </div>
+              <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
+                <span>Explore Client-Side Architecture →</span>
+              </span>
             </a>
           </div>
         </div>

@@ -27,6 +27,7 @@ export type ViewState =
   | 'how-it-works'
   | 'transparent-png-guide'
   | 'white-background-guide'
-  | 'change-color-guide';
+  | 'change-color-guide'
+  | 'not-found';
 
 export type ComparisonState = 'original' | 'cutout' | 'solid';
