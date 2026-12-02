@@ -49,13 +49,13 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegalModal, onNavigateHome
               href="/white-background-for-product-photos"
               className="text-[#6B7280] hover:text-[#4F46E5] hover:underline transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-xs cursor-pointer"
             >
-              White Background for Products
+              White Product Photo Guide
             </a>
             <a
               href="/change-photo-background-color"
               className="text-[#6B7280] hover:text-[#4F46E5] hover:underline transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-xs cursor-pointer"
             >
-              Change Background Color
+              Solid Color Background Guide
             </a>
           </div>
 
@@ -85,7 +85,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegalModal, onNavigateHome
                 href="/privacy"
                 className="text-[#6B7280] hover:text-[#4F46E5] hover:underline transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-xs cursor-pointer"
               >
-                Privacy
+                Privacy Policy
               </a>
               <a
                 href="/terms"
