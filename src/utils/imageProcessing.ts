@@ -483,7 +483,7 @@ export async function downloadCompositedImage({
   imageUrl,
   backgroundColor,
   format,
-  baseFilename = 'colorcut-image',
+  baseFilename = 'cutcolor-image',
   colorName = 'transparent',
 }: {
   imageUrl: string;

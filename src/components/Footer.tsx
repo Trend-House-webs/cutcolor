@@ -79,7 +79,7 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegalModal, onNavigateHome
                 href="/contact"
                 className="text-[#6B7280] hover:text-[#4F46E5] hover:underline transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-xs cursor-pointer"
               >
-                Contact
+                Contact &amp; Feedback
               </a>
               <a
                 href="/privacy"
@@ -93,13 +93,14 @@ export const Footer: React.FC<FooterProps> = ({ onOpenLegalModal, onNavigateHome
               >
                 Terms
               </a>
-              <button
-                type="button"
-                onClick={() => onOpenLegalModal('feedback')}
+              <a
+                href="https://github.com/Trend-House-webs/cutcolor"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="text-[#6B7280] hover:text-[#4F46E5] hover:underline transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] rounded-xs cursor-pointer"
               >
-                Feedback
-              </button>
+                GitHub
+              </a>
             </div>
           </div>
         </div>

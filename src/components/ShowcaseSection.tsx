@@ -145,9 +145,9 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
             <div className="h-72 sm:h-80 relative checkerboard-pattern flex items-center justify-center p-3">
               <img
                 src={cutoutImage}
-                alt="Flawless transparent cutout on checkerboard pattern"
+                alt="Transparent PNG cutout on checkerboard pattern"
                 width={600}
-                height={400}
+                height={448}
                 loading="lazy"
                 decoding="async"
                 referrerPolicy="no-referrer"

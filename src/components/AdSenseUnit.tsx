@@ -44,13 +44,13 @@ export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({ className = '' }) => {
   return (
     <aside
       aria-label="Advertisement"
-      className={`w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-12 my-8 overflow-hidden min-h-[90px] flex items-center justify-center ${className}`.trim()}
+      className={`w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-12 my-8 overflow-hidden min-h-[250px] sm:min-h-[120px] md:min-h-[100px] flex flex-col items-center justify-center bg-[#F9FAFB]/60 rounded-2xl border border-[#E5E7EB]/60 ${className}`.trim()}
     >
-      <div className="w-full">
+      <div className="w-full min-h-[250px] sm:min-h-[120px] md:min-h-[90px] flex items-center justify-center">
         <ins
           ref={insRef}
-          className="adsbygoogle"
-          style={{ display: 'block' }}
+          className="adsbygoogle w-full"
+          style={{ display: 'block', minHeight: '90px' }}
           data-ad-client="ca-pub-6848191601714172"
           data-ad-slot="6406217436"
           data-ad-format="auto"

@@ -16,7 +16,7 @@ export const HowItWorksSection: React.FC = () => {
       title: 'AI Background Removal',
       subtitle: 'In-browser neural segmentation',
       description:
-        'Our neural segmentation model runs in your browser memory via WebAssembly, isolating the subject and making the background transparent with sub-pixel edge accuracy without sending photos to a server.',
+        'Our neural segmentation model runs in your browser memory via WebAssembly, isolating the subject and creating a 32-bit alpha transparency mask without uploading your photos to a server.',
     },
     {
       num: 3,

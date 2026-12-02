@@ -23,33 +23,6 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
     setLegalModalOpen(true);
   };
 
-  const steps = [
-    {
-      num: '01',
-      title: 'Upload a Single Product Photograph',
-      description:
-        'Select any JPG, PNG, or WebP product photo up to 10 MB. For the cleanest cutout, photograph your item in balanced lighting with some visual contrast against the initial background.',
-    },
-    {
-      num: '02',
-      title: 'Automatic Neural Background Removal',
-      description:
-        'CutColor runs in-browser neural segmentation using the isnet_fp16 model via WebAssembly. It isolates the product edges, contours, and physical silhouette without transmitting your photo to an external cloud server.',
-    },
-    {
-      num: '03',
-      title: 'Select Pure White (#FFFFFF) Preset',
-      description:
-        'Click the "White" color swatch in CutColor\'s preset palette. The tool composites a pure #FFFFFF backdrop directly behind your transparent product cutout with pixel precision.',
-    },
-    {
-      num: '04',
-      title: 'Inspect Edge Quality and Export',
-      description:
-        'Review the product edges against the pure white canvas to ensure clean separation. When satisfied, download a high-resolution solid-color JPG for web catalogs or a transparent PNG for flexible design overlays.',
-    },
-  ];
-
   return (
     <div className="min-h-screen bg-white flex flex-col font-sans">
       <Header
@@ -64,7 +37,14 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
         <section className="bg-[#F9FAFB] border-b border-[#E5E7EB] py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#6B7280] mb-4">
-              <a href="/" onClick={(e) => { e.preventDefault(); onNavigateHome(); }} className="hover:text-[#4F46E5] transition-colors">
+              <a
+                href="/"
+                onClick={e => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }}
+                className="hover:text-[#4F46E5] transition-colors"
+              >
                 Home
               </a>
               <span>/</span>
@@ -76,21 +56,21 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
             </nav>
 
             <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
-              E-Commerce Image Guide
+              Single-Item Product Photography Guide
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
               Make Product Photo Backgrounds White Online
             </h1>
-            <p className="text-[16px] text-[#6B7280] mt-3 leading-relaxed max-w-3xl">
-              Remove a product photo's background and give it a solid white background with CutColor's browser-based image tool. Perfect for online store listings, catalog shots, and clean marketplace presentations.
+            <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
+              Learn how to photograph and isolate single products onto a pure white (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[14px] font-mono">#FFFFFF</code>) background in your browser, prevent white-on-white edge bleed, and understand CutColor&apos;s exact capabilities and boundaries.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
               <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
-                Pure White (#FFFFFF)
+                Pure White (#FFFFFF / RGB 255, 255, 255)
               </span>
               <span>•</span>
-              <span>Single-Item Workflow • 100% Free &amp; Private</span>
+              <span>Single-Item Editor • No Batch or Auto-Crop</span>
             </div>
           </div>
         </section>
@@ -98,180 +78,185 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
         {/* Content Body */}
         <section className="py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 space-y-12">
-            
-            {/* Direct Answer Summary */}
-            <div className="p-6 sm:p-8 bg-[#F9FAFB] rounded-2xl border border-[#E5E7EB]">
-              <h2 className="text-[20px] font-headline font-bold text-[#111827] mb-2">
-                How to Change a Photo Background to White Online
-              </h2>
-              <p className="text-[15px] text-[#4B5563] leading-relaxed mb-4">
-                To create a white background for product photos with CutColor:
-              </p>
-              <ol className="list-decimal pl-5 space-y-2 text-[14px] text-[#374151]">
-                <li><strong>Upload your product photo:</strong> Select your single product image (JPG, PNG, or WebP up to 10 MB).</li>
-                <li><strong>In-browser background removal:</strong> CutColor isolates the product silhouette locally in your device's memory.</li>
-                <li><strong>Select White (#FFFFFF):</strong> Choose the White swatch from the 17 color presets.</li>
-                <li><strong>Export full resolution:</strong> Download the clean solid-color JPG or keep a transparent PNG copy for future edits.</li>
-              </ol>
+            {/* 1. Visual Demonstration of Pure White (#FFFFFF) Product Cutout */}
+            <div className="bg-[#F9FAFB] p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] space-y-5">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div>
+                  <h2 className="text-[20px] font-headline font-bold text-[#111827]">
+                    Original Desk Shot vs. Pure White (#FFFFFF) Composite
+                  </h2>
+                  <p className="text-[13px] text-[#6B7280]">
+                    Real output from CutColor&apos;s in-browser <code className="font-mono text-[12px]">isnet_fp16</code> model composited over solid <code className="font-mono text-[12px]">#FFFFFF</code>.
+                  </p>
+                </div>
+                <span className="text-[12px] font-mono bg-white px-3 py-1 rounded-lg border border-[#E5E7EB] text-[#111827] self-start sm:self-auto">
+                  1200 × 896 px
+                </span>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div className="bg-white p-3 rounded-xl border border-[#E5E7EB]">
+                  <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg bg-[#F3F4F6]">
+                    <img
+                      src="/assets/samples/headphones_original.jpg"
+                      alt="Original product photograph before background removal"
+                      width={600}
+                      height={448}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between text-[12px] text-[#6B7280]">
+                    <span className="font-medium text-[#111827]">1. Source Product Photo</span>
+                    <span>Natural room backdrop</span>
+                  </div>
+                </div>
+
+                <div className="bg-white p-3 rounded-xl border border-[#E5E7EB]">
+                  <div
+                    className="aspect-[1200/896] w-full overflow-hidden rounded-lg border border-[#E5E7EB]/60"
+                    style={{ backgroundColor: '#FFFFFF' }}
+                  >
+                    <img
+                      src="/assets/samples/headphones_transparent.png"
+                      alt="Product cutout composited on pure white #FFFFFF background"
+                      width={600}
+                      height={448}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover"
+                    />
+                  </div>
+                  <div className="mt-2.5 flex items-center justify-between text-[12px] text-[#6B7280]">
+                    <span className="font-medium text-[#111827]">2. Pure White (#FFFFFF) Output</span>
+                    <span className="font-mono text-[#4F46E5]">RGB(255, 255, 255)</span>
+                  </div>
+                </div>
+              </div>
             </div>
 
-            {/* Which product photos suit the tool */}
+            {/* 2. Lighting & Shooting Setup for Clean Product Edges */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Which Product Photographs Suit CutColor?
+                Photography &amp; Lighting Tips for Clean White Cutouts
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                CutColor is optimized for single-item product photography where you need to change photo background to white quickly without launching heavy desktop software like Photoshop.
+                Even a physical white poster board or lightbox usually photographs as off-white or light gray (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#E5E7EB</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#F3F4F6</code>) because of camera exposure metering. Removing the background and filling the canvas with <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#FFFFFF</code> guarantees uniform digital white, provided the source photo has clear edge contrast:
               </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2 text-[13px]">
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-xs space-y-2">
-                  <div className="font-semibold text-emerald-700 flex items-center gap-1.5 text-[14px]">
-                    <span className="material-symbols-outlined text-[18px]">check_circle</span>
-                    Ideal Product Types
+
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-[13px]">
+                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs space-y-2">
+                  <div className="font-semibold text-[#111827] text-[15px] flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[18px] text-[#4F46E5]">contrast</span>
+                    Avoid White-on-White Bleed
                   </div>
-                  <ul className="text-[#4B5563] space-y-1.5 list-disc pl-5">
-                    <li>Electronics (headphones, gadgets, accessories)</li>
-                    <li>Packaged retail goods, bottles, boxes, and cosmetics</li>
-                    <li>Footwear, shoes, handbags, and accessories with clear edges</li>
-                    <li>Crafts, jewelry, and handmade items photographed on desks</li>
-                  </ul>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    When photographing white shoes, ceramic mugs, or white packaging, place them in front of a neutral mid-gray, wooden, or colored surface rather than a white wall so the neural model can detect the outer boundary.
+                  </p>
                 </div>
 
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-xs space-y-2">
-                  <div className="font-semibold text-amber-700 flex items-center gap-1.5 text-[14px]">
-                    <span className="material-symbols-outlined text-[18px]">lightbulb</span>
-                    Helpful Photography Tips
+                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs space-y-2">
+                  <div className="font-semibold text-[#111827] text-[15px] flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[18px] text-[#4F46E5]">wb_twilight</span>
+                    Minimize Harsh Base Shadows
                   </div>
-                  <ul className="text-[#4B5563] space-y-1.5 list-disc pl-5">
-                    <li>Use daylight or balanced room lighting to minimize harsh shadows</li>
-                    <li>Avoid placing white products directly on matching white paper</li>
-                    <li>Keep the subject in sharp focus without heavy motion blur</li>
-                    <li>Leave moderate margins around the item for clean boundary detection</li>
-                  </ul>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    A single hard overhead light casts a dark contact shadow directly underneath the product base. If the shadow is nearly as dark as a black product, the model may include a sliver of the shadow in the cutout. Use diffused window light or two angled lamps.
+                  </p>
+                </div>
+
+                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs space-y-2">
+                  <div className="font-semibold text-[#111827] text-[15px] flex items-center gap-1.5">
+                    <span className="material-symbols-outlined text-[18px] text-[#4F46E5]">center_focus_strong</span>
+                    Keep Full Depth of Field
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Disable smartphone &quot;Portrait Blur&quot; mode when shooting products. Artificial bokeh blurs the rear handles, straps, or box corners, making the alpha transition appear overly soft against crisp white.
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* Step by Step Breakdown */}
-            <div className="space-y-6">
-              <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Step-by-Step: Making Product Photo Backgrounds White
-              </h2>
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                {steps.map(s => (
-                  <div key={s.num} className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-xs space-y-2">
-                    <div className="flex items-center gap-2.5">
-                      <span className="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5] font-bold text-[13px]">
-                        {s.num}
-                      </span>
-                      <h3 className="font-headline font-semibold text-[16px] text-[#111827]">
-                        {s.title}
-                      </h3>
-                    </div>
-                    <p className="text-[13px] text-[#4B5563] leading-relaxed pl-9.5">
-                      {s.description}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Plain White vs AI Generated Scenes */}
-            <div className="p-6 sm:p-8 bg-indigo-50/50 border border-indigo-100 rounded-2xl space-y-3">
+            {/* 3. Explicit Tool Limits & Non-Certification Disclosure */}
+            <div className="p-6 sm:p-8 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-4">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[22px] text-[#4F46E5]">verified</span>
-                <h2 className="text-[19px] font-headline font-bold text-[#111827]">
-                  Solid White Background (#FFFFFF) vs. Generated AI Scenes
+                <span className="material-symbols-outlined text-[22px] text-amber-700">info</span>
+                <h2 className="text-[19px] font-headline font-bold text-amber-950">
+                  Real Tool Limits for Product Photography (Read Before Starting)
                 </h2>
               </div>
-              <p className="text-[14px] text-[#4B5563] leading-relaxed">
-                Many modern generative tools attempt to create complex synthetic background scenes (such as virtual marble countertops or outdoor foliage). While visually striking, generated scenes often alter product shadows, introduce mismatched lighting angles, or violate marketplace guidelines requiring pure, uncluttered white backgrounds.
+              <p className="text-[14px] text-amber-950 leading-relaxed">
+                CutColor is a lightweight, single-image background remover and solid-color compositor. It does <strong>not</strong> certify or guarantee compliance with specific third-party marketplace rules. Please keep these exact technical boundaries in mind:
               </p>
-              <p className="text-[14px] text-[#4B5563] leading-relaxed">
-                CutColor takes an honest, straightforward approach: we provide genuine, solid-color compositing that places your real product on an authentic pure white (#FFFFFF) backdrop without altering the original colors, labels, or geometry of your product.
-              </p>
-            </div>
 
-            {/* Transparent Scope & Limitations */}
-            <div className="space-y-4">
-              <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Tool Scope &amp; Limitations for Product Photography
-              </h2>
-              <p className="text-[14px] text-[#6B7280]">
-                To ensure CutColor fits your workflow, keep these realistic capabilities and limits in mind:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[13px]">
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">Single-Item Editing</div>
-                  <p className="text-[#6B7280]">CutColor focuses on single-photo editing. We do not provide batch processing of multiple images simultaneously.</p>
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                <div className="p-4 bg-white rounded-xl border border-amber-200 space-y-1">
+                  <div className="font-semibold text-[#111827]">1. No Batch Editing</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    CutColor processes one image at a time in your browser tab. Bulk folder uploads and multi-image queues are not supported.
+                  </p>
                 </div>
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">No Synthetic Shadows</div>
-                  <p className="text-[#6B7280]">CutColor removes original backgrounds completely. It does not automatically generate synthetic 3D contact shadows.</p>
+
+                <div className="p-4 bg-white rounded-xl border border-amber-200 space-y-1">
+                  <div className="font-semibold text-[#111827]">2. No Automatic Cropping or Resizing</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Exports retain your exact original pixel dimensions. CutColor does not automatically crop to a 1:1 square, enforce an 85% frame-fill ratio, or resize to marketplace templates.
+                  </p>
                 </div>
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">Marketplace Cropping</div>
-                  <p className="text-[#6B7280]">CutColor preserves original pixel dimensions. It does not automatically crop, resize, or center items to specific marketplace aspect ratios.</p>
+
+                <div className="p-4 bg-white rounded-xl border border-amber-200 space-y-1">
+                  <div className="font-semibold text-[#111827]">3. No Synthetic Drop Shadows or Reflections</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    CutColor replaces the background with a flat solid color (<code className="font-mono text-[12px]">#FFFFFF</code>). It does not generate artificial 3D floor shadows or mirror reflections.
+                  </p>
+                </div>
+
+                <div className="p-4 bg-white rounded-xl border border-amber-200 space-y-1">
+                  <div className="font-semibold text-[#111827]">4. Clear Glass &amp; Reflective Metals</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Transparent glass bottles, eyewear lenses, and chrome surfaces that reflect the surrounding room may retain original background color casts inside translucent regions.
+                  </p>
                 </div>
               </div>
             </div>
 
-            {/* What to do if the result is imperfect */}
-            <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-2">
-              <h3 className="font-headline font-semibold text-[16px] text-[#111827] flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[18px] text-amber-600">tune</span>
-                What to do if the cutout has rough edges?
-              </h3>
-              <p className="text-[13px] text-[#4B5563] leading-relaxed">
-                If the product edge appears soft or has small remnants of the original surface, inspect the lighting of your source image. If the item had very low contrast against its original table or shadow, re-taking the photo with a desk lamp positioned to separate the edge will allow the in-browser neural model to isolate the boundary with sub-pixel sharpness.
-              </p>
-            </div>
-
-            {/* Questions & Direct Answers (AEO) */}
+            {/* 4. Focused Product White-Background FAQ */}
             <div className="pt-8 border-t border-[#E5E7EB] space-y-6">
               <div>
                 <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-1">
-                  Frequently Asked Questions About White Backgrounds
+                  Product White Background Questions
                 </h2>
                 <p className="text-[14px] text-[#6B7280]">
-                  Direct answers regarding marketplace compliance, product photography, and CutColor&apos;s capabilities.
+                  Specific answers on RGB values, export formats, and single-item product workflows.
                 </p>
               </div>
 
               <div className="space-y-4 text-[14px]">
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can I change a photo background to pure white online?
+                    Is CutColor&apos;s White preset exact RGB(255, 255, 255)?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    Yes. Once CutColor segments your product, select the White preset (<code className="text-[#4F46E5] font-mono">#FFFFFF</code>). CutColor immediately composites a true, pure white backdrop behind your product and lets you download a high-resolution JPG or PNG.
+                    Yes. Selecting the <strong>White</strong> swatch fills the HTML5 Canvas background layer with hex <code className="text-[#4F46E5] font-mono">#FFFFFF</code>, which corresponds to exact <code className="text-[#4F46E5] font-mono">RGB(255, 255, 255)</code> across every background pixel where <code className="font-mono text-[12px]">Alpha = 0</code>.
                   </p>
                 </div>
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Does CutColor create AI-generated product backgrounds or shadows?
+                    Should I download a white-background product photo as JPG or PNG?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    No. CutColor is specifically designed for clean solid-color studio backgrounds and transparent cutouts. It does not generate synthetic lifestyle scenes, virtual room backdrops, or simulated drop shadows.
+                    If your photo is ready to upload to an online catalog, choose <strong>Download JPG — White</strong> for a compact file size (encoded at 95% JPEG quality). If you plan to crop, center, or add text badges in another editor first, download the <strong>Transparent PNG</strong> so you can position the product freely before flattening.
                   </p>
                 </div>
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can I process hundreds of product photos in a batch?
+                    Does CutColor alter the colors or printed text on my product?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    No. CutColor operates as a focused single-image editor in your browser. Each product photo is inspected, refined, and downloaded individually to guarantee edge accuracy without automated batch errors.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    What is the best format to save white background product photos?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    For e-commerce marketplaces like Amazon, eBay, and Google Shopping, download as a high-quality JPG with a pure white (<code className="text-[#4F46E5] font-mono">#FFFFFF</code>) background. JPG produces smaller file sizes for fast page loading while meeting all marketplace specifications.
+                    No. CutColor does not run generative AI inpainting over your subject. The neural mask only modifies the alpha transparency channel, leaving all opaque foreground RGB pixels identical to your original photograph.
                   </p>
                 </div>
               </div>
@@ -280,7 +265,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
             {/* Related Guides & Internal Links */}
             <div className="pt-8 border-t border-[#E5E7EB]">
               <h2 className="text-[18px] font-headline font-bold text-[#111827] mb-3">
-                Related Guides &amp; Tutorials
+                Related Guides &amp; Architecture
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[13px]">
                 <a
@@ -288,7 +273,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Transparent PNG Guide</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Export 32-bit alpha cutouts</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">32-bit RGBA alpha verification</span>
                 </a>
                 <a
                   href="/change-photo-background-color"
@@ -302,7 +287,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">How CutColor Works</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser 3-step workflow</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser WebAssembly pipeline</span>
                 </a>
               </div>
             </div>
@@ -311,10 +296,10 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
             <div className="p-6 sm:p-8 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 className="font-headline font-semibold text-[18px] text-[#111827]">
-                  Make a product photo background white now
+                  Place a product photo on pure white (#FFFFFF)
                 </h3>
                 <p className="text-[13px] text-[#6B7280] mt-0.5">
-                  Upload your product photo or test with our sample headphone image.
+                  Upload a single product photo or test with our sample headphone image on the homepage.
                 </p>
               </div>
               <button
@@ -332,17 +317,13 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
                 <span>Open Product White BG Tool</span>
               </button>
             </div>
-
           </div>
         </section>
 
         <AdSenseUnit />
       </main>
 
-      <Footer
-        onOpenLegalModal={handleOpenLegal}
-        onNavigateHome={onNavigateHome}
-      />
+      <Footer onOpenLegalModal={handleOpenLegal} onNavigateHome={onNavigateHome} />
 
       <LegalModal
         isOpen={legalModalOpen}

@@ -2,7 +2,7 @@ import fs from 'fs';
 import path from 'path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
-import App from '../src/App';
+import App, { preloadAllRoutesForSSR } from '../src/App';
 import { SITE_ORIGIN } from '../src/config';
 import { FAQ_ITEMS } from '../src/data/samples';
 import { ViewState } from '../src/types';
@@ -22,17 +22,17 @@ const PAGES: PageConfig[] = [
     path: '/',
     view: 'home',
     title: 'Free AI Background Remover & Color Changer — CutColor',
-    description: 'Remove image backgrounds online for free, download a transparent PNG, or add a solid-color background. No account or watermark required.',
+    description: 'Remove image backgrounds online for free with CutColor, download a transparent PNG, or add a solid-color background. No account or watermark required.',
     canonical: `${SITE_ORIGIN}/`,
     expectedH1: 'Free AI Background Remover',
   },
   {
     path: '/how-it-works',
     view: 'how-it-works',
-    title: 'How to Remove a Background from an Image Online — CutColor',
-    description: 'Learn how to remove an image background, create a transparent PNG, and add a solid-color background in your browser.',
+    title: 'How CutColor Works — In-Browser WebAssembly Background Removal Pipeline',
+    description: 'Explore how CutColor runs neural segmentation (isnet_fp16) in browser memory via WebAssembly, preserves untouched original RGB pixels, and keeps photos on your device.',
     canonical: `${SITE_ORIGIN}/how-it-works`,
-    expectedH1: 'How to Remove a Background from an Image Online',
+    expectedH1: 'How CutColor Works: In-Browser Background Removal Pipeline',
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
       { name: 'How It Works', url: `${SITE_ORIGIN}/how-it-works` },
@@ -41,8 +41,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/about',
     view: 'about',
-    title: 'About CutColor — Private In-Browser Background Removal',
-    description: "Explore CutColor's client-side architecture using ONNX Runtime, WebAssembly, and HTML5 Canvas for fast, private background removal.",
+    title: 'About CutColor — Client-Side Background Removal Architecture',
+    description: "Explore CutColor's client-side architecture using ONNX Runtime, WebAssembly, and HTML5 Canvas for fast, private in-browser background removal.",
     canonical: `${SITE_ORIGIN}/about`,
     expectedH1: 'About CutColor',
     breadcrumb: [
@@ -53,20 +53,20 @@ const PAGES: PageConfig[] = [
   {
     path: '/contact',
     view: 'contact',
-    title: 'Contact Us — CutColor Support & Feedback',
-    description: 'Contact the CutColor team for technical support, bug reports, and questions about our client-side AI background remover.',
+    title: 'Contact & Feedback — CutColor Support & Bug Reports',
+    description: 'Submit feedback, feature ideas, edge-case reports, or bug notifications to the CutColor team.',
     canonical: `${SITE_ORIGIN}/contact`,
-    expectedH1: 'Contact Us',
+    expectedH1: 'Contact &amp; Feedback',
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
-      { name: 'Contact', url: `${SITE_ORIGIN}/contact` },
+      { name: 'Contact & Feedback', url: `${SITE_ORIGIN}/contact` },
     ],
   },
   {
     path: '/privacy',
     view: 'privacy',
-    title: 'Privacy Policy — CutColor AI Background Remover',
-    description: 'Learn how CutColor isolates photos locally in your browser memory via WebAssembly with zero server uploads and zero tracking cookies.',
+    title: 'Privacy Policy — CutColor Local Processing & Cookie Disclosures',
+    description: 'Learn how CutColor processes images locally in browser memory via WebAssembly without uploading photos, and review Google AdSense cookie disclosures.',
     canonical: `${SITE_ORIGIN}/privacy`,
     expectedH1: 'CutColor Privacy Policy',
     breadcrumb: [
@@ -78,7 +78,7 @@ const PAGES: PageConfig[] = [
     path: '/terms',
     view: 'terms',
     title: 'Terms of Use — CutColor AI Background Remover',
-    description: "Terms of use, licensing, and acceptable use guidelines for CutColor's free client-side image editing application.",
+    description: "Terms of use, open-source AGPLv3 attribution, and acceptable use guidelines for CutColor's free client-side image editing application.",
     canonical: `${SITE_ORIGIN}/terms`,
     expectedH1: 'CutColor Terms of Use',
     breadcrumb: [
@@ -89,8 +89,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/how-to-make-a-background-transparent',
     view: 'transparent-png-guide',
-    title: 'How to Make an Image Background Transparent Online — CutColor',
-    description: "Learn how to remove an image background online and download a transparent PNG using CutColor's browser-based tool.",
+    title: 'How to Make an Image Background Transparent (32-Bit RGBA PNG Guide) — CutColor',
+    description: 'Learn how 32-bit RGBA alpha transparency works, why JPEG files flatten transparent backgrounds to white, and how to verify cutout transparency after export.',
     canonical: `${SITE_ORIGIN}/how-to-make-a-background-transparent`,
     expectedH1: 'How to Make an Image Background Transparent',
     breadcrumb: [
@@ -102,8 +102,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/white-background-for-product-photos',
     view: 'white-background-guide',
-    title: 'Make a Product Photo Background White Online — CutColor',
-    description: "Remove a product photo's background and give it a solid white background with CutColor's browser-based image tool.",
+    title: 'Make Product Photo Backgrounds White (#FFFFFF) Online — CutColor',
+    description: 'Place single product photos on a pure white (#FFFFFF) background in your browser. Includes product lighting tips and honest tool scope (no batch or auto-crop).',
     canonical: `${SITE_ORIGIN}/white-background-for-product-photos`,
     expectedH1: 'Make Product Photo Backgrounds White Online',
     breadcrumb: [
@@ -115,8 +115,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/change-photo-background-color',
     view: 'change-color-guide',
-    title: 'Change a Photo Background Color Online — CutColor',
-    description: 'Remove an image background and choose a solid background color online with CutColor. Preview your result and download the finished image.',
+    title: 'Change a Photo Background Color Online (17 Presets & Custom HEX) — CutColor',
+    description: 'Replace image backgrounds with 17 studio solid color presets or custom #RRGGBB HEX codes in your browser, with color-contrast tips for headshots and avatars.',
     canonical: `${SITE_ORIGIN}/change-photo-background-color`,
     expectedH1: 'Change a Photo Background Color Online',
     breadcrumb: [
@@ -129,6 +129,7 @@ const PAGES: PageConfig[] = [
 
 async function prerenderAllPages() {
   console.log('⚡ Starting CutColor static pages prerender pipeline...');
+  await preloadAllRoutesForSSR();
 
   const distIndexPath = path.resolve('dist', 'index.html');
   if (!fs.existsSync(distIndexPath)) {

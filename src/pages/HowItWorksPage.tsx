@@ -3,7 +3,6 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
-import { COLOR_PRESETS } from '../data/samples';
 
 interface HowItWorksPageProps {
   onNavigateHome: () => void;
@@ -24,51 +23,38 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
     setLegalModalOpen(true);
   };
 
-  const steps = [
+  const pipelineStages = [
     {
       num: '01',
-      title: 'Select a Supported Image',
-      subtitle: 'Upload without signup or Photoshop',
+      title: 'Local File Validation & In-Memory Blob Decoding',
+      badge: 'Browser RAM Only',
       description:
-        'Choose any JPG, PNG, or WebP photo up to 10 MB from your computer, smartphone, or tablet. If you wonder "how do I remove background from image online free without Photoshop," CutColor lets you begin immediately with zero account registration, no email entry, and no software installations.',
-      icon: 'add_photo_alternate',
-      highlights: ['Formats: JPG, PNG, WebP', 'Max File Size: 10 MB', 'No Sign-Up Required'],
+        'When you select a file, CutColor verifies the MIME type (image/jpeg, image/png, image/webp), file extension, byte size (up to 10 MB), and natural pixel dimensions using a local object URL (URL.createObjectURL). No file payload is sent over the network.',
+      specs: ['MIME & Header Verification', 'Max 10 MB Input Size', 'Zero Server Upload'],
     },
     {
       num: '02',
-      title: 'Allow the AI Model to Process Locally',
-      subtitle: 'In-browser neural segmentation via WebAssembly',
+      title: '1024×1024 Normalized Tensor Preparation & ONNX Inference',
+      badge: 'WebAssembly Execution',
       description:
-        'The neural network segmentation engine (isnet_fp16) executes directly inside your browser memory using WebAssembly. On your very first use, your device downloads the neural model weights (approx. 20–40 MB) from our CDN. The browser then caches the weights locally for subsequent runs, so your actual photos are never transmitted to external cloud servers.',
-      icon: 'auto_awesome',
-      highlights: ['Model: isnet_fp16 ONNX', 'Client-Side WebAssembly', 'Cached Model Weights'],
+        'To execute deterministic neural inference across desktop and mobile devices, CutColor renders a normalized 1024×1024 high-smoothing input frame and passes it to ONNX Runtime Web via @imgly/background-removal. The primary isnet_fp16 model (with automatic fallback to isnet_quint8 if fp16 session initialization fails) computes the foreground probability mask inside WebAssembly.',
+      specs: ['1024×1024 Inference Grid', 'Primary: isnet_fp16 ONNX', 'Fallback: isnet_quint8'],
     },
     {
       num: '03',
-      title: 'Review the Transparent Cutout',
-      subtitle: 'Verify edge boundaries and fine alpha detail',
+      title: 'Full-Resolution Alpha Mask Mapping (Preserving Original RGB)',
+      badge: 'Untouched Foreground Pixels',
       description:
-        'Inspect the isolated subject rendered against an industry-standard checkerboard transparency grid. The AI separates foreground hair, shoulders, clothing, or product edges from complex backgrounds. If the original image had low contrast between subject and background or translucent fabrics, you can preview the edge quality before proceeding.',
-      icon: 'grid_view',
-      highlights: ['Alpha Transparency Grid', 'Edge Precision Review', 'Real-Time Zoom & Pan'],
+        'Rather than exporting the downscaled 1024×1024 inference output, CutColor scales the computed alpha mask back to your photo’s exact natural width and height. Background noise below alpha 8 is clamped to 0, solid core pixels above 248 are clamped to 255, and transition values (8–248) are written directly into the alpha channel of your untouched original RGB pixel array.',
+      specs: ['100% Original RGB Preserved', 'Alpha Threshold Clamping (8..248)', 'Full Source Resolution'],
     },
     {
       num: '04',
-      title: 'Choose a Solid Background Color (Optional)',
-      subtitle: '17 curated presets or custom HEX color picker',
+      title: 'HTML5 2D Canvas Compositing & Memory Revocation',
+      badge: 'Real-Time Canvas Layering',
       description:
-        'If you want to change image background color or create clean catalog imagery, select from 17 curated solid color presets (such as crisp white, clean slate, corporate navy, or warm beige) or enter any custom 6-character HEX code. The solid color is composited directly behind the transparent cutout without modifying the subject.',
-      icon: 'palette',
-      highlights: ['17 Curated Presets', 'Custom HEX Color Picker', 'Instant Canvas Compositing'],
-    },
-    {
-      num: '05',
-      title: 'Download Your Full-Resolution Output',
-      subtitle: 'Transparent PNG or solid-color JPG with zero watermarks',
-      description:
-        'Select your preferred export format: save as a transparent PNG to preserve full 32-bit alpha transparency for graphics design, or export as a high-quality solid-color JPG for resumes, e-commerce listings, and profile photos. All downloads are generated at 100% original pixel resolution with zero watermarks.',
-      icon: 'download',
-      highlights: ['Lossless PNG or RGB JPG', 'Full Original Resolution', 'Zero Watermarks'],
+        'In the editor workspace, solid background colors are drawn onto an HTML5 2D Canvas using source-over compositing strictly behind the transparent cutout. When you switch images or close the tab, temporary blob: URLs are explicitly revoked via URL.revokeObjectURL to free browser memory.',
+      specs: ['HTML5 2D Canvas source-over', '32-Bit PNG / 95% Quality JPG', 'Automatic Blob Cleanup'],
     },
   ];
 
@@ -86,7 +72,14 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
         <section className="bg-[#F9FAFB] border-b border-[#E5E7EB] py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#6B7280] mb-4">
-              <a href="/" onClick={(e) => { e.preventDefault(); onNavigateHome(); }} className="hover:text-[#4F46E5] transition-colors">
+              <a
+                href="/"
+                onClick={e => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }}
+                className="hover:text-[#4F46E5] transition-colors"
+              >
                 Home
               </a>
               <span>/</span>
@@ -94,21 +87,21 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
             </nav>
 
             <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
-              Step-by-Step Workflow Guide
+              Technical Browser Pipeline &amp; Privacy Architecture
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-              How to Remove a Background from an Image Online
+              How CutColor Works: In-Browser Background Removal Pipeline
             </h1>
-            <p className="text-[16px] text-[#6B7280] mt-3 leading-relaxed">
-              A comprehensive guide on how to remove background from image online without Photoshop, isolate transparent subjects, and change photo background colors directly in your web browser.
+            <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed">
+              An under-the-hood look at how CutColor executes neural image segmentation locally inside your browser using WebAssembly, preserves untouched original RGB pixels, and isolates your photos from external servers.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
               <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
-                5 Clear Steps
+                ONNX Runtime WebAssembly
               </span>
               <span>•</span>
-              <span>100% Free • No Sign-Up • Full Resolution</span>
+              <span>isnet_fp16 &amp; HTML5 2D Canvas Architecture</span>
             </div>
           </div>
         </section>
@@ -116,40 +109,50 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
         {/* Content Section */}
         <section className="py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 space-y-12">
-            
-            {/* The 5 Steps Detailed */}
+            {/* 1. The 4-Stage Technical Pipeline */}
             <div className="space-y-6">
-              {steps.map(step => (
+              <div>
+                <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
+                  The 4-Stage Client-Side Processing Pipeline
+                </h2>
+                <p className="text-[15px] text-[#4B5563] mt-1">
+                  Every image processed in CutColor passes through four deterministic stages inside your browser tab:
+                </p>
+              </div>
+
+              {pipelineStages.map(stage => (
                 <div
-                  key={step.num}
-                  className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] shadow-xs hover:border-indigo-200 transition-all flex flex-col md:flex-row gap-6 items-start"
+                  key={stage.num}
+                  className="bg-white p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] shadow-xs flex flex-col md:flex-row gap-6 items-start"
                 >
                   <div className="w-14 h-14 rounded-2xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5] shrink-0 font-headline font-bold text-[18px]">
-                    {step.num}
+                    {stage.num}
                   </div>
 
                   <div className="flex-1 space-y-3">
                     <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1">
-                      <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827]">
-                        {step.title}
-                      </h2>
+                      <h3 className="text-[19px] sm:text-[21px] font-headline font-bold text-[#111827]">
+                        {stage.title}
+                      </h3>
                       <span className="text-[12px] text-[#4F46E5] font-semibold uppercase tracking-wider">
-                        {step.subtitle}
+                        {stage.badge}
                       </span>
                     </div>
 
-                    <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                      {step.description}
+                    <p className="text-[14px] sm:text-[15px] text-[#4B5563] leading-relaxed">
+                      {stage.description}
                     </p>
 
-                    <div className="flex flex-wrap gap-2 pt-2">
-                      {step.highlights.map((h, i) => (
+                    <div className="flex flex-wrap gap-2 pt-1">
+                      {stage.specs.map((spec, i) => (
                         <span
                           key={i}
                           className="inline-flex items-center gap-1 text-[12px] font-medium px-2.5 py-1 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] text-[#374151]"
                         >
-                          <span className="material-symbols-outlined text-[14px] text-emerald-600">check_circle</span>
-                          {h}
+                          <span className="material-symbols-outlined text-[14px] text-emerald-600">
+                            memory
+                          </span>
+                          {spec}
                         </span>
                       ))}
                     </div>
@@ -158,200 +161,83 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
               ))}
             </div>
 
-            {/* Transparent PNG vs Solid Color JPG Comparison Card */}
-            <div className="bg-[#F9FAFB] p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] space-y-6">
+            {/* 2. What Stays on Your Device vs. What Downloads from the Network */}
+            <div className="bg-[#F9FAFB] p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] space-y-5">
               <div>
-                <h2 className="text-[20px] font-headline font-bold text-[#111827] mb-1">
-                  Format Guide: Transparent PNG vs. Solid-Color JPG
+                <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-1">
+                  Data Boundary: Local Device Memory vs. Network Requests
                 </h2>
                 <p className="text-[14px] text-[#6B7280]">
-                  Choose the right downloadable format based on where you plan to publish your image.
+                  You can verify CutColor&apos;s network behavior at any time by opening your browser&apos;s Developer Tools (<code className="font-mono text-[12px]">F12 → Network</code>) while processing an image.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB]">
-                  <div className="flex items-center gap-2 font-semibold text-[#111827] text-[15px] mb-2">
-                    <span className="material-symbols-outlined text-[#4F46E5] text-[20px]">grid_view</span>
-                    Transparent PNG (Recommended for Design)
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-[13px]">
+                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-2.5">
+                  <div className="flex items-center gap-2 font-semibold text-emerald-800 text-[15px]">
+                    <span className="material-symbols-outlined text-emerald-600 text-[20px]">
+                      lock
+                    </span>
+                    Stays 100% Inside Your Browser RAM
                   </div>
-                  <p className="text-[13px] text-[#6B7280] mb-3">
-                    Preserves complete alpha transparency. Perfect when you need to remove background from image and save as PNG for:
-                  </p>
-                  <ul className="text-[13px] text-[#4B5563] space-y-1.5 list-disc pl-5">
-                    <li>Layering in Canva, Figma, Photoshop, or video overlays</li>
-                    <li>Website product catalog icons and transparent logos</li>
-                    <li>Collages, stickers, and custom presentation slides</li>
-                    <li>Exported as 32-bit RGBA without background compression artifacts</li>
+                  <ul className="list-disc pl-5 space-y-1.5 text-[#4B5563] leading-relaxed">
+                    <li>Your uploaded source image file (<code className="font-mono text-[12px]">File</code> / <code className="font-mono text-[12px]">Blob</code>)</li>
+                    <li>Decoded HTML5 Canvas pixel buffers (<code className="font-mono text-[12px]">ImageData</code>)</li>
+                    <li>The 1024×1024 normalized inference tensor and resulting alpha mask</li>
+                    <li>Your exported transparent PNG and solid-color JPG files</li>
                   </ul>
                 </div>
 
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB]">
-                  <div className="flex items-center gap-2 font-semibold text-[#111827] text-[15px] mb-2">
-                    <span className="material-symbols-outlined text-emerald-600 text-[20px]">palette</span>
-                    Solid-Color JPG (Recommended for Web &amp; Profiles)
+                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-2.5">
+                  <div className="flex items-center gap-2 font-semibold text-[#111827] text-[15px]">
+                    <span className="material-symbols-outlined text-[#4F46E5] text-[20px]">
+                      cloud_download
+                    </span>
+                    Fetched Over HTTPS (Static Assets Only)
                   </div>
-                  <p className="text-[13px] text-[#6B7280] mb-3">
-                    Composites your subject on a clean studio solid color. Ideal for:
-                  </p>
-                  <ul className="text-[13px] text-[#4B5563] space-y-1.5 list-disc pl-5">
-                    <li>Pure white backgrounds (#FFFFFF) for e-commerce marketplaces</li>
-                    <li>Professional neutral gray or navy headshots for LinkedIn &amp; resumes</li>
-                    <li>Smaller file sizes for fast web loading and social avatar uploads</li>
-                    <li>Exported as standard 24-bit RGB JPEG</li>
+                  <ul className="list-disc pl-5 space-y-1.5 text-[#4B5563] leading-relaxed">
+                    <li>Application HTML, CSS, and code-split JavaScript chunks</li>
+                    <li>ONNX Runtime WebAssembly binary and <code className="font-mono text-[12px]">isnet_fp16</code> model weights (~20–40 MB on first run, then cached by browser)</li>
+                    <li>Google Fonts and Google AdSense scripts on public pages (disclosed in our <a href="/privacy" className="text-[#4F46E5] hover:underline font-medium">Privacy Policy</a>)</li>
                   </ul>
                 </div>
               </div>
             </div>
 
-            {/* Honest Edge Quality & Processing Limitations */}
+            {/* 3. Hardware Requirements & Performance Characteristics */}
             <div className="p-6 sm:p-8 bg-white rounded-2xl border border-[#E5E7EB] space-y-4">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">report_problem</span>
-                <h2 className="text-[19px] font-headline font-bold text-[#111827]">
-                  Technical Scope &amp; Edge Limitations
+                <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">speed</span>
+                <h2 className="text-[20px] font-headline font-bold text-[#111827]">
+                  Hardware Requirements &amp; Architectural Trade-Offs
                 </h2>
               </div>
               <p className="text-[14px] text-[#4B5563] leading-relaxed">
-                CutColor operates completely within your browser using open-source machine learning. To ensure transparent expectations before editing:
+                Running neural network segmentation client-side eliminates server queues and photo privacy risks, but introduces specific hardware trade-offs compared to cloud GPU clusters:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px] text-[#4B5563]">
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-2">
-                  <div className="font-semibold text-[#111827]">Edge Separation Characteristics</div>
+                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827]">First-Run Model Download (~20–40 MB)</div>
                   <p className="text-[#6B7280] leading-relaxed">
-                    The model excels with portraits, products, and distinct silhouettes. However, subjects with low contrast against the background (e.g., dark hair on black shadows or white shirts on white walls) or sheer, semi-transparent textiles may exhibit slight edge softness.
+                    The initial image you process takes longer because your browser downloads the <code className="font-mono text-[12px]">isnet_fp16</code> weights from the static CDN. Once cached in browser storage, subsequent images skip the download step.
                   </p>
                 </div>
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-2">
-                  <div className="font-semibold text-[#111827]">Hardware &amp; Model Weights Download</div>
+                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827]">CPU &amp; Memory Bounds</div>
                   <p className="text-[#6B7280] leading-relaxed">
-                    Because inference runs locally via WebAssembly, your computer or mobile CPU/RAM handles the computation. The initial run requires downloading model weights (~20–40 MB), which are cached in your browser. CutColor does not provide batch editing or video processing.
+                    Inference speed scales with your device&apos;s CPU SIMD support and available RAM. To prevent mobile browser tab crashes, uploads are capped at 10 MB per single image.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Presets and Custom Color Information */}
-            <div>
-              <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-3">
-                17 Curated Solid Color Presets &amp; Custom HEX Picker
-              </h2>
-              <p className="text-[15px] text-[#4B5563] mb-4 leading-relaxed">
-                Once the background is separated, you can instantly apply any of our studio color presets designed for e-commerce, portraits, and social media, or enter any 6-digit hex code:
-              </p>
-
-              <div className="flex flex-wrap gap-2">
-                {COLOR_PRESETS.map((preset, idx) => (
-                  <span
-                    key={idx}
-                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-[#E5E7EB] bg-white text-[12px] font-medium text-[#374151]"
-                  >
-                    <span
-                      className="w-3.5 h-3.5 rounded-md border border-[#D1D5DB] shrink-0"
-                      style={{
-                        backgroundColor: preset.value === 'transparent' ? '#FFFFFF' : preset.value,
-                        backgroundImage: preset.value === 'transparent' ? 'repeating-conic-gradient(#E5E7EB 0% 25%, transparent 0% 50%) 50% / 8px 8px' : undefined
-                      }}
-                    />
-                    {preset.name}
-                  </span>
-                ))}
-              </div>
-            </div>
-
-            {/* Questions & Technical Answers (AEO) */}
-            <div className="pt-8 border-t border-[#E5E7EB] space-y-6">
-              <div>
-                <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-1">
-                  Frequently Asked Questions &amp; Direct Answers
-                </h2>
-                <p className="text-[14px] text-[#6B7280]">
-                  Direct, concise answers to common questions about CutColor&apos;s workflow, capabilities, and system specifications.
-                </p>
-              </div>
-
-              <div className="space-y-4 text-[14px]">
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    How do I remove a background from an image online?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    Upload any JPG, PNG, or WebP photo up to 10 MB to CutColor. The browser-based AI model automatically detects your foreground subject, removes the backdrop in seconds, and displays your transparent cutout without uploading your photo to any server.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can I make an image background transparent and save it as a PNG?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    Yes. Once the background is removed, CutColor creates a full 32-bit alpha transparency channel. Click &quot;Download PNG&quot; to export a lossless transparent cutout ready for Canva, Figma, Photoshop, or web design.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can I change a photo background to pure white or another solid color?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    Yes. After background removal, select pure white (<code className="text-[#4F46E5] font-mono">#FFFFFF</code>) or choose from 17 curated solid color presets or custom HEX values. The solid color is composited directly behind your isolated subject and exported as a high-quality JPG.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Which image formats and file sizes are supported?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    CutColor supports JPG, JPEG, PNG, and WebP input images up to 10 MB. Output downloads are provided at 100% original pixel resolution with zero watermarks as transparent PNG or solid-color JPG files.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Why can the first processing run take longer?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    On your initial visit, your browser downloads the machine-learning model weights (~20–40 MB) from our CDN. Once stored in your browser cache, subsequent edits on the same device execute much faster because the model is already available locally.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Why can hair, fur, or low-contrast edges look soft?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    Fine stray hairs and low-contrast borders (such as dark hair against dark shadows or white clothing against light walls) share pixel luminance with the background. While CutColor isolates fine contours, high-contrast photos with distinct lighting produce the sharpest cutout edges.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can CutColor generate a new background scene or replace backgrounds with photos?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    No. CutColor focuses strictly on precision background removal and solid-color replacement. It does not generate synthetic AI scenes, photo-realistic landscapes, or inpaint replacement images.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can CutColor process multiple images at once (batch editing)?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    No. CutColor processes one image at a time with full interactive preview and color control. Batch editing and bulk queue uploads are not supported.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* In-Depth Step-by-Step Guides */}
-            <div className="pt-8 border-t border-[#E5E7EB]">
-              <h2 className="text-[17px] font-headline font-semibold text-[#111827] mb-1">
-                Step-by-Step Practical Guides
+            {/* 4. Practical Task Guides (Internal Links without Content Duplication) */}
+            <div className="pt-6 border-t border-[#E5E7EB]">
+              <h2 className="text-[18px] font-headline font-bold text-[#111827] mb-1">
+                Task-Specific Practical Guides
               </h2>
               <p className="text-[13px] text-[#6B7280] mb-4">
-                Explore comprehensive tutorials for specific design, e-commerce, and creative workflows:
+                Looking for format and workflow advice for a specific type of image? Read our dedicated guides:
               </p>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
                 <a
@@ -359,51 +245,21 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Transparent PNG Guide</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Alpha channels, PNG vs JPG, and cutouts</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">32-bit RGBA alpha verification &amp; PNG vs JPG</span>
                 </a>
                 <a
                   href="/white-background-for-product-photos"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">White Background for Products</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Pure #FFFFFF for Amazon, eBay, Shopify</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">Single-item #FFFFFF lighting &amp; scope</span>
                 </a>
                 <a
                   href="/change-photo-background-color"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Change Background Color</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">17 presets &amp; custom HEX picker guide</span>
-                </a>
-              </div>
-            </div>
-
-            {/* Related Pages */}
-            <div className="pt-6 border-t border-[#E5E7EB]">
-              <h2 className="text-[17px] font-headline font-semibold text-[#111827] mb-3">
-                Related Information
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                <a
-                  href="/about"
-                  className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">About CutColor</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser architecture &amp; mission</span>
-                </a>
-                <a
-                  href="/privacy"
-                  className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Privacy Policy</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Local processing &amp; zero tracking</span>
-                </a>
-                <a
-                  href="/terms"
-                  className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Terms of Use</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Licensing and usage rules</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">17 solid presets &amp; custom #RRGGBB codes</span>
                 </a>
               </div>
             </div>
@@ -412,10 +268,10 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
             <div className="p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 className="font-headline font-semibold text-[17px] text-[#111827]">
-                  Ready to remove an image background?
+                  Ready to test the in-browser pipeline?
                 </h3>
                 <p className="text-[13px] text-[#6B7280] mt-0.5">
-                  Upload an image now or test with sample photos on the homepage tool.
+                  Upload an image on the homepage or try one of our pre-loaded sample photos.
                 </p>
               </div>
               <button
@@ -433,17 +289,13 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
                 <span>Open Tool &amp; Upload</span>
               </button>
             </div>
-
           </div>
         </section>
 
         <AdSenseUnit />
       </main>
 
-      <Footer
-        onOpenLegalModal={handleOpenLegal}
-        onNavigateHome={onNavigateHome}
-      />
+      <Footer onOpenLegalModal={handleOpenLegal} onNavigateHome={onNavigateHome} />
 
       <LegalModal
         isOpen={legalModalOpen}

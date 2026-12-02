@@ -121,7 +121,16 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 The client-side neural segmentation engine in CutColor uses <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">@imgly/background-removal</code>, licensed under the GNU Affero General Public License v3 (AGPLv3).
               </p>
               <p>
-                In compliance with AGPLv3, the web application source code and its client-side integration are maintained with open transparency.
+                In compliance with AGPLv3, the CutColor web application source code is publicly available at{' '}
+                <a
+                  href="https://github.com/Trend-House-webs/cutcolor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4F46E5] font-medium hover:underline"
+                >
+                  https://github.com/Trend-House-webs/cutcolor
+                </a>
+                .
               </p>
             </div>
 
@@ -134,9 +143,9 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 Because segmentation runs on your device rather than a remote cloud cluster:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-[#4B5563]">
-                <li>Processing speeds depend directly on your device CPU, available RAM, and browser WebAssembly/WebGPU capabilities.</li>
-                <li>Initial asset download requires approximately 20-40 MB of network bandwidth to download model weights, which are subsequently cached locally by your browser.</li>
-                <li>CutColor recommends image files up to 10 MB in standard formats (JPG, PNG, WebP) for optimal performance.</li>
+                <li>Processing speeds depend directly on your device CPU, available RAM, and browser WebAssembly capabilities.</li>
+                <li>Initial asset download requires approximately 20–40 MB of network bandwidth to download model weights, which are subsequently cached locally by your browser.</li>
+                <li>CutColor supports single image files up to 10 MB in standard formats (JPG, PNG, WebP).</li>
               </ul>
             </div>
 
@@ -149,7 +158,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 CutColor is provided on an &quot;AS IS&quot; and &quot;AS AVAILABLE&quot; basis, without warranty of any kind, whether express, implied, statutory, or otherwise.
               </p>
               <p>
-                While the underlying AI model strives for high sub-pixel edge fidelity, cutout precision varies depending on subject contrast, motion blur, lighting conditions, and resolution. CutColor shall not be liable for any indirect, incidental, or consequential damages resulting from your use of the application.
+                While the underlying neural segmentation model works well on clear subjects, cutout edge accuracy varies depending on foreground-background contrast, fine stray hair, semi-transparent materials, lighting conditions, and resolution. CutColor does not guarantee marketplace compliance certification and shall not be liable for any indirect, incidental, or consequential damages resulting from your use of the application.
               </p>
             </div>
 

@@ -24,10 +24,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
     },
     {
       id: 'ecommerce' as UseCaseType,
-      tag: 'Amazon & Catalogs',
+      tag: 'Online Stores & Catalogs',
       title: 'E-commerce Product Images',
       description:
-        'Isolate products on pure white backgrounds or custom brand colors to satisfy marketplace standards and improve consumer confidence and conversions.',
+        'Place single product photos on a pure white (#FFFFFF) backdrop or custom brand colors for clean online store listings and catalog visuals.',
       cta: 'Try with product photo',
       imageUrl: '/assets/samples/headphones_original.jpg',
       imageFit: 'object-cover',

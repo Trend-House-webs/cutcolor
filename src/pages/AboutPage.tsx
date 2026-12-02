@@ -131,16 +131,25 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             {/* Open-Source Attribution */}
             <div>
               <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-3">
-                Open-Source Technology
+                Open-Source Technology &amp; Repository
               </h2>
               <p className="mb-3">
-                CutColor is built with modern web technologies:
+                CutColor is maintained publicly on GitHub at{' '}
+                <a
+                  href="https://github.com/Trend-House-webs/cutcolor"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-[#4F46E5] font-medium hover:underline"
+                >
+                  github.com/Trend-House-webs/cutcolor
+                </a>{' '}
+                and built with modern web technologies:
               </p>
               <ul className="list-disc pl-5 space-y-2 text-[#4B5563]">
-                <li><strong>React 19 &amp; Vite:</strong> For fast client-side rendering and static build prerendering.</li>
+                <li><strong>React 19 &amp; Vite:</strong> For client-side rendering, route code splitting, and static build prerendering.</li>
                 <li><strong>@imgly/background-removal:</strong> Open-source client-side background removal library licensed under AGPLv3.</li>
-                <li><strong>Tailwind CSS:</strong> For clean, responsive typography and accessible user interfaces.</li>
-                <li><strong>ONNX Runtime Web:</strong> For executing neural inference in the browser sandbox.</li>
+                <li><strong>Tailwind CSS:</strong> For responsive layout and accessible user interfaces.</li>
+                <li><strong>ONNX Runtime Web:</strong> For executing neural inference inside the browser sandbox.</li>
               </ul>
             </div>
 
@@ -151,7 +160,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   Architecture &amp; Privacy Questions
                 </h2>
                 <p className="text-[14px] text-[#6B7280]">
-                  Clear, verified answers about how CutColor runs and how user data is protected.
+                  Clear, verified answers about how CutColor runs and how user data is handled.
                 </p>
               </div>
 
@@ -179,7 +188,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     What network requests actually leave the device?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    When you load CutColor, your browser downloads standard static website assets (HTML, CSS, JS) and the open-source neural model weight files (~20–40 MB) from our static CDN. No user photos, personal identity markers, or telemetry are ever transmitted.
+                    When you load CutColor, your browser downloads static website assets (HTML, CSS, JS), Google Fonts, Google AdSense scripts on public pages, and open-source neural model weight files (~20–40 MB) from a static CDN on first use. Your personal photos are never transmitted in any of these requests.
                   </p>
                 </div>
 
@@ -188,7 +197,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                     Does CutColor require an account or subscription?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    No. CutColor requires no account registration, login credentials, or email address. All features—including transparent PNG and solid-color JPG downloads at full original resolution—are 100% free with zero watermarks.
+                    No. CutColor requires no account registration, login credentials, or email address. All features—including transparent PNG and solid-color JPG downloads at full original resolution—are free with zero watermarks.
                   </p>
                 </div>
               </div>
@@ -205,14 +214,14 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">How It Works</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Step-by-step usage guide</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser technical pipeline</span>
                 </a>
                 <a
                   href="/privacy"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Privacy Policy</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser data isolation</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">Local processing &amp; ad disclosures</span>
                 </a>
                 <a
                   href="/terms"
@@ -225,8 +234,8 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                   href="/contact"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Contact Us</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Support &amp; issue reporting</span>
+                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Contact &amp; Feedback</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">Bug reports &amp; suggestions</span>
                 </a>
               </div>
             </div>

@@ -322,7 +322,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
             <div className="flex items-center space-x-2">
               <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F3F4F6] border border-[#E5E7EB] text-[#4B5563] text-[11px]">
                 <span className="material-symbols-outlined text-[15px] text-[#4F46E5]">memory</span>
-                <span>Sub-Pixel Alpha Cutout</span>
+                <span>32-Bit Alpha Cutout</span>
               </div>
 
               <button

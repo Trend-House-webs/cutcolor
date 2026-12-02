@@ -114,7 +114,7 @@ export const Header: React.FC<HeaderProps> = ({
                 currentView === 'contact' ? 'text-[#4F46E5] font-semibold' : 'text-[#6B7280]'
               }`}
             >
-              Contact
+              Contact &amp; Feedback
             </a>
           </nav>
 
@@ -210,7 +210,7 @@ export const Header: React.FC<HeaderProps> = ({
                     currentView === 'contact' ? 'text-[#4F46E5] font-semibold' : 'text-[#4B5563]'
                   }`}
                 >
-                  Contact
+                  Contact &amp; Feedback
                 </a>
                 <div className="pt-2 border-t border-[#E5E7EB]">
                   <span className="text-[11px] font-semibold text-[#9CA3AF] uppercase tracking-wider px-2 block mb-1">

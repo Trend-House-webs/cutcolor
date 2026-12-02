@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
@@ -10,20 +10,92 @@ interface ContactPageProps {
   onOpenHelpModal: () => void;
 }
 
+const FEEDBACK_TOPICS = [
+  'Bug Report / Technical Issue',
+  'Background Removal Quality / Edge Case',
+  'Feature Improvement',
+  'General Feedback',
+  'Other Inquiry',
+] as const;
+
 export const ContactPage: React.FC<ContactPageProps> = ({
   onNavigateHome,
   onTriggerUpload,
   onOpenHelpModal,
 }) => {
-  const [legalModalOpen, setLegalModalOpen] = React.useState(false);
-  const [legalDoc, setLegalDoc] = React.useState<LegalDocType>('feedback');
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalDoc, setLegalDoc] = useState<LegalDocType>('privacy');
+
+  const [topic, setTopic] = useState<string>(FEEDBACK_TOPICS[0]);
+  const [name, setName] = useState<string>('');
+  const [email, setEmail] = useState<string>('');
+  const [message, setMessage] = useState<string>('');
+  const [submitting, setSubmitting] = useState<boolean>(false);
+  const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
+  const [statusDetail, setStatusDetail] = useState<string>('');
 
   const handleOpenLegal = (doc: LegalDocType) => {
     setLegalDoc(doc);
     setLegalModalOpen(true);
   };
 
-  const hasConfiguredEmail = Boolean(CONFIG.CONTACT_EMAIL && CONFIG.CONTACT_EMAIL.trim().length > 0);
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
+    e.preventDefault();
+
+    const trimmedMessage = message.trim();
+    if (!topic || !trimmedMessage) {
+      setSubmitStatus('error');
+      setStatusDetail('Please select a feedback topic and enter your feedback or suggestion before submitting.');
+      return;
+    }
+
+    const endpoint = CONFIG.FEEDBACK_ENDPOINT;
+    if (!endpoint) {
+      setSubmitStatus('error');
+      setStatusDetail(
+        'The feedback submission endpoint (VITE_FEEDBACK_ENDPOINT) is not configured in this deployment yet. Please submit your report directly via our GitHub Issues page below.'
+      );
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitStatus('idle');
+    setStatusDetail('');
+
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          topic,
+          name: name.trim() || undefined,
+          email: email.trim() || undefined,
+          message: trimmedMessage,
+          source: 'cutcolor-contact-page',
+          submittedAt: new Date().toISOString(),
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error(`Server responded with status ${response.status}`);
+      }
+
+      setSubmitStatus('success');
+      setStatusDetail('Thank you for your feedback. Your submission was received.');
+      setMessage('');
+    } catch (err: unknown) {
+      const reason = err instanceof Error ? err.message : 'Network error';
+      setSubmitStatus('error');
+      setStatusDetail(
+        `We could not deliver your submission (${reason}). Please try again later or open an issue directly on GitHub.`
+      );
+    } finally {
+      setSubmitting(false);
+    }
+  };
 
   return (
     <div className="min-h-screen bg-white flex flex-col font-sans">
@@ -35,13 +107,16 @@ export const ContactPage: React.FC<ContactPageProps> = ({
       />
 
       <main className="flex-1">
-        {/* Page Hero */}
+        {/* Page Header */}
         <section className="bg-[#F9FAFB] border-b border-[#E5E7EB] py-12 sm:py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
-            <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#6B7280] mb-4">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12">
+            <nav
+              aria-label="Breadcrumb"
+              className="flex items-center gap-2 text-[13px] text-[#6B7280] mb-4"
+            >
               <a
                 href="/"
-                onClick={(e) => {
+                onClick={e => {
                   e.preventDefault();
                   onNavigateHome();
                 }}
@@ -49,254 +124,283 @@ export const ContactPage: React.FC<ContactPageProps> = ({
               >
                 Home
               </a>
-              <span>/</span>
-              <span className="text-[#111827] font-medium">Contact</span>
+              <span>&gt;</span>
+              <span className="text-[#111827] font-medium">Contact &amp; Feedback</span>
             </nav>
 
             <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
-              Support &amp; Inquiries
+              Product Support &amp; User Input
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-              Contact Us
+              Contact &amp; Feedback
             </h1>
-            <p className="text-[16px] text-[#6B7280] mt-3 leading-relaxed">
-              Have a question about CutColor&apos;s client-side background remover, need technical assistance, or want to report a browser compatibility issue? Find our support details and troubleshooting resources below.
+            <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
+              Have an idea to improve CutColor, noticed a bug, or found an image edge case that didn&apos;t process cleanly? We welcome your thoughts and technical feedback.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
-                CutColor Support &amp; Feedback
-              </span>
-              <span>•</span>
-              <span>100% Client-Side Web Application</span>
-            </div>
           </div>
         </section>
 
-        {/* Main Content */}
+        {/* Two-Column Desktop Layout (Form Left, Info Cards Right) */}
         <section className="py-12 sm:py-16">
-          <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 space-y-10 text-[15px] text-[#374151] leading-relaxed">
-            {/* How to Contact the Website Owner */}
-            <div className="space-y-4">
-              <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827]">
-                How to Contact the CutColor Team
-              </h2>
-              <p>
-                CutColor (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">{CONFIG.SITE_ORIGIN}</code>) is maintained as a static, privacy-first web application that processes images locally in your browser without a remote database or user account system.
-              </p>
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-12">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+              {/* Left / Main Column: Feedback Form */}
+              <div className="lg:col-span-7 bg-white rounded-2xl border border-[#E5E7EB] p-6 sm:p-8 shadow-xs">
+                <h2 className="text-[20px] font-headline font-bold text-[#111827] mb-1.5">
+                  Send Us Your Feedback
+                </h2>
+                <p className="text-[14px] text-[#6B7280] mb-6">
+                  Share bug reports, edge-case observations, or feature ideas to help us improve CutColor.
+                </p>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 pt-2">
-                {/* Direct Email Channel / Owner Configuration Point */}
-                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5]">
-                      <span className="material-symbols-outlined text-[22px]">mail</span>
-                    </div>
-                    <h3 className="font-headline font-bold text-[17px] text-[#111827]">
-                      Direct Owner Contact
-                    </h3>
-                    {hasConfiguredEmail ? (
-                      <p className="text-[14px] text-[#4B5563]">
-                        For general inquiries, feedback, or site administration questions, you can email the website owner directly:
-                      </p>
-                    ) : (
-                      <p className="text-[14px] text-[#4B5563]">
-                        A direct support email address has not been published yet. The site owner can configure an active contact email in <code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[12px] font-mono">src/config.ts</code> (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[12px] font-mono">CONFIG.CONTACT_EMAIL</code>).
-                      </p>
-                    )}
+                <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  {/* Feedback Topic * */}
+                  <div>
+                    <label
+                      htmlFor="feedback-topic"
+                      className="block text-[13px] font-semibold text-[#111827] mb-1.5"
+                    >
+                      Feedback Topic <span className="text-rose-600">*</span>
+                    </label>
+                    <select
+                      id="feedback-topic"
+                      name="topic"
+                      required
+                      value={topic}
+                      onChange={e => setTopic(e.target.value)}
+                      className="w-full px-3.5 py-2.5 text-[14px] text-[#111827] bg-white border border-[#E5E7EB] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] focus:border-[#4F46E5] transition-all"
+                    >
+                      {FEEDBACK_TOPICS.map(item => (
+                        <option key={item} value={item}>
+                          {item}
+                        </option>
+                      ))}
+                    </select>
                   </div>
 
-                  {hasConfiguredEmail ? (
-                    <a
-                      href={`mailto:${CONFIG.CONTACT_EMAIL}`}
-                      className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#4F46E5] hover:underline"
-                    >
-                      <span>{CONFIG.CONTACT_EMAIL}</span>
-                      <span className="material-symbols-outlined text-[16px]">arrow_forward</span>
-                    </a>
-                  ) : (
-                    <div className="p-3 rounded-xl bg-white border border-[#E5E7EB] text-[12px] text-[#6B7280] font-mono">
-                      Owner configuration key: CONFIG.CONTACT_EMAIL
+                  {/* Your Name (optional) & Your Email Address (optional) */}
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                      <label
+                        htmlFor="feedback-name"
+                        className="block text-[13px] font-semibold text-[#111827] mb-1.5"
+                      >
+                        Your Name <span className="text-[#6B7280] font-normal">(optional)</span>
+                      </label>
+                      <input
+                        id="feedback-name"
+                        name="name"
+                        type="text"
+                        autoComplete="name"
+                        value={name}
+                        onChange={e => setName(e.target.value)}
+                        placeholder="Alex Morgan"
+                        className="w-full px-3.5 py-2.5 text-[14px] text-[#111827] bg-white border border-[#E5E7EB] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] focus:border-[#4F46E5] transition-all"
+                      />
                     </div>
-                  )}
-                </div>
 
-                {/* Official Repository Channel */}
-                <div className="p-6 rounded-2xl border border-[#E5E7EB] bg-[#F9FAFB] flex flex-col justify-between space-y-4">
-                  <div className="space-y-2">
-                    <div className="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5]">
-                      <span className="material-symbols-outlined text-[22px]">code</span>
+                    <div>
+                      <label
+                        htmlFor="feedback-email"
+                        className="block text-[13px] font-semibold text-[#111827] mb-1.5"
+                      >
+                        Your Email Address{' '}
+                        <span className="text-[#6B7280] font-normal">(optional — for follow-up only)</span>
+                      </label>
+                      <input
+                        id="feedback-email"
+                        name="email"
+                        type="email"
+                        autoComplete="email"
+                        value={email}
+                        onChange={e => setEmail(e.target.value)}
+                        placeholder="you@example.com"
+                        className="w-full px-3.5 py-2.5 text-[14px] text-[#111827] bg-white border border-[#E5E7EB] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] focus:border-[#4F46E5] transition-all"
+                      />
                     </div>
-                    <h3 className="font-headline font-bold text-[17px] text-[#111827]">
-                      Technical Issues &amp; Bug Reports
-                    </h3>
-                    <p className="text-[14px] text-[#4B5563]">
-                      To report a bug, WebAssembly browser compatibility issue, or feature suggestion, you can open an issue on the project&apos;s public GitHub repository.
+                  </div>
+
+                  {/* Feedback or Suggestion * */}
+                  <div>
+                    <label
+                      htmlFor="feedback-message"
+                      className="block text-[13px] font-semibold text-[#111827] mb-1.5"
+                    >
+                      Feedback or Suggestion <span className="text-rose-600">*</span>
+                    </label>
+                    <textarea
+                      id="feedback-message"
+                      name="message"
+                      rows={5}
+                      required
+                      value={message}
+                      onChange={e => setMessage(e.target.value)}
+                      placeholder="Describe the issue, image type, browser/device details, or improvement idea..."
+                      className="w-full p-3.5 text-[14px] text-[#111827] bg-white border border-[#E5E7EB] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] focus:border-[#4F46E5] transition-all resize-y"
+                    />
+                    <p className="mt-2 text-[12px] text-[#6B7280] flex items-center gap-1.5">
+                      <span className="material-symbols-outlined text-[15px] text-emerald-600">
+                        lock
+                      </span>
+                      <span>
+                        Feedback is submitted securely to our feedback system. No account is required.
+                      </span>
                     </p>
                   </div>
 
+                  {/* Honest Submission Status Feedback */}
+                  {submitStatus === 'success' && (
+                    <div
+                      role="status"
+                      className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[13px] flex items-start gap-2.5"
+                    >
+                      <span className="material-symbols-outlined text-[18px] text-emerald-600 mt-0.5">
+                        check_circle
+                      </span>
+                      <div>
+                        <strong className="font-semibold block">Feedback Received</strong>
+                        <span>{statusDetail}</span>
+                      </div>
+                    </div>
+                  )}
+
+                  {submitStatus === 'error' && (
+                    <div
+                      role="alert"
+                      className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[13px] space-y-2"
+                    >
+                      <div className="flex items-start gap-2.5">
+                        <span className="material-symbols-outlined text-[18px] text-amber-700 mt-0.5">
+                          error
+                        </span>
+                        <div>
+                          <strong className="font-semibold block">Submission Notice</strong>
+                          <span>{statusDetail}</span>
+                        </div>
+                      </div>
+                      <div className="pl-6.5 pt-1">
+                        <a
+                          href={CONFIG.GITHUB_ISSUES_URL}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1 font-semibold text-[#4F46E5] hover:underline"
+                        >
+                          <span>Submit directly on GitHub Issues →</span>
+                        </a>
+                      </div>
+                    </div>
+                  )}
+
+                  {/* Submit Button */}
+                  <button
+                    type="submit"
+                    disabled={submitting}
+                    className="w-full sm:w-auto px-6 py-3 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-60 text-white text-[14px] font-semibold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
+                  >
+                    <span className="material-symbols-outlined text-[18px]">send</span>
+                    <span>{submitting ? 'Submitting Feedback...' : 'Submit Feedback'}</span>
+                  </button>
+                </form>
+              </div>
+
+              {/* Right Column / Sidebar: Info & Navigation Cards */}
+              <div className="lg:col-span-5 space-y-5">
+                {/* Card 1: How Feedback Helps */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB]">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">
+                      tips_and_updates
+                    </span>
+                    <h2 className="font-headline font-bold text-[16px] text-[#111827]">
+                      How Feedback Helps
+                    </h2>
+                  </div>
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed">
+                    We review every suggestion to improve cutout quality, fix edge cases, and prioritize future CutColor improvements.
+                  </p>
+                </div>
+
+                {/* Card 2: Technical Issues & Bugs */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB]">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">
+                      bug_report
+                    </span>
+                    <h2 className="font-headline font-bold text-[16px] text-[#111827]">
+                      Technical Issues &amp; Bugs
+                    </h2>
+                  </div>
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed mb-3">
+                    When reporting a bug, including your browser version, operating system, image format (JPG, PNG, WebP), and approximate file dimensions helps us resolve it quickly.
+                  </p>
                   <a
-                    href={`${CONFIG.GITHUB_REPO_URL}/issues`}
+                    href={CONFIG.GITHUB_ISSUES_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-2 text-[14px] font-semibold text-[#4F46E5] hover:underline"
+                    className="inline-flex items-center gap-1 text-[13px] font-semibold text-[#4F46E5] hover:text-[#4338CA] hover:underline"
                   >
-                    <span>GitHub Repository Issue Tracker</span>
-                    <span className="material-symbols-outlined text-[16px]">open_in_new</span>
+                    <span>Open an issue on GitHub →</span>
                   </a>
                 </div>
-              </div>
-            </div>
 
-            {/* Support & Feedback Explanation */}
-            <div className="p-6 sm:p-8 rounded-2xl bg-white border border-[#E5E7EB] shadow-2xs space-y-4">
-              <div className="flex items-center gap-2.5">
-                <span className="material-symbols-outlined text-[22px] text-[#4F46E5]">support_agent</span>
-                <h2 className="text-[19px] sm:text-[21px] font-headline font-bold text-[#111827]">
-                  How Support &amp; Privacy Inquiries Work
-                </h2>
-              </div>
-              <p className="text-[14px] text-[#4B5563] leading-relaxed">
-                Because CutColor executes all image background removal and canvas color replacement strictly inside your own web browser via WebAssembly:
-              </p>
-              <ul className="list-disc pl-5 space-y-2 text-[14px] text-[#4B5563]">
-                <li>
-                  <strong>We cannot access your uploaded photos:</strong> Your images are never transmitted to our servers. If you encounter an edge-quality issue with a specific photo, we never see the file unless you explicitly choose to share a screenshot or description when reporting a bug.
-                </li>
-                <li>
-                  <strong>No account or billing support needed:</strong> CutColor is 100% free with no user accounts, subscriptions, or stored payment data.
-                </li>
-                <li>
-                  <strong>Helpful details for bug reports:</strong> When reporting a technical problem, please include your browser name and version (e.g., Chrome, Safari, Firefox, Edge), operating system, the file format (JPG, PNG, or WebP), and approximate image resolution.
-                </li>
-              </ul>
-            </div>
+                {/* Card 3: Secure Submission */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB]">
+                  <div className="flex items-center gap-2.5 mb-2">
+                    <span className="material-symbols-outlined text-[20px] text-emerald-600">
+                      verified_user
+                    </span>
+                    <h2 className="font-headline font-bold text-[16px] text-[#111827]">
+                      Secure Submission
+                    </h2>
+                  </div>
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed">
+                    Feedback is submitted securely to our feedback system. No account is required. Please do not share sensitive personal information.
+                  </p>
+                </div>
 
-            {/* Quick Troubleshooting Before You Contact Us */}
-            <div className="space-y-4">
-              <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827]">
-                Common Support Questions &amp; Quick Fixes
-              </h2>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
-                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[14px]">
-                    First-time processing takes 10–20 seconds
-                  </h3>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    On your first visit, your browser downloads the neural model weights (~20–40 MB) from our CDN and caches them locally. Subsequent images process much faster.
-                  </p>
-                </div>
-                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[14px]">
-                    Downloaded file has a white background instead of transparent
-                  </h3>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    Make sure the background preset is set to <strong>Transparent</strong> and click <strong>Download PNG</strong>. Standard JPG files do not support alpha transparency.
-                  </p>
-                </div>
-                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[14px]">
-                    File upload rejected
-                  </h3>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    CutColor accepts standard JPG, JPEG, PNG, and WebP files up to 10 MB. If your photo exceeds 10 MB, resize or compress it slightly before uploading.
-                  </p>
-                </div>
-                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[14px]">
-                    Custom HEX color code not applying
-                  </h3>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    Enter any valid 6-character HEX code (e.g., <code className="font-mono text-[#4F46E5]">#2563EB</code>) or 3-character shorthand in the Custom Color box in the editor sidebar.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* Links to Relevant Pages & Guides */}
-            <div className="pt-8 border-t border-[#E5E7EB] space-y-6">
-              <div>
-                <h2 className="text-[18px] font-headline font-bold text-[#111827] mb-3">
-                  Helpful Pages &amp; Guides
-                </h2>
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[13px]">
-                  <a
-                    href="/how-it-works"
-                    className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                  >
-                    <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">How It Works</span>
-                    <span className="text-[12px] text-[#6B7280] mt-1">Step-by-step workflow overview</span>
-                  </a>
-                  <a
-                    href="/about"
-                    className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                  >
-                    <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">About CutColor</span>
-                    <span className="text-[12px] text-[#6B7280] mt-1">In-browser architecture &amp; specs</span>
-                  </a>
-                  <a
-                    href="/privacy"
-                    className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                  >
-                    <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Privacy Policy</span>
-                    <span className="text-[12px] text-[#6B7280] mt-1">Local processing &amp; data protection</span>
-                  </a>
-                  <a
-                    href="/terms"
-                    className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                  >
-                    <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Terms of Use</span>
-                    <span className="text-[12px] text-[#6B7280] mt-1">Commercial &amp; personal usage rights</span>
-                  </a>
-                  <a
-                    href="/how-to-make-a-background-transparent"
-                    className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                  >
-                    <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Transparent PNG Guide</span>
-                    <span className="text-[12px] text-[#6B7280] mt-1">Export 32-bit alpha cutouts</span>
-                  </a>
-                  <a
-                    href="/white-background-for-product-photos"
-                    className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
-                  >
-                    <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">White Background Guide</span>
-                    <span className="text-[12px] text-[#6B7280] mt-1">Pure #FFFFFF product photos</span>
-                  </a>
-                </div>
-              </div>
-
-              {/* Return to Homepage Tool CTA */}
-              <div className="p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div>
-                  <h3 className="font-headline font-semibold text-[17px] text-[#111827]">
-                    Return to the CutColor Background Remover
-                  </h3>
-                  <p className="text-[13px] text-[#6B7280] mt-0.5">
-                    Remove image backgrounds and change solid background colors online for free.
-                  </p>
-                </div>
-                <div className="flex items-center gap-3 shrink-0">
-                  <a
-                    href="/"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      onNavigateHome();
-                    }}
-                    className="px-4 py-2.5 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] text-[#111827] text-[13px] font-semibold transition-colors"
-                  >
-                    Back to Home
-                  </a>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      onNavigateHome();
-                      setTimeout(() => onTriggerUpload(), 100);
-                    }}
-                    className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer"
-                  >
-                    <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
-                    <span>Upload Image</span>
-                  </button>
+                {/* Card 4: Quick Navigation */}
+                <div className="p-5 sm:p-6 rounded-2xl bg-white border border-[#E5E7EB] shadow-2xs">
+                  <h2 className="font-headline font-bold text-[16px] text-[#111827] mb-3">
+                    Quick Navigation
+                  </h2>
+                  <ul className="space-y-2.5 text-[13px] font-medium">
+                    <li>
+                      <a
+                        href="/"
+                        onClick={e => {
+                          e.preventDefault();
+                          onNavigateHome();
+                        }}
+                        className="text-[#4F46E5] hover:text-[#4338CA] hover:underline flex items-center justify-between py-1"
+                      >
+                        <span>Use the Background Remover Tool →</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/how-it-works"
+                        className="text-[#4F46E5] hover:text-[#4338CA] hover:underline flex items-center justify-between py-1"
+                      >
+                        <span>How CutColor Works →</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/how-to-make-a-background-transparent"
+                        className="text-[#4F46E5] hover:text-[#4338CA] hover:underline flex items-center justify-between py-1"
+                      >
+                        <span>Transparent PNG Guide →</span>
+                      </a>
+                    </li>
+                    <li>
+                      <a
+                        href="/white-background-for-product-photos"
+                        className="text-[#4F46E5] hover:text-[#4338CA] hover:underline flex items-center justify-between py-1"
+                      >
+                        <span>White Product Photo Guide →</span>
+                      </a>
+                    </li>
+                  </ul>
                 </div>
               </div>
             </div>
@@ -304,10 +408,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
         </section>
       </main>
 
-      <Footer
-        onOpenLegalModal={handleOpenLegal}
-        onNavigateHome={onNavigateHome}
-      />
+      <Footer onOpenLegalModal={handleOpenLegal} onNavigateHome={onNavigateHome} />
 
       <LegalModal
         isOpen={legalModalOpen}

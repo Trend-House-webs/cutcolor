@@ -13,13 +13,16 @@ export const CONFIG = {
   SITE_URL: `${SITE_ORIGIN}/`,
   OG_IMAGE_URL: `${SITE_ORIGIN}/assets/aistudio/ChatGPT_Image_Oct_20__2026__02_43_40_PM_30899a20.png`,
 
-  /**
-   * OWNER CONFIGURATION POINT — Contact Details:
-   * Set CONTACT_EMAIL to a real support email address (e.g., "support@yourdomain.com")
-   * when available. Leave empty ("") if no direct email inbox is active yet.
-   */
-  CONTACT_EMAIL: '',
-  GITHUB_REPO_URL: 'https://github.com/Trend-House-webs/colorcut',
+  // Official public repository and issue tracker
+  GITHUB_REPO_URL: 'https://github.com/Trend-House-webs/cutcolor',
+  GITHUB_ISSUES_URL: 'https://github.com/Trend-House-webs/cutcolor/issues',
+
+  // Configurable feedback form submission endpoint (Formspree, Web3Forms, or Vercel API route)
+  FEEDBACK_ENDPOINT:
+    (typeof import.meta !== 'undefined' &&
+      (import.meta as unknown as { env?: Record<string, string | undefined> }).env
+        ?.VITE_FEEDBACK_ENDPOINT) ||
+    '',
 
   // Maximum image upload size in megabytes
   MAX_UPLOAD_SIZE_MB: 10,
@@ -37,5 +40,5 @@ export const CONFIG = {
   JPEG_EXPORT_QUALITY: 0.92,
 
   // Model settings
-  MODEL_NAME: 'isnet_fp16' as const, // Client-side ONNX model with high precision
+  MODEL_NAME: 'isnet_fp16' as const, // Client-side ONNX model
 };

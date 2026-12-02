@@ -24,30 +24,27 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
     setLegalModalOpen(true);
   };
 
-  const steps = [
+  const colorSwapExamples = [
     {
-      num: '01',
-      title: 'Upload Any Photo to CutColor',
-      description:
-        'Choose any portrait, headshot, product photo, or graphic in JPG, PNG, or WebP format up to 10 MB. No login, account creation, or payment is required to use our background color changer.',
+      name: 'Corporate Navy',
+      hex: '#1E3A8A',
+      rgb: 'RGB(30, 58, 138)',
+      useCase: 'Executive bios, LinkedIn portraits, and speaker profiles',
+      cutoutUrl: '/assets/samples/male_portrait_cutout.png',
     },
     {
-      num: '02',
-      title: 'Stage 1: AI Isolates the Transparent Cutout',
-      description:
-        'The neural network segmentation engine (isnet_fp16) analyzes the image in your browser memory via WebAssembly. It separates the subject from the original background, producing a 32-bit alpha transparency mask.',
+      name: 'Light Gray Slate',
+      hex: '#F3F4F6',
+      rgb: 'RGB(243, 244, 246)',
+      useCase: 'Neutral directory headshots and soft studio framing',
+      cutoutUrl: '/assets/samples/male_portrait_cutout.png',
     },
     {
-      num: '03',
-      title: 'Stage 2: Select a Color Preset or Enter Custom HEX',
-      description:
-        'Choose from 17 curated solid color presets—including corporate navy, studio white, warm beige, charcoal black, or emerald green—or type any custom 6-character HEX color code to match your exact brand guidelines.',
-    },
-    {
-      num: '04',
-      title: 'Preview and Download Full Resolution',
-      description:
-        'Preview the composited image in real time. Download as a high-quality solid-color JPG for resumes and websites, or export as a transparent PNG for graphic design overlays. Zero watermarks added.',
+      name: 'Vibrant Blue',
+      hex: '#2563EB',
+      rgb: 'RGB(37, 99, 235)',
+      useCase: 'Creator avatars, YouTube thumbnails, and team badges',
+      cutoutUrl: '/assets/samples/casual_male_cutout.png',
     },
   ];
 
@@ -65,7 +62,14 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
         <section className="bg-[#F9FAFB] border-b border-[#E5E7EB] py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12">
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-[13px] text-[#6B7280] mb-4">
-              <a href="/" onClick={(e) => { e.preventDefault(); onNavigateHome(); }} className="hover:text-[#4F46E5] transition-colors">
+              <a
+                href="/"
+                onClick={e => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }}
+                className="hover:text-[#4F46E5] transition-colors"
+              >
                 Home
               </a>
               <span>/</span>
@@ -77,21 +81,21 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
             </nav>
 
             <span className="text-[12px] font-semibold text-[#4F46E5] uppercase tracking-wider">
-              Studio Color Replacement Tutorial
+              Solid Color Replacement &amp; HEX Palette Guide
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
               Change a Photo Background Color Online
             </h1>
-            <p className="text-[16px] text-[#6B7280] mt-3 leading-relaxed max-w-3xl">
-              Remove an image background and choose a solid background color online with CutColor. Preview your result in real time and download full-resolution finished images with zero watermarks.
+            <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
+              Explore how to replace a photo&apos;s background with any of CutColor&apos;s 17 solid color presets or a custom 6-digit HEX code (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[14px] font-mono">#RRGGBB</code>), and choose the right color contrast for portraits, avatars, and brand visuals.
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
               <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-full border border-indigo-200">
                 <span className="w-1.5 h-1.5 rounded-full bg-[#4F46E5]"></span>
-                17 Presets + Custom HEX
+                17 Presets + Custom #RRGGBB
               </span>
               <span>•</span>
-              <span>In-Browser Processing • Free &amp; Private</span>
+              <span>Real-Time HTML5 Canvas Color Swapping</span>
             </div>
           </div>
         </section>
@@ -99,192 +103,176 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
         {/* Content Body */}
         <section className="py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 space-y-12">
-            
-            {/* Direct Answer Summary */}
-            <div className="p-6 sm:p-8 bg-[#F9FAFB] rounded-2xl border border-[#E5E7EB]">
-              <h2 className="text-[20px] font-headline font-bold text-[#111827] mb-2">
-                How to Change Photo Background Color Online
-              </h2>
-              <p className="text-[15px] text-[#4B5563] leading-relaxed mb-4">
-                Changing an image background color with CutColor involves two simple automated stages:
-              </p>
-              <ol className="list-decimal pl-5 space-y-2 text-[14px] text-[#374151]">
-                <li><strong>Remove original backdrop:</strong> Upload any photo; CutColor automatically cuts out the subject into an alpha transparency channel.</li>
-                <li><strong>Pick your new solid color:</strong> Choose from 17 curated color presets or enter a custom 6-digit hex code.</li>
-                <li><strong>Instant canvas compositing:</strong> The solid color renders strictly behind the subject, preserving all original foreground details.</li>
-                <li><strong>Download full-resolution export:</strong> Download as a clean solid-color JPG or keep a transparent PNG copy.</li>
-              </ol>
-            </div>
-
-            {/* The Two-Stage In-Browser Workflow */}
+            {/* 1. Visual Color-Swap Showcase */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                The Two-Stage In-Browser Workflow
+                Side-by-Side Solid Color Background Examples
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                Unlike complex graphic design suites that require manual pen tool tracing or magic wand adjustments, CutColor automates the process into two distinct, high-fidelity stages:
-              </p>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-xs space-y-2">
-                  <div className="flex items-center gap-2 font-semibold text-[#111827] text-[15px]">
-                    <span className="w-6 h-6 rounded-md bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5] text-[12px] font-bold">1</span>
-                    Stage 1: Neural Alpha Segmentation
-                  </div>
-                  <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                    The in-browser AI model (isnet_fp16) scans the image matrix to separate foreground hair, skin, and clothing from the background, creating a 32-bit transparent cutout without uploading your photo.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-xs space-y-2">
-                  <div className="flex items-center gap-2 font-semibold text-[#111827] text-[15px]">
-                    <span className="w-6 h-6 rounded-md bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5] text-[12px] font-bold">2</span>
-                    Stage 2: Precision Canvas Compositing
-                  </div>
-                  <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                    CutColor renders the chosen solid color onto an HTML5 Canvas layer positioned directly underneath the transparent cutout, creating a flawless solid-color portrait or product image.
-                  </p>
-                </div>
-              </div>
-            </div>
-
-            {/* 17 Curated Presets and Custom HEX Picker */}
-            <div className="space-y-4">
-              <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                17 Curated Solid Color Presets &amp; Custom HEX Picker
-              </h2>
-              <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                CutColor includes an extensive palette of solid studio tones designed for common photographic and professional requirements, plus a custom HEX picker for exact hex code matching:
+                Once a photo is segmented once in browser memory, switching solid background colors happens instantaneously on the HTML5 2D Canvas without re-running the neural network:
               </p>
 
-              <div className="flex flex-wrap gap-2.5 pt-1">
-                {COLOR_PRESETS.map((p, idx) => (
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-5 pt-2">
+                {colorSwapExamples.map(ex => (
                   <div
-                    key={idx}
-                    className="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border border-[#E5E7EB] bg-white text-[13px] font-medium text-[#111827] shadow-2xs"
+                    key={ex.hex}
+                    className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden shadow-2xs flex flex-col justify-between"
                   >
-                    <span
-                      className="w-4 h-4 rounded-md border border-[#D1D5DB] shrink-0"
-                      style={{
-                        backgroundColor: p.value === 'transparent' ? '#FFFFFF' : p.value,
-                        backgroundImage: p.value === 'transparent' ? 'repeating-conic-gradient(#E5E7EB 0% 25%, transparent 0% 50%) 50% / 8px 8px' : undefined
-                      }}
-                    />
-                    <span>{p.name}</span>
-                    {p.textHex && (
-                      <span className="text-[11px] font-mono text-[#6B7280]">#{p.textHex}</span>
-                    )}
+                    <div className="p-3 bg-[#F9FAFB] border-b border-[#E5E7EB]">
+                      <div
+                        className="aspect-[1200/896] w-full overflow-hidden rounded-xl border border-[#E5E7EB]"
+                        style={{ backgroundColor: ex.hex }}
+                      >
+                        <img
+                          src={ex.cutoutUrl}
+                          alt={`Portrait cutout composited over ${ex.name} (${ex.hex}) solid background`}
+                          width={600}
+                          height={448}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                    </div>
+                    <div className="p-4 space-y-1">
+                      <div className="flex items-center justify-between">
+                        <span className="font-headline font-semibold text-[15px] text-[#111827]">
+                          {ex.name}
+                        </span>
+                        <span className="font-mono text-[12px] text-[#4F46E5] font-semibold">
+                          {ex.hex}
+                        </span>
+                      </div>
+                      <div className="font-mono text-[11px] text-[#6B7280]">{ex.rgb}</div>
+                      <p className="text-[12px] text-[#4B5563] pt-1 leading-relaxed">
+                        {ex.useCase}
+                      </p>
+                    </div>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Practical Tips for Choosing Colors */}
+            {/* 2. Reference Table of All 17 Built-In Presets */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Practical Tips for Selecting the Right Background Color
+                All 17 Built-In Color Presets &amp; HEX Values
               </h2>
+              <p className="text-[15px] text-[#4B5563] leading-relaxed">
+                CutColor includes 17 one-click studio swatches in the editor sidebar, plus a custom HEX input field (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#RRGGBB</code>), native color spectrum picker, and screen eyedropper:
+              </p>
+
+              <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 pt-1">
+                {COLOR_PRESETS.map((p, idx) => (
+                  <div
+                    key={idx}
+                    className="flex items-center gap-2.5 p-3 rounded-xl border border-[#E5E7EB] bg-white text-[13px] shadow-2xs"
+                  >
+                    <span
+                      className="w-6 h-6 rounded-lg border border-[#D1D5DB] shrink-0"
+                      style={{
+                        backgroundColor: p.value === 'transparent' ? '#FFFFFF' : p.value,
+                        backgroundImage:
+                          p.value === 'transparent'
+                            ? 'repeating-conic-gradient(#E5E7EB 0% 25%, transparent 0% 50%) 50% / 8px 8px'
+                            : undefined,
+                      }}
+                    />
+                    <div className="min-w-0">
+                      <div className="font-semibold text-[#111827] truncate">{p.name}</div>
+                      <div className="text-[11px] font-mono text-[#6B7280]">
+                        {p.textHex ? `#${p.textHex}` : 'Alpha = 0'}
+                      </div>
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            {/* 3. Color-Contrast Selection Rules */}
+            <div className="space-y-4">
+              <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
+                How to Choose a Background Color That Looks Natural
+              </h2>
+              <p className="text-[15px] text-[#4B5563] leading-relaxed">
+                Because semi-transparent edge pixels (alpha values 8–248) blend slightly with the original ambient lighting of your photo, selecting an appropriate solid color makes the transition look clean:
+              </p>
+
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">Professional Resumes &amp; LinkedIn (Navy or Light Gray)</div>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    Change image background color to blue (#1E3A8A or #2563EB) or light slate (#F3F4F6) for an authoritative, clean executive headshot that stands out on recruitment profiles.
+                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827] text-[15px]">
+                    1. Match Original Ambient Brightness for Hair
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    If your portrait was photographed outdoors or in a bright room, light and mid-tone colors (Light Gray <code className="font-mono text-[12px]">#F3F4F6</code>, Beige <code className="font-mono text-[12px]">#F5F5DC</code>, Light Blue <code className="font-mono text-[12px]">#87CEEB</code>) hide bright rim-lighting on hair much better than pitch black (<code className="font-mono text-[12px]">#000000</code>).
                   </p>
                 </div>
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">E-Commerce &amp; Product Catalogs (Pure White)</div>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    Select pure white (#FFFFFF) for product photos on eBay, Amazon, Etsy, or Shopify to maintain compliance with marketplace catalog standards.
+
+                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827] text-[15px]">
+                    2. Maintain Clothing-to-Backdrop Contrast
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Avoid picking a background hex code that matches the subject&apos;s jacket or shirt. Pair dark suits with Light Gray (<code className="font-mono text-[12px]">#F3F4F6</code>) or Sky Blue, and pair white shirts with Navy (<code className="font-mono text-[12px]">#1E3A8A</code>) or Dark Gray (<code className="font-mono text-[12px]">#374151</code>).
                   </p>
                 </div>
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">Social Media Avatars &amp; Creator Profiles (Vibrant Tones)</div>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    Use high-contrast backdrop tones like Emerald Green (#22C55E), Yellow (#FACC15), or Purple (#9333EA) to make circular profile avatars instantly recognizable in mobile feeds.
+
+                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827] text-[15px]">
+                    3. Custom Brand HEX Matching (#RRGGBB)
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    For company team directories, paste your brand&apos;s exact 6-character hex code into the <strong>Custom Color</strong> box in the editor sidebar so every employee portrait shares the same RGB backdrop.
                   </p>
                 </div>
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-[#111827]">Document &amp; ID Photos (Neutral Off-White)</div>
-                  <p className="text-[#6B7280] leading-relaxed">
-                    Select light gray or off-white presets for centered portraits. Note: Always check specific official photo specifications with your local issuing authority.
+
+                <div className="p-5 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827] text-[15px]">
+                    4. High-Saturation Avatars for Small Feeds
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    For 48×48 px or 64×64 px social media avatars, saturated colors like Yellow (<code className="font-mono text-[12px]">#FACC15</code>), Green (<code className="font-mono text-[12px]">#22C55E</code>), or Purple (<code className="font-mono text-[12px]">#8B5CF6</code>) create strong silhouette separation at small sizes.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Solid Color vs AI Scene Hallucination */}
-            <div className="p-6 sm:p-8 bg-white border border-[#E5E7EB] rounded-2xl shadow-xs space-y-3">
-              <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">palette</span>
-                <h2 className="text-[19px] font-headline font-bold text-[#111827]">
-                  Solid Color Replacement vs. Generated AI Background Scenes
-                </h2>
-              </div>
-              <p className="text-[14px] text-[#4B5563] leading-relaxed">
-                CutColor is a dedicated solid background color changer. It does not synthesize imaginary outdoor scenery, virtual coffee shops, or generative AI room backgrounds.
-              </p>
-              <p className="text-[14px] text-[#4B5563] leading-relaxed">
-                This is a deliberate architectural advantage: generative background tools frequently introduce lighting mismatches, warped perspective angles, and synthetic artifacts. CutColor's solid-color replacement preserves the natural lighting, shadows, and true color accuracy of your original subject.
-              </p>
-            </div>
-
-            {/* Supported Formats and Limitations */}
-            <div className="p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] space-y-3">
-              <h3 className="font-headline font-semibold text-[17px] text-[#111827]">
-                Supported Formats &amp; Technical Notes
-              </h3>
-              <ul className="text-[13px] text-[#4B5563] space-y-1.5 list-disc pl-5">
-                <li><strong>Supported Inputs:</strong> Single JPG, PNG, or WebP photo up to 10 MB.</li>
-                <li><strong>Single Photo Workflow:</strong> CutColor processes one photo at a time; batch multi-photo conversion is not supported.</li>
-                <li><strong>Private In-Memory Execution:</strong> Neural model inference runs locally via WebAssembly with zero server photo uploads.</li>
-                <li><strong>Initial Model Weight Cache:</strong> First run downloads model weights (~20–40 MB) from CDN and caches them locally for subsequent speed.</li>
-              </ul>
-            </div>
-
-            {/* Questions & Direct Answers (AEO) */}
+            {/* 4. Focused Color Replacement FAQ */}
             <div className="pt-8 border-t border-[#E5E7EB] space-y-6">
               <div>
                 <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-1">
-                  Frequently Asked Questions About Changing Background Colors
+                  Background Color Replacement Questions
                 </h2>
                 <p className="text-[14px] text-[#6B7280]">
-                  Direct answers to common questions about solid background colors, HEX values, and edge blending.
+                  Answers about custom HEX input, eyedropper sampling, and solid-color exports.
                 </p>
               </div>
 
               <div className="space-y-4 text-[14px]">
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can I change an image background to a custom solid color?
+                    Does changing the background color re-run the AI model?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    Yes. CutColor provides 17 curated solid color presets (including studio white, neutral grays, deep navy, vibrant greens, and pastels) plus a custom HEX picker (<code className="text-[#4F46E5] font-mono">#RRGGBB</code>) allowing you to match any brand or creative palette.
+                    No. The neural network runs only once when you upload the image. Every color swatch or custom HEX change simply redraws the solid fill layer beneath your cached transparent cutout on the HTML5 2D Canvas in milliseconds.
                   </p>
                 </div>
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Can CutColor replace a photo background with an outdoor scene or photograph?
+                    Can I enter a 3-digit or 6-digit HEX code?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    No. CutColor is dedicated to precision solid-color studio backgrounds and transparent cutouts. It does not replace backdrops with external photographs or generate synthetic AI backgrounds.
+                    Yes. The custom HEX input accepts standard 6-character codes (such as <code className="text-[#4F46E5] font-mono">2563EB</code>) as well as 3-character shorthand codes (such as <code className="text-[#4F46E5] font-mono">F00</code>, which automatically expands to <code className="text-[#4F46E5] font-mono">#FF0000</code>) and displays the live R, G, B channel breakdown.
                   </p>
                 </div>
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <h3 className="font-semibold text-[#111827] text-[15px]">
-                    How does CutColor blend edges when applying dark or vibrant colors?
+                    Can I upload a custom background image or gradient instead of a solid color?
                   </h3>
                   <p className="text-[#4B5563] leading-relaxed">
-                    CutColor uses sub-pixel 2D canvas alpha compositing. The neural network calculates partial transparency values along hair strands and soft borders, allowing the new solid color to blend naturally without harsh jagged outlines.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    What export format should I choose for solid-color backgrounds?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    For solid-color backgrounds, choose JPG. A high-quality solid-color JPG yields a smaller file size than PNG while maintaining crisp subject details, making it ideal for profile headshots, e-commerce listings, and web pages.
+                    No. CutColor is built specifically for transparent cutouts and uniform solid-color fills. To place your subject over a custom photo or gradient, download the 32-bit transparent PNG and layer it in your preferred graphic editor.
                   </p>
                 </div>
               </div>
@@ -293,7 +281,7 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
             {/* Related Guides & Internal Links */}
             <div className="pt-8 border-t border-[#E5E7EB]">
               <h2 className="text-[18px] font-headline font-bold text-[#111827] mb-3">
-                Related Guides &amp; Tutorials
+                Related Guides &amp; Architecture
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[13px]">
                 <a
@@ -301,21 +289,21 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">White Background for Products</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">E-commerce white photo guide</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">Single-item #FFFFFF product guide</span>
                 </a>
                 <a
                   href="/how-to-make-a-background-transparent"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Transparent PNG Guide</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Export 32-bit alpha cutouts</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">32-bit RGBA alpha verification</span>
                 </a>
                 <a
                   href="/how-it-works"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
                   <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">How CutColor Works</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser 3-step workflow</span>
+                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser WebAssembly pipeline</span>
                 </a>
               </div>
             </div>
@@ -324,10 +312,10 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
             <div className="p-6 sm:p-8 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] flex flex-col sm:flex-row items-center justify-between gap-4">
               <div>
                 <h3 className="font-headline font-semibold text-[18px] text-[#111827]">
-                  Change a photo background color now
+                  Test all 17 solid color presets or custom HEX codes
                 </h3>
                 <p className="text-[13px] text-[#6B7280] mt-0.5">
-                  Upload your photo to CutColor. Choose from 17 presets or pick any custom HEX color.
+                  Upload your photo on the homepage to preview solid background colors in real time.
                 </p>
               </div>
               <button
@@ -345,17 +333,13 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
                 <span>Open Background Color Tool</span>
               </button>
             </div>
-
           </div>
         </section>
 
         <AdSenseUnit />
       </main>
 
-      <Footer
-        onOpenLegalModal={handleOpenLegal}
-        onNavigateHome={onNavigateHome}
-      />
+      <Footer onOpenLegalModal={handleOpenLegal} onNavigateHome={onNavigateHome} />
 
       <LegalModal
         isOpen={legalModalOpen}
