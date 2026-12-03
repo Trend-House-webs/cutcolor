@@ -10,6 +10,7 @@ import {
   RgbColor,
 } from '../utils/imageProcessing';
 import { BrandLogo } from './BrandLogo';
+import { SvgIcon } from './SvgIcon';
 
 interface EditorWorkspaceProps {
   currentImage: ImageData;
@@ -222,7 +223,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
           {/* File info badge & removal status */}
           <div className="hidden sm:flex items-center space-x-2">
             <div className="flex items-center space-x-2 px-2.5 py-1 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] text-[#6B7280] font-mono text-[11px]">
-              <span className="material-symbols-outlined text-[15px] text-[#4B5563]">image</span>
+              <SvgIcon name="image" size={15} className="text-[#4B5563]" />
               <span className="text-[#111827] font-medium truncate max-w-[140px] md:max-w-[200px]">
                 {currentImage.name}
               </span>
@@ -248,7 +249,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
             aria-label="Reset canvas zoom and color"
             className="px-2.5 sm:px-3 py-1.5 rounded-lg text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] text-[12px] sm:text-[13px] font-medium flex items-center gap-1 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[17px]">restart_alt</span>
+            <SvgIcon name="restart_alt" size={17} />
             <span className="hidden sm:inline">Reset</span>
           </button>
 
@@ -259,9 +260,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
             aria-label="Change uploaded image"
             className="px-3 sm:px-3.5 py-1.5 rounded-xl border border-[#E5E7EB] bg-white text-[#111827] hover:bg-[#F9FAFB] hover:border-[#CBD5E1] text-[12px] sm:text-[13px] font-medium flex items-center gap-1.5 transition-all shadow-xs active:scale-95 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[17px] text-[#4F46E5]">
-              add_photo_alternate
-            </span>
+            <SvgIcon name="add_photo_alternate" size={17} className="text-[#4F46E5]" />
             <span className="hidden sm:inline">Change Image</span>
             <span className="sm:hidden text-[11px]">Change</span>
           </button>
@@ -287,7 +286,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] disabled:opacity-40 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
                 title="Zoom Out"
               >
-                <span className="material-symbols-outlined text-[17px] sm:text-[18px]">zoom_out</span>
+                <SvgIcon name="zoom_out" size={18} />
               </button>
 
               <span className="px-1.5 font-mono text-[11px] sm:text-[12px] text-[#4B5563] min-w-[46px] text-center font-medium">
@@ -302,7 +301,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] disabled:opacity-40 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
                 title="Zoom In"
               >
-                <span className="material-symbols-outlined text-[17px] sm:text-[18px]">zoom_in</span>
+                <SvgIcon name="zoom_in" size={18} />
               </button>
 
               <div className="h-4 w-px bg-[#E5E7EB] mx-1" />
@@ -313,7 +312,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                 aria-label="Fit to Screen"
                 className="px-2 py-1 rounded-lg text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] text-[11px] font-medium flex items-center gap-1 transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
               >
-                <span className="material-symbols-outlined text-[15px] sm:text-[16px]">fit_screen</span>
+                <SvgIcon name="fit_screen" size={16} />
                 <span>Fit</span>
               </button>
             </div>
@@ -321,7 +320,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
             {/* Canvas Badges & Fullscreen */}
             <div className="flex items-center space-x-2">
               <div className="hidden sm:inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#F3F4F6] border border-[#E5E7EB] text-[#4B5563] text-[11px]">
-                <span className="material-symbols-outlined text-[15px] text-[#4F46E5]">memory</span>
+                <SvgIcon name="memory" size={15} className="text-[#4F46E5]" />
                 <span>32-Bit Alpha Cutout</span>
               </div>
 
@@ -332,7 +331,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                 className="w-7 h-7 sm:w-8 sm:h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
                 title="Toggle Fullscreen"
               >
-                <span className="material-symbols-outlined text-[17px] sm:text-[18px]">fullscreen</span>
+                <SvgIcon name="fullscreen" size={18} />
               </button>
             </div>
           </div>
@@ -389,7 +388,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                     className="w-full h-full object-contain bg-white"
                   />
                   <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs text-[#111827] px-2.5 py-1 rounded-md text-[11px] font-medium border border-[#E5E7EB] flex items-center gap-1.5 shadow-sm">
-                    <span className="material-symbols-outlined text-[14px] text-[#4F46E5]">visibility</span>
+                    <SvgIcon name="visibility" size={14} className="text-[#4F46E5]" />
                     <span>Original Reference</span>
                   </div>
                 </div>
@@ -424,7 +423,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                     : 'bg-white/95 hover:bg-white text-[#111827] border border-[#E5E7EB]'
                 }`}
               >
-                <span className="material-symbols-outlined text-[18px]">compare</span>
+                <SvgIcon name="compare" size={18} />
                 <span>Hold to Compare</span>
               </button>
             </div>
@@ -484,9 +483,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                       {preset.value === 'transparent' ? (
                         <span className="w-full h-full rounded-lg checkerboard-pattern-sm flex items-center justify-center relative overflow-hidden">
                           {isActive && (
-                            <span className="material-symbols-outlined text-[#4F46E5] text-[20px] font-bold">
-                              check
-                            </span>
+                            <SvgIcon name="check" size={20} className="text-[#4F46E5]" />
                           )}
                         </span>
                       ) : (
@@ -494,10 +491,12 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                           style={{ backgroundColor: preset.value }}
                           className="w-full h-full rounded-lg swatch-inset-shadow flex items-center justify-center"
                         >
-                          <span
-                            className={`material-symbols-outlined text-[18px] transition-opacity ${
+                          <SvgIcon
+                            name="check"
+                            size={18}
+                            className={`transition-opacity ${
                               isActive
-                                ? 'opacity-100 font-bold'
+                                ? 'opacity-100'
                                 : 'opacity-0 group-hover:opacity-40'
                             } ${
                               ['#FFFFFF', '#F3F4F6', '#F5F5DC', '#FACC15', '#87CEEB'].includes(
@@ -506,9 +505,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                                 ? 'text-slate-800'
                                 : 'text-white'
                             }`}
-                          >
-                            check
-                          </span>
+                          />
                         </span>
                       )}
                     </button>
@@ -545,9 +542,11 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                       }}
                       className="w-full h-full flex items-center justify-center"
                     >
-                      <span className="material-symbols-outlined text-white/90 text-[18px] group-hover:scale-110 transition-transform">
-                        colorize
-                      </span>
+                      <SvgIcon
+                        name="colorize"
+                        size={18}
+                        className="text-white/90 group-hover:scale-110 transition-transform"
+                      />
                     </div>
                   </div>
 
@@ -581,7 +580,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
                     aria-label="Sample screen color with eyedropper"
                     className="w-10 h-10 rounded-lg border border-[#E5E7EB] bg-white hover:bg-[#F3F4F6] text-[#6B7280] hover:text-[#111827] flex items-center justify-center transition-colors focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[20px]">colorize</span>
+                    <SvgIcon name="colorize" size={20} />
                   </button>
                 </div>
 
@@ -615,7 +614,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
               className="w-full py-3 px-4 rounded-xl bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white font-headline font-semibold text-[14px] sm:text-[15px] shadow-xs flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
               id="download-png-btn"
             >
-              <span className="material-symbols-outlined text-[20px]">download</span>
+              <SvgIcon name="download" size={20} />
               <span>
                 {isTransparent
                   ? 'Download PNG — Transparent'
@@ -632,7 +631,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
               className="w-full py-2.5 px-4 rounded-xl border border-[#E5E7EB] bg-white hover:bg-[#F9FAFB] text-[#111827] font-semibold text-[13px] flex items-center justify-center gap-2 transition-all active:scale-[0.98] disabled:opacity-50 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer"
               id="download-jpg-btn"
             >
-              <span className="material-symbols-outlined text-[18px] text-[#6B7280]">image</span>
+              <SvgIcon name="image" size={18} className="text-[#6B7280]" />
               <span>
                 {isTransparent
                   ? 'Download JPG — Solid White'
@@ -642,7 +641,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
 
             {/* Quality & License Subtext Note */}
             <div className="pt-1.5 flex items-center justify-center gap-1.5 text-[#6B7280] text-[12px] text-center">
-              <span className="material-symbols-outlined text-[15px] text-[#10B981]">verified</span>
+              <SvgIcon name="verified" size={15} className="text-[#10B981]" />
               <span>Full resolution • No watermark • 100% Free</span>
             </div>
           </div>
@@ -656,9 +655,7 @@ export const EditorWorkspace: React.FC<EditorWorkspaceProps> = ({
           aria-live="polite"
           className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 bg-[#111827] text-white px-4 py-2.5 rounded-xl shadow-xl flex items-center gap-2 text-[13px] font-medium animate-in fade-in slide-in-from-bottom-3 duration-200"
         >
-          <span className="material-symbols-outlined text-[#10B981] text-[18px]">
-            check_circle
-          </span>
+          <SvgIcon name="check_circle" size={18} className="text-[#10B981]" />
           <span>{toastMessage}</span>
         </div>
       )}

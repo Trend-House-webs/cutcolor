@@ -51,13 +51,22 @@ export const FaqSection: React.FC = () => {
                     <span className="font-headline font-semibold text-[15px] sm:text-[16px] text-[#111827]">
                       {item.question}
                     </span>
-                    <span
-                      className={`material-symbols-outlined text-[#6B7280] transition-transform duration-200 shrink-0 ${
+                    <svg
+                      aria-hidden="true"
+                      width="20"
+                      height="20"
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="currentColor"
+                      strokeWidth="2"
+                      strokeLinecap="round"
+                      strokeLinejoin="round"
+                      className={`text-[#4B5563] transition-transform duration-200 shrink-0 ${
                         isOpen ? 'rotate-180 text-[#4F46E5]' : ''
                       }`}
                     >
-                      expand_more
-                    </span>
+                      <path d="m6 9 6 6 6-6" />
+                    </svg>
                   </button>
                 </h3>
 

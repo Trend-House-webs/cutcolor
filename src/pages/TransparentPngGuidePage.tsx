@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
+import { SvgIcon } from '../components/SvgIcon';
 
 interface TransparentPngGuidePageProps {
   onNavigateHome: () => void;
@@ -126,7 +127,7 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
             {/* 2. Why JPG Flattens Alpha to Solid White */}
             <div className="p-6 sm:p-8 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-4">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[22px] text-amber-700">warning</span>
+                <SvgIcon name="warning" size={22} className="text-amber-700" />
                 <h2 className="text-[19px] font-headline font-bold text-amber-950">
                   Why Exporting or Resaving as JPG Destroys Transparency
                 </h2>
@@ -214,40 +215,40 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
                 <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <div className="font-semibold text-rose-700 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px]">cancel</span>
+                    <SvgIcon name="cancel" size={16} />
                     Screenshotting the Checkerboard Preview
                   </div>
-                  <p className="text-[#6B7280] leading-relaxed">
+                  <p className="text-[#4B5563] leading-relaxed">
                     The gray-and-white checkerboard in the editor is only a visual indicator of transparency. Taking a screenshot bakes those gray squares directly into the image. Always click <strong>Download PNG — Transparent</strong>.
                   </p>
                 </div>
 
                 <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <div className="font-semibold text-rose-700 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px]">cancel</span>
+                    <SvgIcon name="cancel" size={16} />
                     Sending PNGs Through Standard Chat Compression
                   </div>
-                  <p className="text-[#6B7280] leading-relaxed">
+                  <p className="text-[#4B5563] leading-relaxed">
                     Many mobile messaging apps automatically convert standard photo attachments to JPEG to save data, turning transparent backgrounds solid white or black. Send the file as a document/file attachment or via cloud storage.
                   </p>
                 </div>
 
                 <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <div className="font-semibold text-rose-700 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px]">cancel</span>
+                    <SvgIcon name="cancel" size={16} />
                     Copying &amp; Pasting via Non-Alpha Clipboards
                   </div>
-                  <p className="text-[#6B7280] leading-relaxed">
+                  <p className="text-[#4B5563] leading-relaxed">
                     Right-clicking and copying an image into older system clipboards can replace the alpha channel with a solid black background. Import the downloaded <code className="font-mono text-[12px]">.png</code> file directly into your design canvas.
                   </p>
                 </div>
 
                 <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <div className="font-semibold text-rose-700 flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[16px]">cancel</span>
+                    <SvgIcon name="cancel" size={16} />
                     Translucent Glass or Mesh Expectations
                   </div>
-                  <p className="text-[#6B7280] leading-relaxed">
+                  <p className="text-[#4B5563] leading-relaxed">
                     While the alpha mask handles outer subject boundaries, clear glass, tinted lenses, or fine mesh still contain the RGB colors of whatever was behind them in the original photo.
                   </p>
                 </div>
@@ -346,7 +347,7 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                 }}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
+                <SvgIcon name="cloud_upload" size={18} />
                 <span>Open Transparent PNG Tool</span>
               </button>
             </div>

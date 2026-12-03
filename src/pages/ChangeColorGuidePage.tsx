@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
+import { SvgIcon } from '../components/SvgIcon';
 import { COLOR_PRESETS } from '../data/samples';
 
 interface ChangeColorGuidePageProps {
@@ -412,7 +413,7 @@ export const ChangeColorGuidePage: React.FC<ChangeColorGuidePageProps> = ({
                 }}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]">palette</span>
+                <SvgIcon name="palette" size={18} />
                 <span>Open Background Color Tool</span>
               </button>
             </div>

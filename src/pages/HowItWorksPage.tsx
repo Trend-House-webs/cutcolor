@@ -3,6 +3,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
+import { SvgIcon } from '../components/SvgIcon';
 
 interface HowItWorksPageProps {
   onNavigateHome: () => void;
@@ -148,9 +149,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
                           key={i}
                           className="inline-flex items-center gap-1 text-[12px] font-medium px-2.5 py-1 rounded-lg bg-[#F9FAFB] border border-[#E5E7EB] text-[#374151]"
                         >
-                          <span className="material-symbols-outlined text-[14px] text-emerald-600">
-                            memory
-                          </span>
+                          <SvgIcon name="memory" size={14} className="text-emerald-600" />
                           {spec}
                         </span>
                       ))}
@@ -174,9 +173,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-[13px]">
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-2.5">
                   <div className="flex items-center gap-2 font-semibold text-emerald-800 text-[15px]">
-                    <span className="material-symbols-outlined text-emerald-600 text-[20px]">
-                      lock
-                    </span>
+                    <SvgIcon name="lock" size={20} className="text-emerald-600" />
                     Stays 100% Inside Your Browser RAM
                   </div>
                   <ul className="list-disc pl-5 space-y-1.5 text-[#4B5563] leading-relaxed">
@@ -189,9 +186,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-2.5">
                   <div className="flex items-center gap-2 font-semibold text-[#111827] text-[15px]">
-                    <span className="material-symbols-outlined text-[#4F46E5] text-[20px]">
-                      cloud_download
-                    </span>
+                    <SvgIcon name="cloud_download" size={20} className="text-[#4F46E5]" />
                     Fetched Over HTTPS (Static Assets Only)
                   </div>
                   <ul className="list-disc pl-5 space-y-1.5 text-[#4B5563] leading-relaxed">
@@ -206,7 +201,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
             {/* 3. Hardware Requirements & Performance Characteristics */}
             <div className="p-6 sm:p-8 bg-white rounded-2xl border border-[#E5E7EB] space-y-4">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">speed</span>
+                <SvgIcon name="speed" size={20} className="text-[#4F46E5]" />
                 <h2 className="text-[20px] font-headline font-bold text-[#111827]">
                   Hardware Requirements &amp; Architectural Trade-Offs
                 </h2>
@@ -284,7 +279,7 @@ export const HowItWorksPage: React.FC<HowItWorksPageProps> = ({
                 }}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
+                <SvgIcon name="cloud_upload" size={18} />
                 <span>Open Tool &amp; Upload</span>
               </button>
             </div>

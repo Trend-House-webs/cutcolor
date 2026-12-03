@@ -1,4 +1,5 @@
 import React from 'react';
+import { SvgIcon, SvgIconName } from './SvgIcon';
 
 export const HowItWorksSection: React.FC = () => {
   const orderedSteps = [
@@ -28,7 +29,7 @@ export const HowItWorksSection: React.FC = () => {
     },
   ];
 
-  const features = [
+  const features: { icon: SvgIconName; title: string; description: string }[] = [
     {
       icon: 'palette',
       title: '1-Click Background Remover & Color Changer',
@@ -90,7 +91,7 @@ export const HowItWorksSection: React.FC = () => {
                     <span className="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-100 flex items-center justify-center text-[#4F46E5] font-headline font-bold text-[15px] tabular-nums">
                       {step.num}
                     </span>
-                    <span className="text-[12px] text-[#6B7280] font-medium">
+                    <span className="text-[12px] text-[#4B5563] font-medium">
                       Step {step.num} of 4
                     </span>
                   </div>
@@ -134,7 +135,7 @@ export const HowItWorksSection: React.FC = () => {
                 className="p-6 sm:p-7 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB] flex items-start gap-4"
               >
                 <div className="w-11 h-11 rounded-xl bg-white border border-[#E5E7EB] flex items-center justify-center text-[#4F46E5] shrink-0">
-                  <span className="material-symbols-outlined text-[22px]">{feat.icon}</span>
+                  <SvgIcon name={feat.icon} size={22} />
                 </div>
                 <div>
                   <h3 className="font-headline font-semibold text-[18px] text-[#111827] mb-1.5">

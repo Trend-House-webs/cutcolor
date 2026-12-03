@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
+import { SvgIcon } from '../components/SvgIcon';
 import { CONFIG } from '../config';
 
 interface ContactPageProps {
@@ -266,9 +267,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       className="w-full p-3.5 text-[14px] text-[#111827] bg-white border border-[#E5E7EB] rounded-xl focus:outline-hidden focus:ring-2 focus:ring-[#4F46E5] focus:border-[#4F46E5] transition-all resize-y"
                     />
                     <p className="mt-2 text-[12px] text-[#6B7280] flex items-center gap-1.5">
-                      <span className="material-symbols-outlined text-[15px] text-emerald-600">
-                        lock
-                      </span>
+                      <SvgIcon name="lock" size={15} className="text-emerald-600" />
                       <span>
                         Feedback is submitted securely to our feedback system. No account is required.
                       </span>
@@ -281,9 +280,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       role="status"
                       className="p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-[13px] flex items-start gap-2.5"
                     >
-                      <span className="material-symbols-outlined text-[18px] text-emerald-600 mt-0.5">
-                        check_circle
-                      </span>
+                      <SvgIcon name="check_circle" size={18} className="text-emerald-600 mt-0.5" />
                       <div>
                         <strong className="font-semibold block">Feedback Received</strong>
                         <span>{statusDetail}</span>
@@ -297,9 +294,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       className="p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-950 text-[13px] space-y-2"
                     >
                       <div className="flex items-start gap-2.5">
-                        <span className="material-symbols-outlined text-[18px] text-amber-700 mt-0.5">
-                          error
-                        </span>
+                        <SvgIcon name="error" size={18} className="text-amber-700 mt-0.5" />
                         <div>
                           <strong className="font-semibold block">Submission Notice</strong>
                           <span>{statusDetail}</span>
@@ -324,7 +319,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     disabled={submitting}
                     className="w-full sm:w-auto px-6 py-3 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-60 text-white text-[14px] font-semibold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
-                    <span className="material-symbols-outlined text-[18px]">send</span>
+                    <SvgIcon name="send" size={18} />
                     <span>{submitting ? 'Sending...' : 'Submit Feedback'}</span>
                   </button>
                 </form>
@@ -335,9 +330,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 {/* Card 1: How Feedback Helps */}
                 <div className="p-5 sm:p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB]">
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">
-                      tips_and_updates
-                    </span>
+                    <SvgIcon name="tips_and_updates" size={20} className="text-[#4F46E5]" />
                     <h2 className="font-headline font-bold text-[16px] text-[#111827]">
                       How Feedback Helps
                     </h2>
@@ -350,9 +343,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 {/* Card 2: Technical Issues & Bugs */}
                 <div className="p-5 sm:p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB]">
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="material-symbols-outlined text-[20px] text-[#4F46E5]">
-                      bug_report
-                    </span>
+                    <SvgIcon name="bug_report" size={20} className="text-[#4F46E5]" />
                     <h2 className="font-headline font-bold text-[16px] text-[#111827]">
                       Technical Issues &amp; Bugs
                     </h2>
@@ -373,9 +364,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 {/* Card 3: Secure Submission */}
                 <div className="p-5 sm:p-6 rounded-2xl bg-[#F9FAFB] border border-[#E5E7EB]">
                   <div className="flex items-center gap-2.5 mb-2">
-                    <span className="material-symbols-outlined text-[20px] text-emerald-600">
-                      verified_user
-                    </span>
+                    <SvgIcon name="verified_user" size={20} className="text-emerald-600" />
                     <h2 className="font-headline font-bold text-[16px] text-[#111827]">
                       Secure Submission
                     </h2>

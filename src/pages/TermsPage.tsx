@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
+import { SvgIcon } from '../components/SvgIcon';
 
 interface TermsPageProps {
   onNavigateHome: () => void;
@@ -69,9 +70,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
             
             {/* Core Principle Callout */}
             <div className="p-5 sm:p-6 rounded-2xl bg-indigo-50/70 border border-indigo-200/80 text-indigo-950 flex items-start gap-4">
-              <span className="material-symbols-outlined text-[26px] text-[#4F46E5] shrink-0 mt-0.5">
-                gavel
-              </span>
+              <SvgIcon name="gavel" size={26} className="text-[#4F46E5] shrink-0 mt-0.5" />
               <div>
                 <h2 className="font-headline font-bold text-[17px] text-indigo-950 mb-1">
                   You Retain 100% Ownership of Your Content
@@ -207,7 +206,7 @@ export const TermsPage: React.FC<TermsPageProps> = ({
                 onClick={onTriggerUpload}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
+                <SvgIcon name="cloud_upload" size={18} />
                 <span>Upload Image Now</span>
               </button>
             </div>

@@ -3,6 +3,7 @@ import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
+import { SvgIcon } from '../components/SvgIcon';
 
 interface WhiteBackgroundGuidePageProps {
   onNavigateHome: () => void;
@@ -147,7 +148,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2 text-[13px]">
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs space-y-2">
                   <div className="font-semibold text-[#111827] text-[15px] flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px] text-[#4F46E5]">contrast</span>
+                    <SvgIcon name="contrast" size={18} className="text-[#4F46E5]" />
                     Avoid White-on-White Bleed
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
@@ -157,7 +158,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs space-y-2">
                   <div className="font-semibold text-[#111827] text-[15px] flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px] text-[#4F46E5]">wb_twilight</span>
+                    <SvgIcon name="wb_twilight" size={18} className="text-[#4F46E5]" />
                     Minimize Harsh Base Shadows
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
@@ -167,7 +168,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
 
                 <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] shadow-2xs space-y-2">
                   <div className="font-semibold text-[#111827] text-[15px] flex items-center gap-1.5">
-                    <span className="material-symbols-outlined text-[18px] text-[#4F46E5]">center_focus_strong</span>
+                    <SvgIcon name="center_focus_strong" size={18} className="text-[#4F46E5]" />
                     Keep Full Depth of Field
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
@@ -180,7 +181,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
             {/* 3. Explicit Tool Limits & Non-Certification Disclosure */}
             <div className="p-6 sm:p-8 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-4">
               <div className="flex items-center gap-2">
-                <span className="material-symbols-outlined text-[22px] text-amber-700">info</span>
+                <SvgIcon name="info" size={22} className="text-amber-700" />
                 <h2 className="text-[19px] font-headline font-bold text-amber-950">
                   Real Tool Limits for Product &amp; ID Photos (Read Before Starting)
                 </h2>
@@ -312,7 +313,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
                 }}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
+                <SvgIcon name="cloud_upload" size={18} />
                 <span>Open Product White BG Tool</span>
               </button>
             </div>

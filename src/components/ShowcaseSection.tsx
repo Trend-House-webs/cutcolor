@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { ComparisonState } from '../types';
+import { SvgIcon } from './SvgIcon';
 
 interface ShowcaseSectionProps {
   customOriginalUrl?: string;
@@ -39,12 +40,12 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
             <h2 className="text-[26px] sm:text-[34px] font-headline font-bold text-[#111827] mt-1 tracking-tight">
               See the Magic: Three Visual States
             </h2>
-            <p className="text-[15px] text-[#6B7280] mt-1.5 max-w-2xl">
+            <p className="text-[15px] text-[#4B5563] mt-1.5 max-w-2xl">
               Inspect how the AI segments fine edges, preserves transparent alpha channels, and renders vibrant solid backgrounds without altering the subject.
             </p>
           </div>
 
-          {/* Quick Focus Tabs for Small Screens */}
+          {/* Quick Focus Tabs for Small Screens — WCAG AA >= 4.5:1 contrast on #F3F4F6 */}
           <div className="inline-flex p-1 rounded-xl bg-[#F3F4F6] border border-[#E5E7EB] self-start md:self-auto">
             <button
               type="button"
@@ -52,7 +53,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
               className={`px-3.5 sm:px-4 py-1.5 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                 activeTab === 'original'
                   ? 'bg-white text-[#111827] shadow-xs'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  : 'text-[#374151] hover:text-[#111827]'
               }`}
             >
               Original
@@ -63,7 +64,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
               className={`px-3.5 sm:px-4 py-1.5 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                 activeTab === 'cutout'
                   ? 'bg-white text-[#111827] shadow-xs'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  : 'text-[#374151] hover:text-[#111827]'
               }`}
             >
               Cutout (Alpha)
@@ -74,7 +75,7 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
               className={`px-3.5 sm:px-4 py-1.5 rounded-lg text-[13px] font-medium transition-all cursor-pointer ${
                 activeTab === 'solid'
                   ? 'bg-white text-[#111827] shadow-xs'
-                  : 'text-[#6B7280] hover:text-[#111827]'
+                  : 'text-[#374151] hover:text-[#111827]'
               }`}
             >
               Solid Background
@@ -94,12 +95,12 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
           >
             <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between bg-white">
               <span className="text-[14px] font-semibold text-[#111827] flex items-center gap-2">
-                <span className="w-5 h-5 rounded-full bg-[#F3F4F6] text-[#4B5563] flex items-center justify-center text-[11px] font-bold">
+                <span className="w-5 h-5 rounded-full bg-[#F3F4F6] text-[#374151] flex items-center justify-center text-[11px] font-bold">
                   1
                 </span>
                 Original Image
               </span>
-              <span className="text-[11px] text-[#6B7280] bg-[#F3F4F6] px-2.5 py-0.5 rounded-full font-medium">
+              <span className="text-[11px] text-[#374151] bg-[#F3F4F6] px-2.5 py-0.5 rounded-full font-medium">
                 Unedited Background
               </span>
             </div>
@@ -109,14 +110,13 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
                 src={originalImage}
                 alt="Original subject with original visible background"
                 width={600}
-                height={400}
+                height={448}
                 loading="lazy"
                 decoding="async"
-                referrerPolicy="no-referrer"
                 className="w-full h-full object-contain select-none"
               />
-              <div className="absolute bottom-3 left-3 bg-white/90 backdrop-blur-xs text-[#111827] px-2.5 py-1 rounded-lg text-[11px] font-medium border border-[#E5E7EB] shadow-xs flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#6B7280]">photo_camera</span>
+              <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs text-[#111827] px-2.5 py-1 rounded-lg text-[11px] font-medium border border-[#E5E7EB] shadow-xs flex items-center gap-1.5">
+                <SvgIcon name="photo_camera" size={14} className="text-[#4B5563]" />
                 <span>Original Photograph</span>
               </div>
             </div>
@@ -150,11 +150,10 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
                 height={448}
                 loading="lazy"
                 decoding="async"
-                referrerPolicy="no-referrer"
                 className="w-full h-full object-contain select-none"
               />
               <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs text-[#111827] px-2.5 py-1 rounded-lg text-[11px] font-medium border border-[#E5E7EB] shadow-xs flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#4F46E5]">grid_view</span>
+                <SvgIcon name="grid_view" size={14} className="text-[#4F46E5]" />
                 <span>Checkerboard Transparency</span>
               </div>
             </div>
@@ -208,14 +207,13 @@ export const ShowcaseSection: React.FC<ShowcaseSectionProps> = ({
                 src={cutoutImage}
                 alt="Subject composited over chosen solid background"
                 width={600}
-                height={400}
+                height={448}
                 loading="lazy"
                 decoding="async"
-                referrerPolicy="no-referrer"
                 className="w-full h-full object-contain select-none"
               />
               <div className="absolute bottom-3 left-3 bg-white/95 backdrop-blur-xs text-[#111827] px-2.5 py-1 rounded-lg text-[11px] font-medium border border-[#E5E7EB] shadow-xs flex items-center gap-1.5">
-                <span className="material-symbols-outlined text-[14px] text-[#4F46E5]">palette</span>
+                <SvgIcon name="palette" size={14} className="text-[#4F46E5]" />
                 <span>Solid Fill: <strong className="font-mono">{studioColor}</strong></span>
               </div>
             </div>

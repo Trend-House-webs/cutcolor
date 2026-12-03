@@ -12,8 +12,8 @@ interface AdSenseUnitProps {
 
 /**
  * Reusable Google AdSense ad unit ("ad 2", slot 6406217436).
- * Safely initializes once per mounted component instance and prevents
- * duplicate pushes across React Strict Mode or component re-renders.
+ * Reserves a strict fixed-height container to prevent Cumulative Layout Shift (CLS)
+ * and safely initializes once per mounted component instance.
  */
 export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({ className = '' }) => {
   const insRef = useRef<HTMLModElement | null>(null);
@@ -24,7 +24,6 @@ export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({ className = '' }) => {
     const insElement = insRef.current;
     if (!insElement) return;
 
-    // Prevent duplicate initialization in React Strict Mode or if already processed by AdSense
     if (
       initializedRef.current ||
       insElement.getAttribute('data-adsbygoogle-status') ||
@@ -46,11 +45,11 @@ export const AdSenseUnit: React.FC<AdSenseUnitProps> = ({ className = '' }) => {
       aria-label="Advertisement"
       className={`w-full max-w-4xl mx-auto px-4 sm:px-6 md:px-12 my-8 overflow-hidden min-h-[250px] sm:min-h-[120px] md:min-h-[100px] flex flex-col items-center justify-center bg-[#F9FAFB]/60 rounded-2xl border border-[#E5E7EB]/60 ${className}`.trim()}
     >
-      <div className="w-full min-h-[250px] sm:min-h-[120px] md:min-h-[90px] flex items-center justify-center">
+      <div className="w-full min-h-[250px] sm:min-h-[120px] md:min-h-[90px] overflow-hidden flex items-center justify-center">
         <ins
           ref={insRef}
           className="adsbygoogle w-full"
-          style={{ display: 'block', minHeight: '90px' }}
+          style={{ display: 'block', minHeight: '90px', width: '100%' }}
           data-ad-client="ca-pub-6848191601714172"
           data-ad-slot="6406217436"
           data-ad-format="auto"

@@ -511,7 +511,22 @@ export default function App({ initialView }: AppProps = {}) {
                   onClick={handleTriggerUpload}
                   className="w-full h-11 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white font-semibold rounded-xl flex items-center justify-center gap-2 active:scale-95 shadow-md shadow-[#4F46E5]/20 cursor-pointer"
                 >
-                  <span className="material-symbols-outlined text-[20px]">upload</span>
+                  <svg
+                    aria-hidden="true"
+                    width="20"
+                    height="20"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="shrink-0"
+                  >
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" x2="12" y1="3" y2="15" />
+                  </svg>
                   <span>Upload Image Now</span>
                 </button>
               </div>

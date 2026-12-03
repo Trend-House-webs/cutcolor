@@ -196,6 +196,31 @@ async function prerenderAllPages() {
     }
     console.log(`  ✓ Verified exactly 1 primary H1: "${page.expectedH1}"`);
 
+    // Verify zero Material Symbols / Icons spans remain in rendered markup
+    if (renderedApp.includes('material-symbols') || renderedApp.includes('material-icons')) {
+      console.error(`❌ Page ${page.path} still contains material-symbols or material-icons class!`);
+      process.exit(1);
+    }
+
+    // Verify all <img> tags have a valid, non-empty src pointing to an existing file in public/
+    const imgTags = renderedApp.match(/<img\b[^>]*>/gi) || [];
+    for (const imgTag of imgTags) {
+      const srcMatch = imgTag.match(/\bsrc="([^"]*)"/i);
+      if (!srcMatch || !srcMatch[1] || srcMatch[1].trim() === '') {
+        console.error(`❌ Page ${page.path} contains an <img> with empty or missing src: ${imgTag}`);
+        process.exit(1);
+      }
+      const imgSrc = srcMatch[1].trim();
+      if (imgSrc.startsWith('/')) {
+        const publicAssetPath = path.resolve('public', imgSrc.slice(1));
+        if (!fs.existsSync(publicAssetPath) || fs.statSync(publicAssetPath).size === 0) {
+          console.error(`❌ Page ${page.path} references missing or 0-byte local image: ${imgSrc}`);
+          process.exit(1);
+        }
+      }
+    }
+    console.log(`  ✓ Verified all ${imgTags.length} <img> tags have valid non-empty src attributes`);
+
     if (page.view === 'home') {
       const normalizedHtml = renderedApp
         .replace(/&#x27;/g, "'")

@@ -95,7 +95,6 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                   height={300}
                   loading="lazy"
                   decoding="async"
-                  referrerPolicy="no-referrer"
                   className={`w-full h-full ${card.imageFit} group-hover:scale-103 transition-transform duration-300`}
                 />
                 <div className="absolute top-3 left-3 bg-white/95 backdrop-blur-xs px-2.5 py-1 rounded-lg text-[11px] font-medium text-[#111827] border border-[#E5E7EB] shadow-xs">
@@ -109,16 +108,28 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                   <h3 className="font-headline font-semibold text-[17px] text-[#111827] mb-2 leading-snug group-hover:text-[#4F46E5] transition-colors">
                     {card.title}
                   </h3>
-                  <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed">
                     {card.description}
                   </p>
                 </div>
 
                 <div className="mt-5 pt-3.5 border-t border-[#E5E7EB] flex items-center text-[#4F46E5] text-[13px] font-semibold gap-1.5">
                   <span>{card.cta}</span>
-                  <span className="material-symbols-outlined text-[16px] group-hover:translate-x-1 transition-transform">
-                    arrow_forward
-                  </span>
+                  <svg
+                    aria-hidden="true"
+                    width="16"
+                    height="16"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="2"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    className="inline-block shrink-0 group-hover:translate-x-1 transition-transform"
+                  >
+                    <path d="M5 12h14" />
+                    <path d="m12 5 7 7-7 7" />
+                  </svg>
                 </div>
               </div>
             </div>

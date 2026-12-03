@@ -1,4 +1,5 @@
 import React from 'react';
+import { SvgIcon } from './SvgIcon';
 
 interface ComparisonSample {
   id: string;
@@ -14,14 +15,17 @@ interface ComparisonSample {
   observation: string;
 }
 
+const HEADPHONES_ORIGINAL_ASSET = '/assets/samples/headphones_original.jpg';
+const HEADPHONES_CUTOUT_ASSET = '/assets/samples/headphones_transparent.png';
+
 const COMPARISON_SAMPLES: ComparisonSample[] = [
   {
     id: 'product-hardware',
     title: 'High-Contrast Product Cutout',
     category: 'Transparent PNG Maker Output',
     qualityTier: 'High Accuracy',
-    originalUrl: '/assets/samples/headphones_original.jpg',
-    cutoutUrl: '/assets/samples/headphones_transparent.png',
+    originalUrl: HEADPHONES_ORIGINAL_ASSET,
+    cutoutUrl: HEADPHONES_CUTOUT_ASSET,
     beforeAlt: 'Original studio headphones product photo before background removal',
     afterAlt: 'Before and after free background remover cutout on a product photo',
     afterLabel: 'After (Transparent PNG)',
@@ -92,82 +96,85 @@ export const EdgeCaseComparison: React.FC = () => {
 
         {/* Before / After Visual Comparison Grid (Fixed 1200x896 aspect ratio to keep CLS at 0) */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          {COMPARISON_SAMPLES.map(sample => (
-            <div
-              key={sample.id}
-              className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden flex flex-col justify-between"
-            >
-              <div>
-                {/* Card Header */}
-                <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between gap-2">
-                  <div>
-                    <h3 className="font-headline font-semibold text-[15px] text-[#111827]">
-                      {sample.title}
-                    </h3>
-                    <span className="text-[12px] text-[#6B7280]">{sample.category}</span>
-                  </div>
-                  <span
-                    className={`text-[11px] font-semibold px-2.5 py-1 rounded-md shrink-0 ${
-                      sample.qualityTier === 'High Accuracy'
-                        ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
-                        : 'bg-amber-50 text-amber-800 border border-amber-200'
-                    }`}
-                  >
-                    {sample.qualityTier}
-                  </span>
-                </div>
+          {COMPARISON_SAMPLES.map(sample => {
+            const beforeSrc = sample.originalUrl || HEADPHONES_ORIGINAL_ASSET;
+            const afterSrc = sample.cutoutUrl || HEADPHONES_CUTOUT_ASSET;
 
-                {/* Side-by-Side Before & After Visual Slots with explicit width/height */}
-                <div className="grid grid-cols-2 border-b border-[#E5E7EB] bg-[#F9FAFB]">
-                  <div className="relative border-r border-[#E5E7EB] p-2">
-                    <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg bg-[#F3F4F6]">
-                      <img
-                        src={sample.originalUrl}
-                        alt={sample.beforeAlt}
-                        width={600}
-                        height={448}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
+            return (
+              <div
+                key={sample.id}
+                className="bg-white rounded-2xl border border-[#E5E7EB] overflow-hidden flex flex-col justify-between"
+              >
+                <div>
+                  {/* Card Header */}
+                  <div className="p-4 border-b border-[#E5E7EB] flex items-center justify-between gap-2">
+                    <div>
+                      <h3 className="font-headline font-semibold text-[15px] text-[#111827]">
+                        {sample.title}
+                      </h3>
+                      <span className="text-[12px] text-[#4B5563]">{sample.category}</span>
                     </div>
-                    <span className="mt-1.5 block text-center text-[11px] font-medium text-[#6B7280]">
-                      Before (Original)
-                    </span>
-                  </div>
-
-                  <div className="relative p-2">
-                    <div
-                      className={`aspect-[1200/896] w-full overflow-hidden rounded-lg border border-[#E5E7EB]/60 ${
-                        sample.afterBgStyle ? '' : 'checkerboard-pattern-sm'
+                    <span
+                      className={`text-[11px] font-semibold px-2.5 py-1 rounded-md shrink-0 ${
+                        sample.qualityTier === 'High Accuracy'
+                          ? 'bg-emerald-50 text-emerald-700 border border-emerald-200'
+                          : 'bg-amber-50 text-amber-800 border border-amber-200'
                       }`}
-                      style={sample.afterBgStyle}
                     >
-                      <img
-                        src={sample.cutoutUrl}
-                        alt={sample.afterAlt}
-                        width={600}
-                        height={448}
-                        loading="lazy"
-                        decoding="async"
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover"
-                      />
-                    </div>
-                    <span className="mt-1.5 block text-center text-[11px] font-medium text-[#4F46E5]">
-                      {sample.afterLabel}
+                      {sample.qualityTier}
                     </span>
                   </div>
+
+                  {/* Side-by-Side Before & After Visual Slots with explicit width/height and valid non-empty src */}
+                  <div className="grid grid-cols-2 border-b border-[#E5E7EB] bg-[#F9FAFB]">
+                    <div className="relative border-r border-[#E5E7EB] p-2">
+                      <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg bg-[#F3F4F6]">
+                        <img
+                          src={beforeSrc}
+                          alt={sample.beforeAlt}
+                          width={600}
+                          height={448}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover block"
+                        />
+                      </div>
+                      <span className="mt-1.5 block text-center text-[11px] font-medium text-[#4B5563]">
+                        Before (Original)
+                      </span>
+                    </div>
+
+                    <div className="relative p-2">
+                      <div
+                        className={`aspect-[1200/896] w-full overflow-hidden rounded-lg border border-[#E5E7EB]/60 ${
+                          sample.afterBgStyle ? '' : 'checkerboard-pattern-sm'
+                        }`}
+                        style={sample.afterBgStyle}
+                      >
+                        <img
+                          src={afterSrc}
+                          alt={sample.afterAlt}
+                          width={600}
+                          height={448}
+                          loading="lazy"
+                          decoding="async"
+                          className="w-full h-full object-cover block"
+                        />
+                      </div>
+                      <span className="mt-1.5 block text-center text-[11px] font-medium text-[#4F46E5]">
+                        {sample.afterLabel}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Technical Observation */}
+                <div className="p-4 text-[13px] text-[#4B5563] leading-relaxed bg-white">
+                  <p>{sample.observation}</p>
                 </div>
               </div>
-
-              {/* Technical Observation */}
-              <div className="p-4 text-[13px] text-[#4B5563] leading-relaxed bg-white">
-                <p>{sample.observation}</p>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
 
         {/* Structured Comparison: What Works Best vs. Known Limitations */}
@@ -175,9 +182,7 @@ export const EdgeCaseComparison: React.FC = () => {
           {/* What Works Best */}
           <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-[20px] text-emerald-600">
-                check_circle
-              </span>
+              <SvgIcon name="check_circle" size={20} className="text-emerald-600" />
               <h3 className="font-headline font-bold text-[17px] text-[#111827]">
                 What Works Best
               </h3>
@@ -198,9 +203,7 @@ export const EdgeCaseComparison: React.FC = () => {
           {/* Known Limitations */}
           <div className="bg-white p-6 rounded-2xl border border-[#E5E7EB] space-y-3">
             <div className="flex items-center gap-2.5">
-              <span className="material-symbols-outlined text-[20px] text-amber-600">
-                report_problem
-              </span>
+              <SvgIcon name="report_problem" size={20} className="text-amber-600" />
               <h3 className="font-headline font-bold text-[17px] text-[#111827]">
                 Known Limitations &amp; Difficult Edges
               </h3>

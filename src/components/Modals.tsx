@@ -1,4 +1,5 @@
 import React from 'react';
+import { SvgIcon } from './SvgIcon';
 
 interface ProcessingModalProps {
   isOpen: boolean;
@@ -28,9 +29,7 @@ export const ProcessingModal: React.FC<ProcessingModalProps> = ({
         {/* Animated Processing Loader Ring */}
         <div className="relative w-16 h-16 mx-auto flex items-center justify-center">
           <div className="absolute inset-0 rounded-full border-4 border-indigo-100 border-t-[#4F46E5] animate-spin" />
-          <span className="material-symbols-outlined text-[#4F46E5] text-[26px]">
-            auto_awesome
-          </span>
+          <SvgIcon name="auto_awesome" size={26} className="text-[#4F46E5]" />
         </div>
 
         <div className="space-y-1.5">
@@ -105,7 +104,7 @@ export const ErrorModal: React.FC<ErrorModalProps> = ({
     >
       <div className="w-full max-w-md p-6 sm:p-8 bg-white rounded-2xl shadow-xl border border-rose-200 text-center space-y-5 transform scale-100 transition-all">
         <div className="w-14 h-14 rounded-full bg-rose-50 text-[#F43F5E] flex items-center justify-center mx-auto">
-          <span className="material-symbols-outlined text-[30px]">error_outline</span>
+          <SvgIcon name="error_outline" size={30} />
         </div>
 
         <div className="space-y-1.5">
@@ -169,9 +168,10 @@ export const InfoModal: React.FC<InfoModalProps> = ({ isOpen, title, content, on
           <button
             type="button"
             onClick={onClose}
+            aria-label="Close dialog"
             className="p-1 rounded-lg text-[#6B7280] hover:bg-[#F3F4F6] cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <SvgIcon name="close" size={20} />
           </button>
         </div>
 

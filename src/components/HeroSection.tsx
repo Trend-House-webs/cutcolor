@@ -144,7 +144,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 Upload Your Image to Remove Background
               </h2>
 
-              <p className="text-[13px] sm:text-[14px] text-[#6B7280] mb-5 sm:mb-6">
+              <p className="text-[13px] sm:text-[14px] text-[#4B5563] mb-5 sm:mb-6">
                 Drag and drop your photo here, or click to browse from your device
               </p>
 
@@ -227,11 +227,11 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                   <div className="w-8 h-8 rounded-lg overflow-hidden bg-[#F3F4F6] shrink-0 border border-[#E5E7EB]">
                     <img
                       src={sample.thumbnailUrl || sample.originalUrl}
-                      alt={sample.category || sample.name}
+                      alt=""
+                      aria-hidden="true"
                       width={32}
                       height={32}
                       decoding="async"
-                      referrerPolicy="no-referrer"
                       className="w-full h-full object-cover"
                     />
                   </div>

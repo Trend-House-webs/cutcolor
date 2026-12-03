@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { LegalModal, LegalDocType } from '../components/LegalPages';
+import { SvgIcon } from '../components/SvgIcon';
 
 interface AboutPageProps {
   onNavigateHome: () => void;
@@ -84,7 +85,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
             <div className="bg-[#F9FAFB] p-6 sm:p-8 rounded-2xl border border-[#E5E7EB]">
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 rounded-xl bg-indigo-100 flex items-center justify-center text-[#4F46E5]">
-                  <span className="material-symbols-outlined text-[22px]">memory</span>
+                  <SvgIcon name="memory" size={22} />
                 </div>
                 <div>
                   <h2 className="font-headline font-bold text-[18px] text-[#111827]">
@@ -255,7 +256,7 @@ export const AboutPage: React.FC<AboutPageProps> = ({
                 onClick={onTriggerUpload}
                 className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-5 py-2.5 rounded-xl shadow-xs transition-colors flex items-center gap-2 cursor-pointer shrink-0"
               >
-                <span className="material-symbols-outlined text-[18px]">cloud_upload</span>
+                <SvgIcon name="cloud_upload" size={18} />
                 <span>Upload Image Now</span>
               </button>
             </div>

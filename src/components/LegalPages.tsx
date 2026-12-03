@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { CONFIG } from '../config';
+import { SvgIcon } from './SvgIcon';
 
 export type LegalDocType = 'privacy' | 'terms' | 'api' | 'feedback';
 
@@ -30,7 +31,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         <div className="p-4 sm:p-6 border-b border-[#E5E7EB] flex items-center justify-between bg-[#F9FAFB]">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 rounded-lg bg-[#4F46E5] flex items-center justify-center text-white shrink-0">
-              <span className="material-symbols-outlined text-[18px]">verified_user</span>
+              <SvgIcon name="verified_user" size={18} />
             </div>
             <div>
               <h2
@@ -51,7 +52,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
             aria-label="Close modal"
             className="w-8 h-8 rounded-lg flex items-center justify-center text-[#6B7280] hover:text-[#111827] hover:bg-[#F3F4F6] transition-colors cursor-pointer"
           >
-            <span className="material-symbols-outlined text-[20px]">close</span>
+            <SvgIcon name="close" size={20} />
           </button>
         </div>
 
@@ -108,9 +109,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
           {activeTab === 'privacy' && (
             <div className="space-y-4">
               <div className="p-3.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-[13px] flex items-start gap-2.5">
-                <span className="material-symbols-outlined text-[20px] text-emerald-600 shrink-0">
-                  security
-                </span>
+                <SvgIcon name="security" size={20} className="text-emerald-600 shrink-0 mt-0.5" />
                 <div>
                   <strong className="block font-semibold">Local Image Processing</strong>
                   Image segmentation, color replacement, and exports run inside your browser&apos;s WebAssembly sandbox. Your photos are not uploaded to our servers.
@@ -233,7 +232,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
                     href="/contact"
                     className="px-4 py-2 bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold rounded-xl shadow-xs transition-colors inline-flex items-center gap-1.5"
                   >
-                    <span className="material-symbols-outlined text-[17px]">mail</span>
+                    <SvgIcon name="mail" size={17} />
                     <span>Open Contact &amp; Feedback Page</span>
                   </a>
                   <a
@@ -253,7 +252,7 @@ export const LegalModal: React.FC<LegalModalProps> = ({
         {/* Modal Footer */}
         <div className="p-4 sm:p-5 border-t border-[#E5E7EB] bg-[#F9FAFB] flex items-center justify-between">
           <div className="text-[12px] text-[#6B7280] flex items-center gap-1.5">
-            <span className="material-symbols-outlined text-[16px] text-emerald-600">verified</span>
+            <SvgIcon name="verified" size={16} className="text-emerald-600" />
             <span>Client-side WebAssembly Engine</span>
           </div>
 
