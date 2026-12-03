@@ -18,6 +18,10 @@ const FEEDBACK_TOPICS = [
   'Other Inquiry',
 ] as const;
 
+const FORMSPREE_ENDPOINT =
+  import.meta.env?.VITE_FEEDBACK_ENDPOINT?.trim() ||
+  'https://formspree.io/f/moedgyqp';
+
 export const ContactPage: React.FC<ContactPageProps> = ({
   onNavigateHome,
   onTriggerUpload,
@@ -30,6 +34,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const [name, setName] = useState<string>('');
   const [email, setEmail] = useState<string>('');
   const [message, setMessage] = useState<string>('');
+  const [gotcha, setGotcha] = useState<string>('');
   const [submitting, setSubmitting] = useState<boolean>(false);
   const [submitStatus, setSubmitStatus] = useState<'idle' | 'success' | 'error'>('idle');
   const [statusDetail, setStatusDetail] = useState<string>('');
@@ -42,50 +47,58 @@ export const ContactPage: React.FC<ContactPageProps> = ({
   const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    const trimmedMessage = message.trim();
-    if (!topic || !trimmedMessage) {
+    // Hidden spam honeypot check: abort silently if filled
+    if (gotcha) {
+      return;
+    }
+
+    if (!topic.trim() || !message.trim()) {
       setSubmitStatus('error');
       setStatusDetail('Please select a feedback topic and enter your feedback or suggestion before submitting.');
       return;
     }
 
-    const endpoint = CONFIG.FEEDBACK_ENDPOINT;
-    if (!endpoint) {
-      setSubmitStatus('error');
-      setStatusDetail(
-        'The feedback submission endpoint (VITE_FEEDBACK_ENDPOINT) is not configured in this deployment yet. Please submit your report directly via our GitHub Issues page below.'
-      );
-      return;
-    }
+    const payload: Record<string, string> = {
+      topic: topic.trim(),
+      message: message.trim(),
+      _subject: `[CutColor Feedback] ${topic.trim()}`,
+    };
+    if (name.trim()) payload.name = name.trim();
+    if (email.trim()) payload.email = email.trim();
 
     setSubmitting(true);
     setSubmitStatus('idle');
     setStatusDetail('');
 
     try {
-      const response = await fetch(endpoint, {
+      const response = await fetch(FORMSPREE_ENDPOINT, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
           Accept: 'application/json',
         },
-        body: JSON.stringify({
-          topic,
-          name: name.trim() || undefined,
-          email: email.trim() || undefined,
-          message: trimmedMessage,
-          source: 'cutcolor-contact-page',
-          submittedAt: new Date().toISOString(),
-        }),
+        body: JSON.stringify(payload),
       });
 
-      if (!response.ok) {
-        throw new Error(`Server responded with status ${response.status}`);
-      }
+      const data = await response.json().catch(() => null);
 
-      setSubmitStatus('success');
-      setStatusDetail('Thank you for your feedback. Your submission was received.');
-      setMessage('');
+      if (response.ok) {
+        setSubmitStatus('success');
+        setStatusDetail('Thank you! Your feedback has been submitted.');
+        setTopic(FEEDBACK_TOPICS[0]);
+        setName('');
+        setEmail('');
+        setMessage('');
+        setGotcha('');
+      } else {
+        const formspreeError =
+          data?.errors?.map((err: { message: string }) => err.message).join(', ') ||
+          `Server responded with status ${response.status}`;
+        setSubmitStatus('error');
+        setStatusDetail(
+          `We could not submit your feedback (${formspreeError}). Please check your input and try again, or report the issue on GitHub Issues.`
+        );
+      }
     } catch (err: unknown) {
       const reason = err instanceof Error ? err.message : 'Network error';
       setSubmitStatus('error');
@@ -154,16 +167,30 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                 </p>
 
                 <form onSubmit={handleSubmit} className="space-y-5" noValidate>
+                  {/* Visually Hidden Honeypot Field for Spam Prevention */}
+                  <div className="sr-only" aria-hidden="true">
+                    <label htmlFor="_gotcha">Do not fill this field</label>
+                    <input
+                      id="_gotcha"
+                      type="text"
+                      name="_gotcha"
+                      tabIndex={-1}
+                      autoComplete="off"
+                      value={gotcha}
+                      onChange={e => setGotcha(e.target.value)}
+                    />
+                  </div>
+
                   {/* Feedback Topic * */}
                   <div>
                     <label
-                      htmlFor="feedback-topic"
+                      htmlFor="topic"
                       className="block text-[13px] font-semibold text-[#111827] mb-1.5"
                     >
                       Feedback Topic <span className="text-rose-600">*</span>
                     </label>
                     <select
-                      id="feedback-topic"
+                      id="topic"
                       name="topic"
                       required
                       value={topic}
@@ -182,13 +209,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                     <div>
                       <label
-                        htmlFor="feedback-name"
+                        htmlFor="name"
                         className="block text-[13px] font-semibold text-[#111827] mb-1.5"
                       >
                         Your Name <span className="text-[#6B7280] font-normal">(optional)</span>
                       </label>
                       <input
-                        id="feedback-name"
+                        id="name"
                         name="name"
                         type="text"
                         autoComplete="name"
@@ -201,14 +228,14 @@ export const ContactPage: React.FC<ContactPageProps> = ({
 
                     <div>
                       <label
-                        htmlFor="feedback-email"
+                        htmlFor="email"
                         className="block text-[13px] font-semibold text-[#111827] mb-1.5"
                       >
                         Your Email Address{' '}
                         <span className="text-[#6B7280] font-normal">(optional — for follow-up only)</span>
                       </label>
                       <input
-                        id="feedback-email"
+                        id="email"
                         name="email"
                         type="email"
                         autoComplete="email"
@@ -223,13 +250,13 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                   {/* Feedback or Suggestion * */}
                   <div>
                     <label
-                      htmlFor="feedback-message"
+                      htmlFor="message"
                       className="block text-[13px] font-semibold text-[#111827] mb-1.5"
                     >
                       Feedback or Suggestion <span className="text-rose-600">*</span>
                     </label>
                     <textarea
-                      id="feedback-message"
+                      id="message"
                       name="message"
                       rows={5}
                       required
@@ -280,7 +307,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                       </div>
                       <div className="pl-6.5 pt-1">
                         <a
-                          href={CONFIG.GITHUB_ISSUES_URL}
+                          href="https://github.com/Trend-House-webs/cutcolor/issues"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="inline-flex items-center gap-1 font-semibold text-[#4F46E5] hover:underline"
@@ -298,7 +325,7 @@ export const ContactPage: React.FC<ContactPageProps> = ({
                     className="w-full sm:w-auto px-6 py-3 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] disabled:opacity-60 text-white text-[14px] font-semibold rounded-xl shadow-xs transition-all flex items-center justify-center gap-2 cursor-pointer"
                   >
                     <span className="material-symbols-outlined text-[18px]">send</span>
-                    <span>{submitting ? 'Submitting Feedback...' : 'Submit Feedback'}</span>
+                    <span>{submitting ? 'Sending...' : 'Submit Feedback'}</span>
                   </button>
                 </form>
               </div>
