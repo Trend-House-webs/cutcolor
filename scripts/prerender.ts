@@ -175,8 +175,48 @@ async function prerenderAllPages() {
     process.exit(1);
   }
 
-  const baseHtmlTemplate = fs.readFileSync(distIndexPath, 'utf-8');
+  let baseHtmlTemplate = fs.readFileSync(distIndexPath, 'utf-8');
   const rootRegex = /<div id="root">[\s\S]*?<\/div>/;
+
+  // Strip any residual Google Fonts links if present
+  baseHtmlTemplate = baseHtmlTemplate.replace(
+    /<link[^>]*href="https:\/\/fonts\.(googleapis|gstatic)\.com[^"]*"[^>]*>\s*/gi,
+    ''
+  );
+
+  // Locate and inline generated CSS bundle(s) to eliminate render-blocking stylesheet requests
+  const cssLinkRegex = /<link\s+[^>]*rel="stylesheet"[^>]*href="([^"]+\.css)"[^>]*>/gi;
+  let cssMatch: RegExpExecArray | null;
+  const cssLinksToReplace: { fullTag: string; cssContent: string; href: string }[] = [];
+
+  while ((cssMatch = cssLinkRegex.exec(baseHtmlTemplate)) !== null) {
+    const fullTag = cssMatch[0];
+    const href = cssMatch[1];
+    if (href.startsWith('/')) {
+      const cssFilePath = path.resolve('dist', href.slice(1));
+      if (fs.existsSync(cssFilePath)) {
+        const cssContent = fs.readFileSync(cssFilePath, 'utf-8').trim();
+        cssLinksToReplace.push({ fullTag, cssContent, href });
+      }
+    }
+  }
+
+  for (const item of cssLinksToReplace) {
+    baseHtmlTemplate = baseHtmlTemplate.replace(
+      item.fullTag,
+      `<style data-inlined-css="${item.href}">${item.cssContent}</style>`
+    );
+    console.log(`✓ Inlined render-blocking CSS bundle ${item.href} (${item.cssContent.length} bytes) directly into <head>`);
+  }
+
+  if (/<link\s+[^>]*rel="stylesheet"/i.test(baseHtmlTemplate)) {
+    console.error('❌ Render-blocking <link rel="stylesheet"> still present in baseHtmlTemplate!');
+    process.exit(1);
+  }
+  if (/fonts\.(googleapis|gstatic)\.com/i.test(baseHtmlTemplate)) {
+    console.error('❌ Google Fonts reference still present in baseHtmlTemplate!');
+    process.exit(1);
+  }
 
   for (const page of PAGES) {
     console.log(`\n📄 Prerendering [${page.path}] (view: ${page.view})...`);

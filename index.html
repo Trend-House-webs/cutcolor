@@ -154,32 +154,16 @@
     <!-- Critical Above-the-Fold CSS for Instant First Paint & Zero Layout Shift -->
     <style>
       *,::before,::after{box-sizing:border-box}
-      html{font-family:Inter,"Inter Fallback",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;-webkit-text-size-adjust:100%}
+      html{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;-webkit-text-size-adjust:100%}
       body{margin:0;background-color:#ffffff;color:#111827;-webkit-font-smoothing:antialiased}
       header{height:64px;min-height:64px}
       #hero{background-color:#ffffff;border-bottom:1px solid #e5e7eb}
-      #hero h1{font-family:"Plus Jakarta Sans","Plus Jakarta Sans Fallback",system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;font-weight:800;line-height:1.15;color:#111827;margin:0 0 1rem 0}
+      #hero h1{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,"Helvetica Neue",Arial,sans-serif;font-weight:800;line-height:1.15;color:#111827;margin:0 0 1rem 0}
       #hero p{line-height:1.625;color:#4b5563}
       #upload-card{min-height:390px}
       #drop-zone{min-height:264px}
       @media(min-width:640px){#upload-card{min-height:430px}#drop-zone{min-height:304px}}
     </style>
-
-    <!-- Google Fonts: Lightweight UI text fonts only (Inter & Plus Jakarta Sans, non-blocking preload with display=swap) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      onload="this.onload=null;this.rel='stylesheet'"
-    />
-    <noscript>
-      <link
-        rel="stylesheet"
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap"
-      />
-    </noscript>
   </head>
   <body class="bg-white text-[#111827] antialiased">
     <div id="root"></div>

@@ -62,13 +62,10 @@ const BRANDED_404_HTML = `<!doctype html>
     <meta name="description" content="The page you requested could not be found. Return to CutColor AI to remove image backgrounds and replace colors." />
     <meta name="robots" content="noindex, nofollow" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
     <style>
       *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
       body {
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, "Helvetica Neue", Arial, sans-serif;
         background-color: #FFFFFF; color: #111827; min-height: 100vh;
         display: flex; flex-direction: column; justify-content: space-between;
         -webkit-font-smoothing: antialiased;

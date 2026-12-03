@@ -37,17 +37,17 @@ function scheduleDeferredAdSense(): void {
     window.addEventListener(evt, loadAdSense, { once: true, passive: true });
   }
 
-  // Fallback timeout after initial paint and LCP settle
-  window.setTimeout(loadAdSense, 3500);
+  // Fallback timeout after initial paint and LCP settle (6500ms)
+  window.setTimeout(loadAdSense, 6500);
 }
 
-const container = document.getElementById('root')!;
+const rootEl = document.getElementById('root')!;
 
 // Use hydrateRoot if prerendered HTML exists from static build, otherwise createRoot
-if (container.hasChildNodes()) {
-  hydrateRoot(container, <App />);
+if (rootEl.hasChildNodes()) {
+  hydrateRoot(rootEl, <App />);
 } else {
-  createRoot(container).render(<App />);
+  createRoot(rootEl).render(<App />);
 }
 
 scheduleDeferredAdSense();

@@ -15,7 +15,7 @@ interface ComparisonSample {
   observation: string;
 }
 
-const HEADPHONES_ORIGINAL_ASSET = '/assets/samples/headphones_original.jpg';
+const HEADPHONES_ORIGINAL_ASSET = '/assets/samples/product_headphones.jpg';
 const HEADPHONES_CUTOUT_ASSET = '/assets/samples/headphones_transparent.png';
 
 const COMPARISON_SAMPLES: ComparisonSample[] = [
@@ -24,8 +24,8 @@ const COMPARISON_SAMPLES: ComparisonSample[] = [
     title: 'High-Contrast Product Cutout',
     category: 'Transparent PNG Maker Output',
     qualityTier: 'High Accuracy',
-    originalUrl: HEADPHONES_ORIGINAL_ASSET,
-    cutoutUrl: HEADPHONES_CUTOUT_ASSET,
+    originalUrl: '/assets/samples/product_headphones.jpg',
+    cutoutUrl: '/assets/samples/headphones_transparent.png',
     beforeAlt: 'Original studio headphones product photo before background removal',
     afterAlt: 'Before and after free background remover cutout on a product photo',
     afterLabel: 'After (Transparent PNG)',
