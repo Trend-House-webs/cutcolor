@@ -68,13 +68,25 @@ export const EdgeCaseComparison: React.FC = () => {
         {/* Section Header */}
         <div className="max-w-3xl">
           <p className="text-[12px] font-semibold text-[#4F46E5] tracking-wide mb-1.5">
-            First-Hand Evidence &amp; Benchmarks
+            Visual Cutout Comparisons
           </p>
           <h2 className="text-[26px] sm:text-[34px] font-headline font-bold text-[#111827] tracking-tight text-balance">
-            Real Results, Difficult Edges &amp; Known Limitations
+            Examples and known limitations
           </h2>
           <p className="text-[15px] text-[#4B5563] mt-2 leading-relaxed">
-            CutColor runs an open-source neural segmentation model (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[13px] font-mono">isnet_fp16</code>) locally in your browser at a 1024×1024 inference grid and maps the resulting alpha mask back onto your full-resolution RGB pixels. Inspect how real cutouts perform across different image types.
+            CutColor runs an open-source neural segmentation model (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[13px] font-mono">isnet_fp16</code>) locally in your browser at a 1024×1024 inference grid and maps the resulting alpha mask back onto your full-resolution RGB pixels. Inspect how real cutouts perform when you{' '}
+            <a href="/how-to-make-a-background-transparent" className="text-[#4F46E5] hover:underline font-medium">
+              make a photo background transparent
+            </a>
+            ,{' '}
+            <a href="/white-background-for-product-photos" className="text-[#4F46E5] hover:underline font-medium">
+              add a white background to product photos
+            </a>
+            , or{' '}
+            <a href="/change-photo-background-color" className="text-[#4F46E5] hover:underline font-medium">
+              change a photo background color online
+            </a>
+            .
           </p>
         </div>
 

@@ -3,7 +3,7 @@ import path from 'path';
 import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App, { preloadAllRoutesForSSR } from '../src/App';
-import { SITE_ORIGIN } from '../src/config';
+import { ROUTE_DATES, SITE_ORIGIN } from '../src/config';
 import { FAQ_ITEMS } from '../src/data/samples';
 import { ViewState } from '../src/types';
 
@@ -22,18 +22,18 @@ const PAGES: PageConfig[] = [
   {
     path: '/',
     view: 'home',
-    title: 'CutColor – Free Background Remover & BG Color Changer Online',
+    title: 'Free Background Remover & Color Changer | CutColor',
     description:
-      'Remove image backgrounds and change photo background colors online for free. Fast browser-based image cutout and transparent PNG maker—no signup or watermark.',
+      'Remove photo backgrounds, download transparent PNGs, or add a solid color. Free in-browser processing, no signup, and no watermark.',
     canonical: `${SITE_ORIGIN}/`,
     expectedH1: 'Free Background Remover',
   },
   {
     path: '/how-it-works',
     view: 'how-it-works',
-    title: 'How CutColor Works — Browser-Based Background Remover & Client-Side Pipeline',
+    title: 'How CutColor Works — In-Browser Background Removal Pipeline | CutColor',
     description:
-      'Explore how CutColor runs as a private browser-based background remover using ONNX Runtime WebAssembly (isnet_fp16) with zero server photo uploads.',
+      'Explore how CutColor runs neural segmentation (isnet_fp16) in browser memory via WebAssembly with zero server photo uploads.',
     canonical: `${SITE_ORIGIN}/how-it-works`,
     expectedH1: 'How CutColor Works: In-Browser Background Removal Pipeline',
     isArticle: true,
@@ -84,7 +84,7 @@ const PAGES: PageConfig[] = [
   {
     path: '/terms',
     view: 'terms',
-    title: 'Terms of Use — CutColor Background Remover & BG Color Changer',
+    title: 'Terms of Use — CutColor Background Remover & Color Changer',
     description:
       "Terms of use, open-source AGPLv3 attribution, and acceptable use guidelines for CutColor's free client-side image editing application.",
     canonical: `${SITE_ORIGIN}/terms`,
@@ -97,11 +97,11 @@ const PAGES: PageConfig[] = [
   {
     path: '/how-to-make-a-background-transparent',
     view: 'transparent-png-guide',
-    title: 'Transparent PNG Maker Guide: Make Background Transparent Free — CutColor',
+    title: 'Make a Photo Background Transparent | CutColor',
     description:
-      'Learn how to make an image background transparent free, preserve 32-bit RGBA transparent PNG alpha channel data, and export clean full-resolution PNG cutouts.',
+      'Remove an image background and export a transparent PNG. Learn how alpha works and how to check your downloaded file.',
     canonical: `${SITE_ORIGIN}/how-to-make-a-background-transparent`,
-    expectedH1: 'How to Make an Image Background Transparent Free (32-Bit PNG Maker Guide)',
+    expectedH1: 'Make a Photo Background Transparent',
     isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
@@ -112,11 +112,11 @@ const PAGES: PageConfig[] = [
   {
     path: '/white-background-for-product-photos',
     view: 'white-background-guide',
-    title: 'Add White Background to Product Photos Online (#FFFFFF White BG Maker) — CutColor',
+    title: 'Add a White Background to Product Photos | CutColor',
     description:
-      'Use CutColor as a product bg remover and white bg maker to add a pure white (#FFFFFF) background to ecommerce photo cutouts or ID portraits in your browser.',
+      'Remove a product photo background, choose pure white (#FFFFFF), review the edges, and export your image.',
     canonical: `${SITE_ORIGIN}/white-background-for-product-photos`,
-    expectedH1: 'Add a White Background to Product Photos Online (#FFFFFF White BG Maker)',
+    expectedH1: 'Add a White Background to Product Photos',
     isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
@@ -130,11 +130,11 @@ const PAGES: PageConfig[] = [
   {
     path: '/change-photo-background-color',
     view: 'change-color-guide',
-    title: 'BG Color Changer Guide: Cut Out Image & Add Solid Color Background — CutColor',
+    title: 'Change Photo Background Color Online | CutColor',
     description:
-      'Cut out an image and add a solid color background online. Use 17 studio presets or custom HEX codes for profile pic backgrounds, DP cutouts, and portraits.',
+      'Remove a photo background, choose from 17 solid colors or a custom HEX value, then export your image as PNG or JPG.',
     canonical: `${SITE_ORIGIN}/change-photo-background-color`,
-    expectedH1: 'Change a Photo Background Color Online (BG Color Changer &amp; HEX Guide)',
+    expectedH1: 'Change a Photo Background Color Online',
     isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
@@ -146,6 +146,24 @@ const PAGES: PageConfig[] = [
     ],
   },
 ];
+
+function generateSitemapXml(): string {
+  const urlEntries = Object.entries(ROUTE_DATES)
+    .map(([routePath, meta]) => {
+      const loc = routePath === '/' ? `${SITE_ORIGIN}/` : `${SITE_ORIGIN}${routePath}`;
+      return [
+        '  <url>',
+        `    <loc>${loc}</loc>`,
+        `    <lastmod>${meta.dateModified}</lastmod>`,
+        `    <changefreq>${meta.changefreq}</changefreq>`,
+        `    <priority>${meta.priority}</priority>`,
+        '  </url>',
+      ].join('\n');
+    })
+    .join('\n');
+
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urlEntries}\n</urlset>\n`;
+}
 
 async function prerenderAllPages() {
   console.log('⚡ Starting CutColor static pages prerender pipeline...');
@@ -163,7 +181,6 @@ async function prerenderAllPages() {
   for (const page of PAGES) {
     console.log(`\n📄 Prerendering [${page.path}] (view: ${page.view})...`);
 
-    // Render the React application in the specific view state
     const renderedApp = renderToString(React.createElement(App, { initialView: page.view } as any));
 
     // Verify exactly one primary H1 and expected heading content
@@ -179,7 +196,6 @@ async function prerenderAllPages() {
     }
     console.log(`  ✓ Verified exactly 1 primary H1: "${page.expectedH1}"`);
 
-    // Page-specific content validations
     if (page.view === 'home') {
       const normalizedHtml = renderedApp
         .replace(/&#x27;/g, "'")
@@ -195,7 +211,6 @@ async function prerenderAllPages() {
       console.log(`  ✓ Verified all ${FAQ_ITEMS.length} FAQ questions and answers in homepage markup`);
     }
 
-    // Replace metadata in HTML template
     let pageHtml = baseHtmlTemplate;
 
     // 1. Title tag
@@ -234,15 +249,20 @@ async function prerenderAllPages() {
     );
     pageHtml = pageHtml.replace(
       /<meta\s+name="twitter:description"\s+content="[^"]*"/i,
-      `<meta property="twitter:description" content="${page.description}"`.replace('property="twitter:description"', 'name="twitter:description"')
+      `<meta name="twitter:description" content="${page.description}"`
     );
     pageHtml = pageHtml.replace(
       /<meta\s+name="twitter:url"\s+content="[^"]*"/i,
       `<meta name="twitter:url" content="${page.canonical}"`
     );
 
-    // 6. Schema.org Structured Data: Inject BreadcrumbList (and Article for guide pages)
+    // 6. Schema.org Structured Data: Inject BreadcrumbList (and Article for guide pages using ROUTE_DATES)
     if (page.breadcrumb && page.breadcrumb.length > 0) {
+      const routeDates = ROUTE_DATES[page.path] || {
+        datePublished: '2026-11-15',
+        dateModified: '2026-12-03',
+      };
+
       const breadcrumbNode = {
         '@type': 'BreadcrumbList',
         itemListElement: page.breadcrumb.map((item, idx) => ({
@@ -280,8 +300,8 @@ async function prerenderAllPages() {
                     url: `${SITE_ORIGIN}/favicon.svg`,
                   },
                 },
-                datePublished: '2026-03-01',
-                dateModified: '2026-03-31',
+                datePublished: routeDates.datePublished,
+                dateModified: routeDates.dateModified,
               },
             ],
           }
@@ -326,6 +346,12 @@ async function prerenderAllPages() {
     }
   }
 
+  // Synchronize public/sitemap.xml and dist/sitemap.xml from shared ROUTE_DATES
+  const sitemapXml = generateSitemapXml();
+  fs.writeFileSync(path.resolve('public', 'sitemap.xml'), sitemapXml, 'utf-8');
+  fs.writeFileSync(path.resolve('dist', 'sitemap.xml'), sitemapXml, 'utf-8');
+  console.log('\n✓ Synchronized public/sitemap.xml and dist/sitemap.xml from shared ROUTE_DATES');
+
   // Verify dist/ads.txt exists and contains the exact AdSense publisher record
   const distAdsTxtPath = path.resolve('dist', 'ads.txt');
   const requiredAdsRecord = 'google.com, pub-6848191601714172, DIRECT, f08c47fec0942fa0';
@@ -342,7 +368,7 @@ async function prerenderAllPages() {
       );
     }
   }
-  console.log(`\n✓ Verified dist/ads.txt contains exact publisher record: "${requiredAdsRecord}"`);
+  console.log(`✓ Verified dist/ads.txt contains exact publisher record: "${requiredAdsRecord}"`);
 
   console.log(`\n🎉 Prerendering completed successfully for all ${PAGES.length} public routes!`);
 }
@@ -351,3 +377,4 @@ prerenderAllPages().catch(err => {
   console.error('❌ Prerendering failed:', err);
   process.exit(1);
 });
+

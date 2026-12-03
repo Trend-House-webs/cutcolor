@@ -322,13 +322,7 @@ export const WhiteBackgroundGuidePage: React.FC<WhiteBackgroundGuidePageProps> =
         <AdSenseUnit />
       </main>
 
-      <Footer onOpenLegalModal={handleOpenLegal} onNavigateHome={onNavigateHome} />
-
-      <LegalModal
-        isOpen={legalModalOpen}
-        initialDoc={legalDoc}
-        onClose={() => setLegalModalOpen(false)}
-      />
+      <Footer onOpenLegalModal={() => {}} onNavigateHome={onNavigateHome} />
     </div>
   );
 };

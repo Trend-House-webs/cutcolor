@@ -68,7 +68,14 @@ export const HowItWorksSection: React.FC = () => {
               How to Cut Out an Image and Change Background Color
             </h2>
             <p className="text-[15px] text-[#4B5563] mt-2 leading-relaxed">
-              Remove background and change color online free in four straightforward steps—no desktop editor or account signup required.
+              Remove a photo background and{' '}
+              <a
+                href="/change-photo-background-color"
+                className="text-[#4F46E5] hover:underline font-medium"
+              >
+                change a photo background color online
+              </a>{' '}
+              for free in four straightforward steps—no desktop editor or account signup required.
             </p>
           </div>
 
@@ -109,7 +116,14 @@ export const HowItWorksSection: React.FC = () => {
               Why Use CutColor for Background Removal &amp; Color Swaps?
             </h2>
             <p className="text-[15px] text-[#4B5563] mt-2 leading-relaxed">
-              An online image cutout tool without watermark engineered for fast transparent PNG exports and instant solid background color changes.
+              An online image cutout tool without watermarks engineered for fast{' '}
+              <a
+                href="/how-to-make-a-background-transparent"
+                className="text-[#4F46E5] hover:underline font-medium"
+              >
+                transparent PNG downloads
+              </a>{' '}
+              and instant solid background color changes.
             </p>
           </div>
 

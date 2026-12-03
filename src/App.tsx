@@ -11,8 +11,7 @@ import { Header } from './components/Header';
 import { HeroSection } from './components/HeroSection';
 import { HowItWorksSection } from './components/HowItWorksSection';
 import { EdgeCaseComparison } from './components/EdgeCaseComparison';
-import { ErrorModal, InfoModal, ProcessingModal } from './components/Modals';
-import { LegalModal, LegalDocType } from './components/LegalPages';
+import type { LegalDocType } from './components/LegalPages';
 import { ShowcaseSection } from './components/ShowcaseSection';
 import { UseCasesSection, UseCaseType } from './components/UseCasesSection';
 import { DEFAULT_EDITOR_IMAGE, NEUTRAL_ID_SAMPLE, SAMPLE_IMAGES } from './data/samples';
@@ -20,7 +19,19 @@ import { ImageData, ViewState } from './types';
 import type { ProgressCallbackData } from './utils/imageProcessing';
 import { validateUploadFile } from './utils/fileValidation';
 
-// Lazy-loaded route components for client-side route code splitting
+// Lazy-loaded modals and route components to eliminate unused JS on initial page load
+const LazyProcessingModal = React.lazy(() =>
+  import('./components/Modals').then(m => ({ default: m.ProcessingModal }))
+);
+const LazyErrorModal = React.lazy(() =>
+  import('./components/Modals').then(m => ({ default: m.ErrorModal }))
+);
+const LazyInfoModal = React.lazy(() =>
+  import('./components/Modals').then(m => ({ default: m.InfoModal }))
+);
+const LazyLegalModal = React.lazy(() =>
+  import('./components/LegalPages').then(m => ({ default: m.LegalModal }))
+);
 const LazyEditorWorkspace = React.lazy(() =>
   import('./components/EditorWorkspace').then(m => ({ default: m.EditorWorkspace }))
 );
@@ -532,44 +543,60 @@ export default function App({ initialView }: AppProps = {}) {
 
       {renderRouteView()}
 
-      {/* Global Processing State Modal */}
-      <ProcessingModal
-        isOpen={isProcessing}
-        title={processingTitle}
-        subtitle={processingSubtitle}
-        percent={processingPercent}
-        onCancel={() => {
-          uploadOpIdRef.current += 1;
-          setIsProcessing(false);
-        }}
-      />
+      {/* Global Processing State Modal — Loaded on demand */}
+      {isProcessing && (
+        <React.Suspense fallback={null}>
+          <LazyProcessingModal
+            isOpen={isProcessing}
+            title={processingTitle}
+            subtitle={processingSubtitle}
+            percent={processingPercent}
+            onCancel={() => {
+              uploadOpIdRef.current += 1;
+              setIsProcessing(false);
+            }}
+          />
+        </React.Suspense>
+      )}
 
-      {/* Global Error Modal */}
-      <ErrorModal
-        isOpen={!!errorMessage}
-        title="Processing Error"
-        errorMessage={errorMessage || ''}
-        onDismiss={() => setErrorMessage(null)}
-        onRetry={() => {
-          setErrorMessage(null);
-          handleTriggerUpload();
-        }}
-      />
+      {/* Global Error Modal — Loaded on demand */}
+      {!!errorMessage && (
+        <React.Suspense fallback={null}>
+          <LazyErrorModal
+            isOpen={!!errorMessage}
+            title="Processing Error"
+            errorMessage={errorMessage || ''}
+            onDismiss={() => setErrorMessage(null)}
+            onRetry={() => {
+              setErrorMessage(null);
+              handleTriggerUpload();
+            }}
+          />
+        </React.Suspense>
+      )}
 
-      {/* Info / Guide Modal */}
-      <InfoModal
-        isOpen={infoModal.isOpen}
-        title={infoModal.title}
-        content={infoModal.content}
-        onClose={() => setInfoModal(prev => ({ ...prev, isOpen: false }))}
-      />
+      {/* Info / Guide Modal — Loaded on demand */}
+      {infoModal.isOpen && (
+        <React.Suspense fallback={null}>
+          <LazyInfoModal
+            isOpen={infoModal.isOpen}
+            title={infoModal.title}
+            content={infoModal.content}
+            onClose={() => setInfoModal(prev => ({ ...prev, isOpen: false }))}
+          />
+        </React.Suspense>
+      )}
 
-      {/* Comprehensive Legal Documentation Modal */}
-      <LegalModal
-        isOpen={legalModal.isOpen}
-        initialDoc={legalModal.docType}
-        onClose={() => setLegalModal(prev => ({ ...prev, isOpen: false }))}
-      />
+      {/* Comprehensive Legal Documentation Modal — Loaded on demand */}
+      {legalModal.isOpen && (
+        <React.Suspense fallback={null}>
+          <LazyLegalModal
+            isOpen={legalModal.isOpen}
+            initialDoc={legalModal.docType}
+            onClose={() => setLegalModal(prev => ({ ...prev, isOpen: false }))}
+          />
+        </React.Suspense>
+      )}
     </div>
   );
 }

@@ -2,12 +2,11 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
-import { LegalModal, LegalDocType } from '../components/LegalPages';
 
 interface TransparentPngGuidePageProps {
   onNavigateHome: () => void;
   onTriggerUpload: () => void;
-  onOpenHelpModal: () => void;
+  onOpenHelpModal?: () => void;
 }
 
 export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = ({
@@ -15,14 +14,6 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
   onTriggerUpload,
   onOpenHelpModal,
 }) => {
-  const [legalModalOpen, setLegalModalOpen] = React.useState(false);
-  const [legalDoc, setLegalDoc] = React.useState<LegalDocType>('api');
-
-  const handleOpenLegal = (doc: LegalDocType) => {
-    setLegalDoc(doc);
-    setLegalModalOpen(true);
-  };
-
   return (
     <div className="min-h-screen bg-white flex flex-col font-sans">
       <Header
@@ -59,17 +50,24 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
               32-Bit RGBA Alpha Channel Guide
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-              How to Make an Image Background Transparent Free (32-Bit PNG Maker Guide)
+              Make a Photo Background Transparent
             </h1>
             <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
-              Learn how to make a background transparent free using an in-browser transparent PNG maker, how to preserve transparent PNG alpha channel data in a full-resolution PNG cutout, and why JPEG files flatten transparency to solid white.
+              Remove an image background in your browser and export a 32-bit transparent PNG. Learn how the alpha channel works, why JPEG files flatten transparency to white, and how to check your downloaded file before using it in design tools or choosing to{' '}
+              <a
+                href="/change-photo-background-color"
+                className="text-[#4F46E5] hover:underline font-medium"
+              >
+                change a photo background color online
+              </a>
+              .
             </p>
             <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
               <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
                 32-Bit RGBA PNG Cutout
               </span>
               <span>•</span>
-              <span>Full-Resolution HD Background Remover Output</span>
+              <span>Full-Resolution Alpha Preservation</span>
             </div>
           </div>
         </section>
@@ -80,10 +78,10 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
             {/* 1. How the 32-Bit Alpha Channel Works */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                How to Preserve Transparent PNG Alpha Channel Data
+                How 32-Bit PNG Alpha Transparency Works
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                Standard flat photographs use three 8-bit color channels—Red, Green, and Blue (24-bit RGB). When you use an HD background remover and transparent PNG maker to make a background transparent free, the exported PNG cutout is encoded with a fourth 8-bit channel called the <strong>alpha channel</strong> (32-bit RGBA), which stores an opacity value from <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">0</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">255</code> for every pixel:
+                Standard flat photographs use three 8-bit color channels—Red, Green, and Blue (24-bit RGB). When you remove a background and export a transparent PNG, the file is encoded with a fourth 8-bit channel called the <strong>alpha channel</strong> (32-bit RGBA), which stores an opacity value from <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">0</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">255</code> for every pixel:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -358,13 +356,7 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
         <AdSenseUnit />
       </main>
 
-      <Footer onOpenLegalModal={handleOpenLegal} onNavigateHome={onNavigateHome} />
-
-      <LegalModal
-        isOpen={legalModalOpen}
-        initialDoc={legalDoc}
-        onClose={() => setLegalModalOpen(false)}
-      />
+      <Footer onOpenLegalModal={() => {}} onNavigateHome={onNavigateHome} />
     </div>
   );
 };

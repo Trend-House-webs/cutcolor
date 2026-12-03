@@ -42,3 +42,73 @@ export const CONFIG = {
   // Model settings
   MODEL_NAME: 'isnet_fp16' as const, // Client-side ONNX model
 };
+
+/**
+ * Single source of truth for per-route publication and last-modification dates.
+ * Shared between scripts/prerender.ts (Article JSON-LD) and sitemap.xml generation.
+ * Only routes modified on 2026-12-03 carry dateModified: '2026-12-03'.
+ */
+export interface RouteDateMeta {
+  datePublished: string;
+  dateModified: string;
+  changefreq: 'weekly' | 'monthly';
+  priority: string;
+}
+
+export const ROUTE_DATES: Record<string, RouteDateMeta> = {
+  '/': {
+    datePublished: '2026-10-20',
+    dateModified: '2026-12-03',
+    changefreq: 'weekly',
+    priority: '1.0',
+  },
+  '/how-it-works': {
+    datePublished: '2026-11-15',
+    dateModified: '2026-12-02',
+    changefreq: 'monthly',
+    priority: '0.9',
+  },
+  '/how-to-make-a-background-transparent': {
+    datePublished: '2026-11-15',
+    dateModified: '2026-12-03',
+    changefreq: 'monthly',
+    priority: '0.8',
+  },
+  '/white-background-for-product-photos': {
+    datePublished: '2026-11-15',
+    dateModified: '2026-12-03',
+    changefreq: 'monthly',
+    priority: '0.8',
+  },
+  '/change-photo-background-color': {
+    datePublished: '2026-11-15',
+    dateModified: '2026-12-03',
+    changefreq: 'monthly',
+    priority: '0.8',
+  },
+  '/about': {
+    datePublished: '2026-10-20',
+    dateModified: '2026-12-02',
+    changefreq: 'monthly',
+    priority: '0.7',
+  },
+  '/contact': {
+    datePublished: '2026-12-02',
+    dateModified: '2026-12-03',
+    changefreq: 'monthly',
+    priority: '0.7',
+  },
+  '/privacy': {
+    datePublished: '2026-10-20',
+    dateModified: '2026-12-02',
+    changefreq: 'monthly',
+    priority: '0.5',
+  },
+  '/terms': {
+    datePublished: '2026-10-20',
+    dateModified: '2026-12-02',
+    changefreq: 'monthly',
+    priority: '0.5',
+  },
+};
+

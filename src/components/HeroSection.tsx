@@ -65,24 +65,38 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="hero"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
-        {/* Copy Anchor */}
-        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10">
+        {/* Copy Anchor — Locked min-height to prevent font-swap vertical shift */}
+        <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10 min-h-[152px] sm:min-h-[168px]">
           <p className="text-[12px] font-mono text-[#4B5563] font-medium tracking-wide mb-3">
             Browser-Based Background Remover · Local In-Memory Processing · No Upload Queue
           </p>
 
           <h1 className="text-[32px] sm:text-[44px] md:text-[50px] font-headline font-extrabold text-[#111827] tracking-tight leading-[1.15] mb-4 text-balance">
             Free Background Remover &amp; Instant{' '}
-            <span className="text-[#4F46E5]">BG Color Changer</span>
+            <span className="text-[#4F46E5]">Color Changer</span>
           </h1>
 
           <p className="text-[15px] sm:text-[17px] text-[#4B5563] max-w-2xl mx-auto leading-relaxed">
-            Cut out your image subject cleanly, create transparent PNGs, or swap photo backgrounds to pure white or any custom color in seconds—directly in your browser with no signup and no watermark.
+            Cut out your image subject cleanly, download a{' '}
+            <a
+              href="/how-to-make-a-background-transparent"
+              className="text-[#4F46E5] hover:underline font-medium"
+            >
+              transparent PNG
+            </a>
+            , or{' '}
+            <a
+              href="/change-photo-background-color"
+              className="text-[#4F46E5] hover:underline font-medium"
+            >
+              change a photo background color online
+            </a>{' '}
+            to pure white or any custom HEX shade in seconds—directly in your browser with no signup and no watermark.
           </p>
         </div>
 
-        {/* Prominent Upload Card Area */}
-        <div className="max-w-3xl mx-auto" id="upload-card">
+        {/* Prominent Upload Card Area — Locked min-height for zero above-the-fold CLS */}
+        <div className="max-w-3xl mx-auto min-h-[390px] sm:min-h-[430px]" id="upload-card">
           <div className="bg-white rounded-2xl border border-[#E5E7EB] shadow-sm p-4 sm:p-8 md:p-10 transition-all duration-200">
             {/* Dropzone */}
             <div
@@ -91,7 +105,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
               onDragLeave={handleDragLeave}
               onDrop={handleDrop}
               onClick={() => fileInputRef.current?.click()}
-              className={`border-2 border-dashed rounded-2xl p-6 sm:p-10 md:p-12 text-center transition-all duration-200 cursor-pointer group focus-within:ring-2 focus-within:ring-[#4F46E5] ${
+              className={`border-2 border-dashed rounded-2xl p-6 sm:p-10 md:p-12 min-h-[264px] sm:min-h-[304px] flex flex-col items-center justify-center text-center transition-all duration-200 cursor-pointer group focus-within:ring-2 focus-within:ring-[#4F46E5] ${
                 isDragOver
                   ? 'border-[#4F46E5] bg-indigo-50/40 scale-[1.01]'
                   : 'border-[#CBD5E1] hover:border-[#4F46E5] bg-[#F9FAFB] hover:bg-[#F3F4F6]'
@@ -108,12 +122,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 onChange={handleFileChange}
               />
 
-              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-50 group-hover:bg-indigo-100 text-[#4F46E5] mx-auto flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-200 shadow-xs">
-                <span className="material-symbols-outlined text-[28px] sm:text-[32px]">cloud_upload</span>
+              <div className="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-indigo-50 group-hover:bg-indigo-100 text-[#4F46E5] mx-auto flex items-center justify-center mb-3 sm:mb-4 transition-colors duration-200 shadow-xs shrink-0">
+                <svg
+                  aria-hidden="true"
+                  width="30"
+                  height="30"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                >
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                  <polyline points="17 8 12 3 7 8" />
+                  <line x1="12" x2="12" y1="3" y2="15" />
+                </svg>
               </div>
 
               <h2 className="font-headline font-semibold text-[18px] sm:text-[20px] text-[#111827] mb-1">
-                Upload Your Image to Remove BG
+                Upload Your Image to Remove Background
               </h2>
 
               <p className="text-[13px] sm:text-[14px] text-[#6B7280] mb-5 sm:mb-6">
@@ -128,7 +156,22 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
                 }}
                 className="inline-flex items-center gap-2 bg-[#4F46E5] hover:bg-[#4338CA] active:bg-[#3730A3] text-white text-[13px] sm:text-[14px] font-medium px-5 sm:px-6 py-2.5 sm:py-3 rounded-xl shadow-xs transition-all duration-150 focus:outline-hidden focus-visible:ring-2 focus-visible:ring-[#4F46E5] cursor-pointer whitespace-nowrap"
               >
-                <span className="material-symbols-outlined text-[18px] sm:text-[20px]">add_photo_alternate</span>
+                <svg
+                  aria-hidden="true"
+                  width="19"
+                  height="19"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  className="shrink-0"
+                >
+                  <rect width="18" height="18" x="3" y="3" rx="2" ry="2" />
+                  <circle cx="9" cy="9" r="2" />
+                  <path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21" />
+                </svg>
                 <span>Choose Image</span>
               </button>
 
@@ -144,13 +187,26 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
 
             {/* Browser Security Tag */}
             <div className="mt-4 pt-3.5 border-t border-[#E5E7EB] flex items-center justify-center gap-2 text-[12px] text-[#6B7280] text-center">
-              <span className="material-symbols-outlined text-[16px] text-[#10B981] shrink-0">shield</span>
+              <svg
+                aria-hidden="true"
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="#10B981"
+                strokeWidth="2"
+                strokeLinecap="round"
+                strokeLinejoin="round"
+                className="shrink-0"
+              >
+                <path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" />
+              </svg>
               <span>Free browser-based background remover — images are processed locally in your browser memory via WebAssembly.</span>
             </div>
           </div>
 
-          {/* Sample Photos Row (Requirement 3: Male Portrait, Product, Casual Male Portrait) */}
-          <div className="mt-6 flex flex-col sm:flex-row items-center justify-between gap-3 px-1">
+          {/* Sample Photos Row */}
+          <div className="mt-6 min-h-[46px] flex flex-col sm:flex-row items-center justify-between gap-3 px-1">
             <span className="text-[12px] uppercase font-semibold text-[#6B7280] tracking-wider text-center sm:text-left">
               Or test with a sample photo:
             </span>

@@ -146,14 +146,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  Transparent PNG Maker &amp; Alpha Channel Guide
+                  Make a Photo Background Transparent
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  How 32-bit RGBA alpha channels work, why JPG flattens transparency to white, and how to verify PNG cutouts.
+                  How 32-bit RGBA alpha channels work, why JPG flattens transparency to white, and how to check your downloaded PNG file.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
-                <span>Make Background Transparent Free →</span>
+                <span>Make a photo background transparent →</span>
               </span>
             </a>
 
@@ -163,14 +163,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  White Background Maker for Product &amp; ID Photos
+                  Add a White Background to Product Photos
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  Lighting setup tips to prevent white-on-white bleed, applying pure #FFFFFF, and honest single-image tool limits.
+                  Remove a product photo background, choose pure white (#FFFFFF), review the edges, and export your image cleanly.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
-                <span>Add White Background to Photos →</span>
+                <span>Add a white background to product photos →</span>
               </span>
             </a>
 
@@ -180,14 +180,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  Solid Color Background &amp; DP Color Changer Guide
+                  Change Photo Background Color Online
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  Using 17 preset color swatches and custom #RRGGBB HEX codes for profile pictures (DPs), headshots, and banners.
+                  Remove a photo background, choose from 17 solid colors or a custom HEX value, preview the edges, and export as PNG or JPG.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
-                <span>Change Photo Background Color →</span>
+                <span>Change a photo background color online →</span>
               </span>
             </a>
 
@@ -197,14 +197,14 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  How Our Browser-Based Background Remover Works
+                  How CutColor Works in Your Browser
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
                   Inside the client-side WebAssembly segmentation pipeline, full-resolution RGB preservation, and local memory privacy.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
-                <span>Explore Client-Side Architecture →</span>
+                <span>Explore client-side architecture →</span>
               </span>
             </a>
           </div>
