@@ -4,6 +4,7 @@ import React from 'react';
 import { renderToString } from 'react-dom/server';
 import App, { preloadAllRoutesForSSR } from '../src/App';
 import { ROUTE_DATES, SITE_ORIGIN } from '../src/config';
+import { CREATOR_PROFILE, EDITORIAL_ROUTES } from '../src/config/editorial';
 import { FAQ_ITEMS } from '../src/data/samples';
 import { ViewState } from '../src/types';
 
@@ -22,18 +23,16 @@ const PAGES: PageConfig[] = [
   {
     path: '/',
     view: 'home',
-    title: 'Free Background Remover & Color Changer | CutColor',
-    description:
-      'Remove photo backgrounds, download transparent PNGs, or add a solid color. Free in-browser processing, no signup, and no watermark.',
+    title: EDITORIAL_ROUTES['/'].title,
+    description: EDITORIAL_ROUTES['/'].description,
     canonical: `${SITE_ORIGIN}/`,
-    expectedH1: 'Free Background Remover',
+    expectedH1: 'Free Online Background Remover',
   },
   {
     path: '/how-it-works',
     view: 'how-it-works',
-    title: 'How CutColor Works — In-Browser Background Removal Pipeline | CutColor',
-    description:
-      'Explore how CutColor runs neural segmentation (isnet_fp16) in browser memory via WebAssembly with zero server photo uploads.',
+    title: EDITORIAL_ROUTES['/how-it-works'].title,
+    description: EDITORIAL_ROUTES['/how-it-works'].description,
     canonical: `${SITE_ORIGIN}/how-it-works`,
     expectedH1: 'How CutColor Works: In-Browser Background Removal Pipeline',
     isArticle: true,
@@ -45,11 +44,11 @@ const PAGES: PageConfig[] = [
   {
     path: '/about',
     view: 'about',
-    title: 'About CutColor — Client-Side Background Removal Architecture',
-    description:
-      "Explore CutColor's client-side architecture using ONNX Runtime, WebAssembly, and HTML5 Canvas for fast, private in-browser background removal.",
+    title: EDITORIAL_ROUTES['/about'].title,
+    description: EDITORIAL_ROUTES['/about'].description,
     canonical: `${SITE_ORIGIN}/about`,
     expectedH1: 'About CutColor',
+    isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
       { name: 'About', url: `${SITE_ORIGIN}/about` },
@@ -58,9 +57,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/contact',
     view: 'contact',
-    title: 'Contact & Feedback — CutColor Support & Bug Reports',
-    description:
-      'Submit feedback, feature ideas, edge-case reports, or bug notifications to the CutColor team.',
+    title: EDITORIAL_ROUTES['/contact'].title,
+    description: EDITORIAL_ROUTES['/contact'].description,
     canonical: `${SITE_ORIGIN}/contact`,
     expectedH1: 'Contact &amp; Feedback',
     breadcrumb: [
@@ -71,9 +69,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/privacy',
     view: 'privacy',
-    title: 'Privacy Policy — CutColor Local Processing & Cookie Disclosures',
-    description:
-      'Learn how CutColor processes images locally in browser memory via WebAssembly without uploading photos, and review Google AdSense cookie disclosures.',
+    title: EDITORIAL_ROUTES['/privacy'].title,
+    description: EDITORIAL_ROUTES['/privacy'].description,
     canonical: `${SITE_ORIGIN}/privacy`,
     expectedH1: 'CutColor Privacy Policy',
     breadcrumb: [
@@ -84,9 +81,8 @@ const PAGES: PageConfig[] = [
   {
     path: '/terms',
     view: 'terms',
-    title: 'Terms of Use — CutColor Background Remover & Color Changer',
-    description:
-      "Terms of use, open-source AGPLv3 attribution, and acceptable use guidelines for CutColor's free client-side image editing application.",
+    title: EDITORIAL_ROUTES['/terms'].title,
+    description: EDITORIAL_ROUTES['/terms'].description,
     canonical: `${SITE_ORIGIN}/terms`,
     expectedH1: 'CutColor Terms of Use',
     breadcrumb: [
@@ -97,11 +93,10 @@ const PAGES: PageConfig[] = [
   {
     path: '/how-to-make-a-background-transparent',
     view: 'transparent-png-guide',
-    title: 'Make a Photo Background Transparent | CutColor',
-    description:
-      'Remove an image background and export a transparent PNG. Learn how alpha works and how to check your downloaded file.',
+    title: EDITORIAL_ROUTES['/how-to-make-a-background-transparent'].title,
+    description: EDITORIAL_ROUTES['/how-to-make-a-background-transparent'].description,
     canonical: `${SITE_ORIGIN}/how-to-make-a-background-transparent`,
-    expectedH1: 'Make a Photo Background Transparent',
+    expectedH1: 'How to Make a Photo Background Transparent',
     isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
@@ -112,11 +107,10 @@ const PAGES: PageConfig[] = [
   {
     path: '/white-background-for-product-photos',
     view: 'white-background-guide',
-    title: 'Add a White Background to Product Photos | CutColor',
-    description:
-      'Remove a product photo background, choose pure white (#FFFFFF), review the edges, and export your image.',
+    title: EDITORIAL_ROUTES['/white-background-for-product-photos'].title,
+    description: EDITORIAL_ROUTES['/white-background-for-product-photos'].description,
     canonical: `${SITE_ORIGIN}/white-background-for-product-photos`,
-    expectedH1: 'Add a White Background to Product Photos',
+    expectedH1: 'Add a Pure White Background to a Product Photo',
     isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
@@ -130,11 +124,10 @@ const PAGES: PageConfig[] = [
   {
     path: '/change-photo-background-color',
     view: 'change-color-guide',
-    title: 'Change Photo Background Color Online | CutColor',
-    description:
-      'Remove a photo background, choose from 17 solid colors or a custom HEX value, then export your image as PNG or JPG.',
+    title: EDITORIAL_ROUTES['/change-photo-background-color'].title,
+    description: EDITORIAL_ROUTES['/change-photo-background-color'].description,
     canonical: `${SITE_ORIGIN}/change-photo-background-color`,
-    expectedH1: 'Change a Photo Background Color Online',
+    expectedH1: 'Change a Photo Background to a Solid Color',
     isArticle: true,
     breadcrumb: [
       { name: 'Home', url: `${SITE_ORIGIN}/` },
@@ -321,11 +314,11 @@ async function prerenderAllPages() {
       `<meta name="twitter:url" content="${page.canonical}"`
     );
 
-    // 6. Schema.org Structured Data: Inject BreadcrumbList (and Article for guide pages using ROUTE_DATES)
+    // 6. Schema.org Structured Data: Inject BreadcrumbList (and Article for guide/editorial pages using ROUTE_DATES)
     if (page.breadcrumb && page.breadcrumb.length > 0) {
       const routeDates = ROUTE_DATES[page.path] || {
         datePublished: '2026-11-15',
-        dateModified: '2026-12-03',
+        dateModified: '2026-12-04',
       };
 
       const breadcrumbNode = {
@@ -352,9 +345,11 @@ async function prerenderAllPages() {
                   '@id': page.canonical,
                 },
                 author: {
-                  '@type': 'Organization',
-                  name: 'CutColor',
-                  url: `${SITE_ORIGIN}/`,
+                  '@type': 'Person',
+                  name: CREATOR_PROFILE.name,
+                  jobTitle: CREATOR_PROFILE.role,
+                  url: CREATOR_PROFILE.linkedinUrl,
+                  sameAs: [CREATOR_PROFILE.linkedinUrl],
                 },
                 publisher: {
                   '@type': 'Organization',

@@ -2,6 +2,7 @@ import React from 'react';
 import { Header } from '../components/Header';
 import { Footer } from '../components/Footer';
 import { AdSenseUnit } from '../components/AdSenseUnit';
+import { EditorialAttribution } from '../components/EditorialAttribution';
 import { SvgIcon } from '../components/SvgIcon';
 
 interface TransparentPngGuidePageProps {
@@ -9,6 +10,34 @@ interface TransparentPngGuidePageProps {
   onTriggerUpload: () => void;
   onOpenHelpModal?: () => void;
 }
+
+const TRANSPARENT_PNG_QUESTIONS = [
+  {
+    question: 'How do I make a photo background transparent?',
+    answer:
+      'Open the CutColor homepage tool, upload your JPG, PNG, or WebP image (up to 10 MB), and wait for the browser-based cutout to finish. Keep the background swatch set to Transparent (the checkerboard preview) and click Download PNG to save your 32-bit alpha file.',
+  },
+  {
+    question: 'How can I download a transparent PNG from a JPG?',
+    answer:
+      'Upload your flat 24-bit JPG photo into CutColor. The client-side segmentation model generates an 8-bit alpha opacity mask for the subject and combines it with your original RGB pixels. Click Download PNG while Transparent mode is active to convert the JPG into a 32-bit RGBA PNG.',
+  },
+  {
+    question: 'Does JPG support transparency?',
+    answer:
+      'No. The JPEG format only stores three 8-bit color channels (Red, Green, and Blue) and has no fourth channel for alpha opacity. Saving any cutout as a JPG forces transparent pixels to flatten onto a solid color such as pure white (#FFFFFF).',
+  },
+  {
+    question: 'Why does my transparent background look black?',
+    answer:
+      'Many operating system photo viewers, dark-mode mobile galleries, and clipboard paste actions render empty alpha channels (Alpha = 0) against a solid black or white window backdrop. To verify true transparency, drop the downloaded PNG onto a colored rectangle in Canva, Figma, Keynote, or a web browser.',
+  },
+  {
+    question: 'How do I check whether a PNG has an alpha channel?',
+    answer:
+      'Before exporting in CutColor, toggle between dark charcoal (#0F172A) and light white (#FFFFFF) swatches to inspect the cutout edge for leftover halos, then switch back to Transparent and export as PNG. You can also inspect the file properties to confirm a 32-bit RGBA color depth.',
+  },
+];
 
 export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = ({
   onNavigateHome,
@@ -51,38 +80,128 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
               32-Bit RGBA Alpha Channel Guide
             </span>
             <h1 className="text-[32px] sm:text-[42px] font-headline font-bold text-[#111827] mt-1.5 tracking-tight">
-              Make a Photo Background Transparent
+              How to Make a Photo Background Transparent
             </h1>
-            <p className="text-[16px] text-[#4B5563] mt-3 leading-relaxed max-w-3xl">
-              Remove an image background in your browser and export a 32-bit transparent PNG. Learn how the alpha channel works, why JPEG files flatten transparency to white, and how to check your downloaded file before using it in design tools or choosing to{' '}
+
+            {/* Opening 1-2 Sentence Direct Answer Block */}
+            <p className="text-[16px] text-[#374151] mt-3 leading-relaxed max-w-3xl">
+              To make a photo background transparent, upload your JPG, PNG, or WebP image to the{' '}
               <a
-                href="/change-photo-background-color"
+                href="/"
+                onClick={e => {
+                  e.preventDefault();
+                  onNavigateHome();
+                }}
                 className="text-[#4F46E5] hover:underline font-medium"
               >
-                change a photo background color online
+                CutColor online background remover
               </a>
-              .
+              , keep the <strong>Transparent</strong> checkerboard option selected after the in-browser cutout finishes, and export the file as a <strong>32-bit PNG</strong>. Unlike 24-bit JPG files, a 32-bit RGBA PNG stores an 8-bit alpha channel (<code className="px-1.5 py-0.5 rounded bg-white border border-[#E5E7EB] text-[13px] font-mono">Alpha = 0</code> for the removed background) so your subject layers cleanly over websites, slides, or custom designs.
             </p>
-            <div className="mt-4 flex flex-wrap items-center gap-3 text-[12px] text-[#6B7280]">
-              <span className="inline-flex items-center gap-1.5 font-medium text-[#4F46E5] bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-200">
-                32-Bit RGBA PNG Cutout
-              </span>
-              <span>•</span>
-              <span>Full-Resolution Alpha Preservation</span>
-            </div>
+
+            <EditorialAttribution routePath="/how-to-make-a-background-transparent" />
           </div>
         </section>
 
         {/* Content Body */}
         <section className="py-12 sm:py-16">
           <div className="max-w-4xl mx-auto px-4 sm:px-6 md:px-12 space-y-12">
-            {/* 1. How the 32-Bit Alpha Channel Works */}
+            {/* Quick Task Steps + Visual Figure */}
+            <div className="bg-[#F9FAFB] p-6 sm:p-8 rounded-2xl border border-[#E5E7EB] space-y-6">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827]">
+                    Quick Steps to Export a Transparent PNG
+                  </h2>
+                  <p className="text-[14px] text-[#4B5563] mt-1">
+                    Convert any flat photo into a 32-bit transparent cutout in your browser:
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => {
+                    if (typeof window !== 'undefined' && window.history) {
+                      window.history.pushState({}, '', '/');
+                    }
+                    onNavigateHome();
+                    setTimeout(() => onTriggerUpload(), 100);
+                  }}
+                  className="bg-[#4F46E5] hover:bg-[#4338CA] text-white text-[13px] font-semibold px-4 py-2.5 rounded-xl shadow-xs transition-colors inline-flex items-center gap-2 cursor-pointer shrink-0 self-start sm:self-auto"
+                >
+                  <SvgIcon name="cloud_upload" size={18} />
+                  <span>Open Background Remover</span>
+                </button>
+              </div>
+
+              <ol className="grid grid-cols-1 sm:grid-cols-3 gap-4 list-none p-0 m-0 text-[13px]">
+                <li className="p-4 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <span className="font-mono text-[12px] font-bold text-[#4F46E5]">Step 1</span>
+                  <div className="font-semibold text-[#111827] text-[14px]">Upload JPG, PNG, or WebP</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Select an image up to 10 MB on the homepage tool. The <code className="font-mono text-[11px]">isnet_fp16</code> model runs locally in browser memory.
+                  </p>
+                </li>
+                <li className="p-4 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <span className="font-mono text-[12px] font-bold text-[#4F46E5]">Step 2</span>
+                  <div className="font-semibold text-[#111827] text-[14px]">Verify Edges Against Swatches</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Preview your cutout over dark and light swatches to check for edge halos, then return to the <strong>Transparent</strong> swatch.
+                  </p>
+                </li>
+                <li className="p-4 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <span className="font-mono text-[12px] font-bold text-[#4F46E5]">Step 3</span>
+                  <div className="font-semibold text-[#111827] text-[14px]">Click Download PNG</div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Always export as <strong>PNG</strong> to keep the 32-bit RGBA alpha channel at your full original resolution.
+                  </p>
+                </li>
+              </ol>
+
+              {/* Before / After Figure with Figcaption and CLS=0 dimensions */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5 pt-2">
+                <figure className="bg-white p-3 rounded-xl border border-[#E5E7EB] m-0 flex flex-col justify-between">
+                  <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg bg-[#F3F4F6]">
+                    <img
+                      src="/assets/samples/product_headphones.jpg"
+                      alt="Original 24-bit JPG studio headphones photo with opaque background before removal"
+                      width={600}
+                      height={448}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover block"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 text-[12px] text-[#4B5563] leading-relaxed">
+                    <strong className="text-[#111827]">Before (24-Bit JPG):</strong> Standard three-channel RGB image where every background pixel is 100% opaque.
+                  </figcaption>
+                </figure>
+
+                <figure className="bg-white p-3 rounded-xl border border-[#E5E7EB] m-0 flex flex-col justify-between">
+                  <div className="aspect-[1200/896] w-full overflow-hidden rounded-lg border border-[#E5E7EB]/60 checkerboard-pattern-sm">
+                    <img
+                      src="/assets/samples/headphones_transparent.png"
+                      alt="Exported 32-bit RGBA transparent PNG cutout of studio headphones over checkerboard grid"
+                      width={600}
+                      height={448}
+                      loading="lazy"
+                      decoding="async"
+                      className="w-full h-full object-cover block"
+                    />
+                  </div>
+                  <figcaption className="mt-2.5 text-[12px] text-[#4B5563] leading-relaxed">
+                    <strong className="text-[#111827]">After (32-Bit RGBA PNG):</strong> Defined product contours allow clean <code className="font-mono text-[11px]">Alpha = 0</code> background clearance while keeping untouched foreground RGB pixels.
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+
+            {/* Key H2 #1: Why Transparent Images Need PNG */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                How 32-Bit PNG Alpha Transparency Works
+                Why Transparent Images Need PNG
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                Standard flat photographs use three 8-bit color channels—Red, Green, and Blue (24-bit RGB). When you remove a background and export a transparent PNG, the file is encoded with a fourth 8-bit channel called the <strong>alpha channel</strong> (32-bit RGBA), which stores an opacity value from <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">0</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">255</code> for every pixel:
+                Standard flat photographs use three 8-bit color channels—Red, Green, and Blue (24-bit RGB). The JPEG (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">.jpg</code> / <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">.jpeg</code>) specification has no fourth channel for opacity, so exporting a cutout as a JPG forces all transparent areas to flatten onto solid white (<code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">#FFFFFF</code>). When you export a PNG from CutColor, the file is encoded as 32-bit RGBA with an 8-bit alpha value from <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">0</code> to <code className="px-1.5 py-0.5 rounded bg-gray-100 text-[13px] font-mono">255</code> for every pixel:
               </p>
 
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-2">
@@ -91,10 +210,10 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                     Alpha = 0 (0% Opacity)
                   </div>
                   <div className="font-semibold text-[#111827] text-[15px] mb-1.5">
-                    Removed Background
+                    Cleared Background
                   </div>
-                  <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                    Background pixels with near-zero mask values (&lt; 8) are clamped to <code className="font-mono text-[12px]">0</code> so no faint ghosting or noise remains around your cutout.
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed">
+                    Background pixels with near-zero mask values (&lt; 8) are clamped to <code className="font-mono text-[12px]">0</code> so no faint ghosting remains around your cutout.
                   </p>
                 </div>
 
@@ -105,7 +224,7 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                   <div className="font-semibold text-[#111827] text-[15px] mb-1.5">
                     Anti-Aliased Boundary
                   </div>
-                  <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed">
                     Intermediate opacity values along hair, fabric, and curved product edges prevent jagged stair-stepped outlines when layered over new designs.
                   </p>
                 </div>
@@ -117,35 +236,22 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                   <div className="font-semibold text-[#111827] text-[15px] mb-1.5">
                     Untouched Subject RGB
                   </div>
-                  <p className="text-[13px] text-[#6B7280] leading-relaxed">
+                  <p className="text-[13px] text-[#4B5563] leading-relaxed">
                     Interior subject pixels (&gt; 248) are locked to full opacity while preserving 100% of your original RGB color values.
                   </p>
                 </div>
               </div>
-            </div>
 
-            {/* 2. Why JPG Flattens Alpha to Solid White */}
-            <div className="p-6 sm:p-8 bg-amber-50/70 border border-amber-200 rounded-2xl space-y-4">
-              <div className="flex items-center gap-2">
-                <SvgIcon name="warning" size={22} className="text-amber-700" />
-                <h2 className="text-[19px] font-headline font-bold text-amber-950">
-                  Why Exporting or Resaving as JPG Destroys Transparency
-                </h2>
-              </div>
-              <p className="text-[14px] text-amber-950 leading-relaxed">
-                The JPEG (<code className="font-mono text-[12px]">.jpg</code> / <code className="font-mono text-[12px]">.jpeg</code>) specification only supports 24-bit RGB or CMYK color spaces—it has no data structure for an alpha channel. When any image editor or browser saves a transparent canvas as a JPG, all transparent pixels (<code className="font-mono text-[12px]">Alpha = 0</code>) must be flattened onto a solid fill color.
-              </p>
-
-              <div className="overflow-x-auto">
-                <table className="w-full text-left border-collapse text-[13px] bg-white rounded-xl overflow-hidden border border-amber-200">
+              <div className="overflow-x-auto pt-2">
+                <table className="w-full text-left border-collapse text-[13px] bg-white rounded-xl overflow-hidden border border-[#E5E7EB]">
                   <thead>
-                    <tr className="bg-amber-100/60 text-amber-950 border-b border-amber-200">
+                    <tr className="bg-[#F9FAFB] text-[#111827] border-b border-[#E5E7EB]">
                       <th className="py-2.5 px-4 font-semibold">Technical Property</th>
                       <th className="py-2.5 px-4 font-semibold">32-Bit PNG Export</th>
                       <th className="py-2.5 px-4 font-semibold">24-Bit JPG Export</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-amber-100 text-[#374151]">
+                  <tbody className="divide-y divide-[#E5E7EB] text-[#374151]">
                     <tr>
                       <td className="py-2.5 px-4 font-medium">Color Channels</td>
                       <td className="py-2.5 px-4 text-emerald-700 font-medium">Red, Green, Blue + Alpha (RGBA)</td>
@@ -153,31 +259,38 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-medium">Background Behavior</td>
-                      <td className="py-2.5 px-4 text-emerald-700 font-medium">True see-through background</td>
+                      <td className="py-2.5 px-4 text-emerald-700 font-medium">True see-through alpha channel</td>
                       <td className="py-2.5 px-4">Flattened to solid color (e.g. #FFFFFF)</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-medium">Compression Type</td>
                       <td className="py-2.5 px-4">Lossless DEFLATE compression</td>
-                      <td className="py-2.5 px-4">Lossy DCT compression (95% quality)</td>
+                      <td className="py-2.5 px-4">Lossy DCT compression (92% quality)</td>
                     </tr>
                     <tr>
                       <td className="py-2.5 px-4 font-medium">Best Use Case</td>
                       <td className="py-2.5 px-4">Figma, Canva, slides, logos, overlays</td>
-                      <td className="py-2.5 px-4">Store listings, headshots, smaller file sizes</td>
+                      <td className="py-2.5 px-4">Store catalogs, headshots, compact files</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
-            {/* 3. How to Verify Transparency After Export */}
+            {/* Key H2 #2: How to Check the Alpha Channel */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                How to Verify Your Transparent PNG After Export
+                How to Check the Alpha Channel
               </h2>
               <p className="text-[15px] text-[#4B5563] leading-relaxed">
-                Many default operating system photo viewers display transparent PNGs on a white or black window background, making it hard to tell at a glance whether the alpha channel is intact or if faint edge halos remain. Use this two-step verification check before publishing:
+                Default operating system image viewers often render empty alpha channels on a solid white or solid black window background, making it difficult to spot faint edge halos. Before or after downloading your PNG, run this quick contrast test—or use our editor to{' '}
+                <a
+                  href="/change-photo-background-color"
+                  className="text-[#4F46E5] hover:underline font-medium"
+                >
+                  change a photo background to a solid color
+                </a>{' '}
+                temporarily for inspection:
               </p>
 
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-[13px]">
@@ -186,10 +299,10 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                     <span className="w-6 h-6 rounded-md bg-slate-900 text-white flex items-center justify-center text-[12px] font-bold">
                       A
                     </span>
-                    Dark Backdrop Test (#0F172A)
+                    Dark Backdrop Inspection (#0F172A)
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
-                    Place your exported PNG over a dark charcoal or navy rectangle in your design tool (or preview it with CutColor&apos;s Charcoal preset before switching back to Transparent). Dark backdrops immediately reveal any leftover bright fringe or white halo around hair and shoulders.
+                    Preview your cutout over a dark charcoal or navy swatch in CutColor before switching back to Transparent, or drop the exported PNG over a dark rectangle in Figma or Canva. Dark backdrops expose leftover bright fringe around hair and shoulders.
                   </p>
                 </div>
 
@@ -198,130 +311,141 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                     <span className="w-6 h-6 rounded-md bg-slate-100 border border-slate-300 text-[#111827] flex items-center justify-center text-[12px] font-bold">
                       B
                     </span>
-                    Light Backdrop Test (#F8FAFC)
+                    Light Backdrop Inspection (#FFFFFF)
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
-                    Test the same cutout over a bright white or pastel rectangle. Light backdrops reveal whether dark shadow fragments near feet, product bases, or collar lines were completely cleared.
+                    Preview the same cutout against pure white (<code className="font-mono text-[12px]">#FFFFFF</code>). Light backdrops reveal whether dark contact shadow fragments near product bases, shoes, or collar lines were completely cleared. If your end goal is a catalog listing, see how to{' '}
+                    <a
+                      href="/white-background-for-product-photos"
+                      className="text-[#4F46E5] hover:underline font-medium"
+                    >
+                      add a pure white background to a product photo
+                    </a>
+                    .
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* 4. Common Mistakes That Strip Alpha Transparency */}
+            {/* Key H2 #3: Common Edge Problems (Honest Edge-Case Note) */}
             <div className="space-y-4">
               <h2 className="text-[22px] sm:text-[26px] font-headline font-bold text-[#111827]">
-                Common Mistakes That Accidentally Strip Transparency
+                Common Edge Problems
               </h2>
+              <p className="text-[15px] text-[#4B5563] leading-relaxed">
+                Because CutColor computes segmentation on a normalized 1024×1024 inference grid in browser memory and maps the mask back to your full resolution, certain edge cases and workflow mistakes can affect transparency:
+              </p>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 text-[13px]">
+                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827] flex items-center gap-1.5">
+                    <SvgIcon name="report_problem" size={16} className="text-amber-600" />
+                    Fine Stray Hair &amp; Semi-Transparent Glass
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    Individual flyaway hair strands, sheer fabrics, clear glass bottles, and fine mesh still contain the original RGB colors of whatever was behind them in the source photo, which can leave a faint color halo on contrasting backdrops.
+                  </p>
+                </div>
+
+                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
+                  <div className="font-semibold text-[#111827] flex items-center gap-1.5">
+                    <SvgIcon name="report_problem" size={16} className="text-amber-600" />
+                    Low-Contrast Subject Boundaries
+                  </div>
+                  <p className="text-[#4B5563] leading-relaxed">
+                    A white shirt against a white wall or dark hair against deep room shadows can cause the alpha boundary to clip inward or include a sliver of the wall. Shoot subjects against a contrasting backdrop whenever possible.
+                  </p>
+                </div>
+
                 <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <div className="font-semibold text-rose-700 flex items-center gap-1.5">
                     <SvgIcon name="cancel" size={16} />
                     Screenshotting the Checkerboard Preview
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
-                    The gray-and-white checkerboard in the editor is only a visual indicator of transparency. Taking a screenshot bakes those gray squares directly into the image. Always click <strong>Download PNG — Transparent</strong>.
+                    The gray-and-white checkerboard in the editor is only a visual indicator of transparency. Taking a screenshot bakes those gray squares into the image. Always click <strong>Download PNG</strong>.
                   </p>
                 </div>
 
                 <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
                   <div className="font-semibold text-rose-700 flex items-center gap-1.5">
                     <SvgIcon name="cancel" size={16} />
-                    Sending PNGs Through Standard Chat Compression
+                    Chat App JPEG Re-Compression
                   </div>
                   <p className="text-[#4B5563] leading-relaxed">
-                    Many mobile messaging apps automatically convert standard photo attachments to JPEG to save data, turning transparent backgrounds solid white or black. Send the file as a document/file attachment or via cloud storage.
-                  </p>
-                </div>
-
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-rose-700 flex items-center gap-1.5">
-                    <SvgIcon name="cancel" size={16} />
-                    Copying &amp; Pasting via Non-Alpha Clipboards
-                  </div>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    Right-clicking and copying an image into older system clipboards can replace the alpha channel with a solid black background. Import the downloaded <code className="font-mono text-[12px]">.png</code> file directly into your design canvas.
-                  </p>
-                </div>
-
-                <div className="p-4 bg-[#F9FAFB] rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <div className="font-semibold text-rose-700 flex items-center gap-1.5">
-                    <SvgIcon name="cancel" size={16} />
-                    Translucent Glass or Mesh Expectations
-                  </div>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    While the alpha mask handles outer subject boundaries, clear glass, tinted lenses, or fine mesh still contain the RGB colors of whatever was behind them in the original photo.
+                    Sending a transparent PNG as a standard photo in mobile chat apps often re-encodes it as a 24-bit JPEG, turning the background solid white or black. Send the file as a document attachment instead.
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* 5. Focused FAQ on Alpha Channels & PNG Exports */}
+            {/* 5 Mapped AEO & GEO Questions (Plain text in prerendered HTML, 40-60 words each) */}
             <div className="pt-8 border-t border-[#E5E7EB] space-y-6">
               <div>
                 <h2 className="text-[20px] sm:text-[22px] font-headline font-bold text-[#111827] mb-1">
                   Transparent PNG &amp; Alpha Channel Questions
                 </h2>
-                <p className="text-[14px] text-[#6B7280]">
-                  Technical answers on PNG file sizes, color profiles, and transparency preservation.
+                <p className="text-[14px] text-[#4B5563]">
+                  Direct, factual answers about creating and verifying transparent PNG files in CutColor.
                 </p>
               </div>
 
               <div className="space-y-4 text-[14px]">
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Why is my exported transparent PNG file larger than the original JPG?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    JPEG uses lossy compression that discards high-frequency detail, whereas PNG uses lossless compression and stores an additional 8-bit alpha channel alongside full-resolution RGB data. This ensures zero compression blocks appear along your cutout edges.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Why does my transparent PNG show a black or white background in my phone gallery?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    Mobile gallery apps render transparent areas against their own UI theme color (white in light mode, black in dark mode). When you place the PNG into Canva, Figma, Keynote, or a webpage, the background will be transparent.
-                  </p>
-                </div>
-
-                <div className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5">
-                  <h3 className="font-semibold text-[#111827] text-[15px]">
-                    Does CutColor downscale the resolution of transparent PNG exports?
-                  </h3>
-                  <p className="text-[#4B5563] leading-relaxed">
-                    No. While the segmentation mask is computed on a normalized 1024×1024 tensor for speed, the resulting alpha mask is scaled back to your photo&apos;s exact original pixel dimensions and applied directly to your untouched original RGB pixels.
-                  </p>
-                </div>
+                {TRANSPARENT_PNG_QUESTIONS.map((item, idx) => (
+                  <div
+                    key={idx}
+                    className="p-5 bg-white rounded-xl border border-[#E5E7EB] space-y-1.5"
+                  >
+                    <h3 className="font-semibold text-[#111827] text-[15px]">
+                      {item.question}
+                    </h3>
+                    <p className="text-[#4B5563] leading-relaxed">{item.answer}</p>
+                  </div>
+                ))}
               </div>
             </div>
 
-            {/* Related Guides & Internal Links */}
+            {/* Deliberate Intent-Based Internal Cross-Linking */}
             <div className="pt-8 border-t border-[#E5E7EB]">
               <h2 className="text-[18px] font-headline font-bold text-[#111827] mb-3">
-                Related Guides &amp; Architecture
+                Next Steps &amp; Related Guides
               </h2>
               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-[13px]">
                 <a
-                  href="/white-background-for-product-photos"
+                  href="/"
+                  onClick={e => {
+                    e.preventDefault();
+                    onNavigateHome();
+                  }}
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">White Background for Products</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">Single-item #FFFFFF product guide</span>
+                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">
+                    Free Online Background Remover Tool
+                  </span>
+                  <span className="text-[12px] text-[#4B5563] mt-1">
+                    Upload an image now and download a 32-bit transparent PNG →
+                  </span>
                 </a>
                 <a
                   href="/change-photo-background-color"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">Change Photo Background Color</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">17 presets &amp; custom HEX codes</span>
+                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">
+                    Change a Photo Background to a Solid Color
+                  </span>
+                  <span className="text-[12px] text-[#4B5563] mt-1">
+                    Replace transparent areas with 17 presets or any custom HEX shade →
+                  </span>
                 </a>
                 <a
-                  href="/how-it-works"
+                  href="/white-background-for-product-photos"
                   className="p-4 rounded-xl border border-[#E5E7EB] hover:border-[#4F46E5] hover:shadow-xs transition-all flex flex-col justify-between group"
                 >
-                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">How CutColor Works</span>
-                  <span className="text-[12px] text-[#6B7280] mt-1">In-browser WebAssembly pipeline</span>
+                  <span className="font-medium text-[#111827] group-hover:text-[#4F46E5]">
+                    Add a Pure White Background to a Product Photo
+                  </span>
+                  <span className="text-[12px] text-[#4B5563] mt-1">
+                    Prepare single-item #FFFFFF product cutouts and check white edges →
+                  </span>
                 </a>
               </div>
             </div>
@@ -332,7 +456,7 @@ export const TransparentPngGuidePage: React.FC<TransparentPngGuidePageProps> = (
                 <h3 className="font-headline font-semibold text-[18px] text-[#111827]">
                   Export a 32-bit transparent PNG now
                 </h3>
-                <p className="text-[13px] text-[#6B7280] mt-0.5">
+                <p className="text-[13px] text-[#4B5563] mt-0.5">
                   Upload any JPG, PNG, or WebP photo up to 10 MB on the homepage tool.
                 </p>
               </div>

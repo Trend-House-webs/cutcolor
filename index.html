@@ -38,12 +38,22 @@
           } catch (e2) {}
         } catch (err) {}
 
-        // Suppress external chrome-extension content script errors from breaking the application
+        // Suppress external chrome-extension content script errors and benign AdSense slot width warnings from breaking the application
+        var isBenignExternalError = function(str) {
+          return (
+            str.indexOf('chrome-extension://') !== -1 ||
+            str.indexOf('requests.js') !== -1 ||
+            str.indexOf('initInterceptor') !== -1 ||
+            str.indexOf('No slot size for availableWidth=0') !== -1 ||
+            str.indexOf('adsbygoogle.push() error') !== -1
+          );
+        };
+
         var filterExtError = function(e) {
           try {
             var s = '' + (e && (e.message || e.filename || ''));
             if (e && e.error && e.error.stack) s += ' ' + e.error.stack;
-            if (s.indexOf('chrome-extension://') !== -1 || s.indexOf('requests.js') !== -1 || s.indexOf('initInterceptor') !== -1) {
+            if (isBenignExternalError(s)) {
               if (typeof e.preventDefault === 'function') e.preventDefault();
               if (typeof e.stopImmediatePropagation === 'function') e.stopImmediatePropagation();
               return true;
@@ -57,7 +67,7 @@
           try {
             var reason = e.reason;
             var s = '' + (reason && (reason.message || reason.stack || reason));
-            if (s.indexOf('chrome-extension://') !== -1 || s.indexOf('requests.js') !== -1 || s.indexOf('initInterceptor') !== -1) {
+            if (isBenignExternalError(s)) {
               e.preventDefault();
               e.stopImmediatePropagation();
               return true;
@@ -68,7 +78,7 @@
         var prevOnError = window.onerror;
         window.onerror = function(msg, src, lineno, colno, err) {
           var s = '' + msg + ' ' + src + ' ' + (err && err.stack ? err.stack : '');
-          if (s.indexOf('chrome-extension://') !== -1 || s.indexOf('requests.js') !== -1 || s.indexOf('initInterceptor') !== -1) {
+          if (isBenignExternalError(s)) {
             return true;
           }
           if (typeof prevOnError === 'function') {
@@ -86,24 +96,24 @@
     <link rel="canonical" href="https://cutcolor.vercel.app/" />
 
     <!-- SEO Meta Tags -->
-    <title>Free Background Remover &amp; Color Changer | CutColor</title>
-    <meta name="description" content="Remove photo backgrounds, download transparent PNGs, or add a solid color. Free in-browser processing, no signup, and no watermark." />
-    <meta name="author" content="CutColor" />
+    <title>Free Background Remover Online | CutColor</title>
+    <meta name="description" content="Remove an image background in your browser. Download a transparent PNG or choose a solid color—free, private, and no watermark." />
+    <meta name="author" content="Abdullah Tunio" />
     <meta name="theme-color" content="#4f46e5" />
 
     <!-- Open Graph Social Share Tags -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="CutColor" />
     <meta property="og:url" content="https://cutcolor.vercel.app/" />
-    <meta property="og:title" content="Free Background Remover &amp; Color Changer | CutColor" />
-    <meta property="og:description" content="Remove photo backgrounds, download transparent PNGs, or add a solid color. Free in-browser processing, no signup, and no watermark." />
+    <meta property="og:title" content="Free Background Remover Online | CutColor" />
+    <meta property="og:description" content="Remove an image background in your browser. Download a transparent PNG or choose a solid color—free, private, and no watermark." />
     <meta property="og:image" content="https://cutcolor.vercel.app/assets/aistudio/ChatGPT_Image_Oct_20__2026__02_43_40_PM_30899a20.png" />
 
     <!-- Twitter / X Cards -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:url" content="https://cutcolor.vercel.app/" />
-    <meta name="twitter:title" content="Free Background Remover &amp; Color Changer | CutColor" />
-    <meta name="twitter:description" content="Remove photo backgrounds, download transparent PNGs, or add a solid color. Free in-browser processing, no signup, and no watermark." />
+    <meta name="twitter:title" content="Free Background Remover Online | CutColor" />
+    <meta name="twitter:description" content="Remove an image background in your browser. Download a transparent PNG or choose a solid color—free, private, and no watermark." />
     <meta name="twitter:image" content="https://cutcolor.vercel.app/assets/aistudio/ChatGPT_Image_Oct_20__2026__02_43_40_PM_30899a20.png" />
 
     <!-- Schema.org Structured Data (JSON-LD) -->
@@ -116,7 +126,7 @@
             "@id": "https://cutcolor.vercel.app/#website",
             "url": "https://cutcolor.vercel.app/",
             "name": "CutColor",
-            "description": "Free browser-based AI background remover and solid background color changer. Client-side image processing via WebAssembly with zero watermarks.",
+            "description": "Free browser-based background remover and solid background color changer. Client-side image processing via WebAssembly with zero watermarks.",
             "sameAs": [
               "https://github.com/Trend-House-webs/cutcolor"
             ]
@@ -130,7 +140,18 @@
             "applicationCategory": "MultimediaApplication",
             "operatingSystem": "All",
             "browserRequirements": "Requires WebAssembly and HTML5 Canvas support",
-            "description": "Remove image backgrounds in your browser, choose a solid background color from 17 presets or custom HEX values, and download full-resolution transparent PNG or colored JPG images with CutColor.",
+            "description": "Remove an image background in your browser. Download a transparent PNG or choose a solid color—free, private, and no watermark.",
+            "datePublished": "2026-10-20",
+            "dateModified": "2026-12-04",
+            "author": {
+              "@type": "Person",
+              "name": "Abdullah Tunio",
+              "jobTitle": "Web Designer & Developer",
+              "url": "https://www.linkedin.com/in/abdullah-tunio-dev",
+              "sameAs": [
+                "https://www.linkedin.com/in/abdullah-tunio-dev"
+              ]
+            },
             "sameAs": [
               "https://github.com/Trend-House-webs/cutcolor"
             ],
@@ -140,7 +161,7 @@
               "priceCurrency": "USD"
             },
             "featureList": [
-              "Automatic AI background removal in browser via WebAssembly",
+              "Automatic background removal in browser via WebAssembly",
               "Lossless 32-bit transparent PNG download",
               "Solid background color selection with 17 curated presets",
               "Custom HEX color picker with real-time canvas preview",

@@ -1,29 +1,27 @@
-# CutColor — Free In-Browser AI Image Background Remover & Solid Background Color Changer
+# CutColor — Free Online Background Remover & Solid Color Changer
 
-> CutColor is a free, browser-based image background removal and solid-color background replacement web application hosted at https://cutcolor.vercel.app/ (GitHub repository: https://github.com/Trend-House-webs/cutcolor). It runs client-side neural segmentation in browser memory via WebAssembly (`isnet_fp16` ONNX model) and HTML5 2D Canvas, allowing users to export full-resolution 32-bit transparent PNGs or 24-bit solid-color JPGs without account registration or watermarks.
+> CutColor is a free, browser-based image background removal and solid-color background replacement web application hosted at https://cutcolor.vercel.app/ (GitHub repository: https://github.com/Trend-House-webs/cutcolor). Built and reviewed by Abdullah Tunio (Web Designer & Developer, https://www.linkedin.com/in/abdullah-tunio-dev; companion project: Tooleora at https://www.tooleora.online/). CutColor processes the image in your browser and does not send it to an image-processing server. The browser still downloads website assets and the model files needed for the tool.
 
 ## Key Capabilities & Technical Specifications
-- **Primary Function:** Automatic foreground subject segmentation, transparent PNG generation, and solid-color background replacement.
+- **Primary Function:** Automatic foreground subject segmentation, 32-bit transparent PNG generation, and solid-color background replacement.
 - **Supported Input Formats:** JPG, JPEG, PNG, and WebP images up to 10 MB per file.
-- **Output Formats:** Full original pixel resolution 32-bit RGBA PNG (preserving alpha transparency) or 24-bit RGB JPG (composited over a chosen solid background color).
+- **Output Formats:** Full original pixel resolution 32-bit RGBA PNG (preserving alpha transparency) or 24-bit RGB JPG (92% quality, composited over a chosen solid background color).
 - **Color Options:** Transparent checkerboard mode, 17 curated solid color presets (White `#FFFFFF`, Black `#000000`, Light Gray `#F3F4F6`, Gray `#808080`, Dark Gray `#374151`, Red `#EF4444`, Blue `#2563EB`, Light Blue `#87CEEB`, Navy `#1E3A8A`, Green `#22C55E`, Yellow `#FACC15`, Orange `#F97316`, Pink `#EC4899`, Purple `#8B5CF6`, Beige `#F5F5DC`, Brown `#8B5E3C`), and a custom HEX color picker (`#RRGGBB`).
-- **Execution Architecture:** Client-side execution in the user's browser via `@imgly/background-removal` and ONNX Runtime WebAssembly. User images are processed in volatile browser RAM (`Blob` / `HTMLCanvasElement`) and are not uploaded to a remote image-processing server. On first use, the browser downloads and caches static neural model weights (~20–40 MB) from a public CDN.
+- **Execution Architecture & Open-Source License:** Powered by `@imgly/background-removal` (`v1.7.0`, licensed under GNU Affero General Public License v3.0 / AGPL-3.0) and ONNX Runtime WebAssembly (`isnet_fp16` primary segmentation model on a 1024×1024 inference grid with `isnet_quint8` fallback). On first run, the browser downloads roughly 20–40 MB of on-device model assets, which are cached locally for faster repeat runs.
 - **Advertising & Privacy:** Public pages load Google AdSense (`pagead2.googlesyndication.com`), which may use cookies or web beacons to serve and measure advertisements depending on user region and consent settings.
 - **Pricing & Access:** 100% free, no account or sign-up required, zero watermarks.
 
-## Honest Scope & Known Limitations
-- **Single-Image Editor:** CutColor processes one image at a time; batch or bulk multi-image processing is not supported.
-- **Solid Colors Only:** CutColor does not generate synthetic AI background scenes, does not create artificial 3D drop shadows, and does not replace backgrounds with custom uploaded backdrop photos.
-- **No Automatic Compliance Cropping:** CutColor preserves original image dimensions and does not automatically crop, resize, or certify compliance with third-party marketplace or official passport/visa specifications.
-- **Challenging Edge Cases:** Fine stray hair, semi-transparent glass or mesh, and low-contrast boundaries where subject color closely matches the original background may exhibit slight edge softness.
+## Honest Scope & Cutout Evaluation Test Method
+- **Clean Pass Categories:** High-contrast studio products (headphones, footwear, electronics, packaged goods) and portraits with clear subject-to-background separation.
+- **Known Limitations:** Single-image editor only (no batch processing); solid colors and transparent PNGs only (no custom background images, gradients, or AI-generated scenes); no automatic cropping, resizing, synthetic shadows, or official marketplace/passport compliance certification; white-on-white items, fine stray hair, and semi-transparent glass or mesh can exhibit edge bleed or retain background color casts.
 
-## Canonical Pages & Documentation
-- [Homepage & Background Remover Tool](https://cutcolor.vercel.app/): Main interactive upload dropzone, sample photos, before-and-after edge-case comparisons, and FAQ.
-- [How CutColor Works](https://cutcolor.vercel.app/how-it-works): 4-stage technical browser pipeline (Blob decoding, 1024×1024 ONNX WebAssembly inference, full-resolution alpha mask mapping, and HTML5 2D Canvas compositing).
-- [How to Make an Image Background Transparent](https://cutcolor.vercel.app/how-to-make-a-background-transparent): Guide on 32-bit RGBA alpha channels, post-export transparency verification, and why JPG flattens transparency to solid white.
-- [Make Product Photo Backgrounds White Online](https://cutcolor.vercel.app/white-background-for-product-photos): Guide for placing single product photos on a pure `#FFFFFF` background, lighting tips to prevent white-on-white bleed, and honest tool scope.
-- [Change a Photo Background Color Online](https://cutcolor.vercel.app/change-photo-background-color): Guide to using the 17 solid color presets, custom HEX code entry (`#RRGGBB`), and color-contrast selection rules.
-- [About CutColor](https://cutcolor.vercel.app/about): Overview of the client-side WebAssembly and HTML5 Canvas architecture and open-source repository (`https://github.com/Trend-House-webs/cutcolor`).
+## Canonical Pages & Documentation (9 Public URLs)
+- [Free Background Remover Online](https://cutcolor.vercel.app/): Main interactive upload dropzone, sample photos, before-and-after edge-case comparisons, and 6 core AEO questions.
+- [How CutColor Works](https://cutcolor.vercel.app/how-it-works): 4-stage technical browser pipeline, first-run model download (~20–40 MB) & caching, and cutout evaluation test method.
+- [How to Make a Photo Background Transparent](https://cutcolor.vercel.app/how-to-make-a-background-transparent): Why transparent images need 32-bit RGBA PNG, how to check the alpha channel, common edge problems, and 5 transparent PNG Q&As.
+- [Add a Pure White Background to a Product Photo](https://cutcolor.vercel.app/white-background-for-product-photos): Four steps to a `#FFFFFF` white product background, checking white edges before export, what CutColor does not crop or certify, and 4 product white-background Q&As.
+- [Change a Photo Background to a Solid Color](https://cutcolor.vercel.app/change-photo-background-color): Choosing from 17 presets or entering a custom `#RRGGBB` HEX color, previewing hair and object edges, exporting as PNG or JPG, and 5 color-changer Q&As.
+- [About CutColor](https://cutcolor.vercel.app/about): Creator profile (Abdullah Tunio, LinkedIn: https://www.linkedin.com/in/abdullah-tunio-dev, companion utility platform Tooleora: https://www.tooleora.online/), open-source AGPL-3.0 library details, and test methodology.
 - [Contact & Feedback](https://cutcolor.vercel.app/contact): Feedback form and GitHub issue tracker (`https://github.com/Trend-House-webs/cutcolor/issues`) for bug reports, edge-case feedback, and feature suggestions.
 - [Privacy Policy](https://cutcolor.vercel.app/privacy): Details on in-memory client-side image processing, static CDN model downloads, and Google AdSense cookie disclosures.
 - [Terms of Use](https://cutcolor.vercel.app/terms): Permitted personal and commercial usage, user content ownership, and AGPLv3 open-source attribution.

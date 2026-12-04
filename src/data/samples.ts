@@ -80,39 +80,35 @@ export const COLOR_PRESETS: ColorPreset[] = [
 
 export const FAQ_ITEMS = [
   {
-    question: 'Is CutColor really a free background remover with no watermark?',
+    question: 'How can I remove a background from a photo online?',
     answer:
-      'Yes. You can cut out images, make transparent PNGs, and change background colors online for free without creating an account or getting watermarks on downloads.',
+      'Upload a JPG, PNG, or WebP photo up to 10 MB into the CutColor dropzone above. The in-browser segmentation model automatically isolates the foreground subject from the backdrop in a few seconds, letting you download a transparent PNG or apply a solid background color right in your browser tab.',
   },
   {
-    question: 'How do I change a photo background color to white online?',
+    question: 'How do I remove an image background for free?',
     answer:
-      'Upload your photo, wait for the automatic cutout, select pure white (#FFFFFF) from the background options, and download the updated image as a solid-color JPG or PNG.',
+      'Drop your image into CutColor to remove the background at no cost. All processing happens locally on your device using WebAssembly, which means there are no credit limits, paid subscriptions, or required account signups to export full-resolution transparent PNG or solid-color JPG files.',
   },
   {
-    question: 'Are my images uploaded to a remote server?',
+    question: 'Can I remove a photo background without Photoshop?',
     answer:
-      'No. CutColor processes your image locally in your browser memory using WebAssembly (ONNX Runtime Web) and HTML5 2D Canvas. Your personal photos are never uploaded to or stored on a remote server.',
+      'Yes. CutColor runs automatic subject segmentation directly in modern desktop and mobile web browsers without installing Photoshop or desktop software. It handles the initial cutout and solid color fill automatically, though complex images with fine flyaway hair or low-contrast edges may still benefit from manual desktop retouching.',
   },
   {
-    question: 'Can I use CutColor for e-commerce product shots and passport photo backgrounds?',
+    question: 'Does CutColor upload my photo to a server?',
     answer:
-      'Yes, you can quickly apply a solid white (#FFFFFF), light blue, neutral gray, or custom color background for product visuals, profile pictures (DPs), and ID drafts. Note that CutColor does not automatically crop or certify official marketplace or government passport dimensions.',
+      'No. CutColor processes the image in your browser and does not send it to an image-processing server. The browser still downloads website assets and the model files needed for the tool. Your source photo and exported cutout remain in local browser memory during your session.',
   },
   {
-    question: 'What image formats does CutColor support?',
+    question: 'Which image format keeps a transparent background?',
     answer:
-      'You can upload standard JPG, PNG, and WebP files (up to 10 MB) and download clean 32-bit transparent PNGs or solid-color background PNG and 24-bit JPG images at full original resolution.',
+      'Only the 32-bit PNG format preserves a transparent alpha channel in CutColor exports. If you download your cutout as a JPG, the transparent area is automatically filled with solid white (#FFFFFF) or your selected swatch because the JPEG specification only supports 24-bit opaque RGB pixels.',
   },
   {
-    question: 'Can I select a custom HEX background color?',
+    question: 'Can I download a background cutout without a watermark?',
     answer:
-      'Yes. In addition to 17 curated solid color presets (including White, Black, Light Gray, Navy, Blue, Green, Yellow, and Beige), you can enter any custom 6-digit HEX code (#RRGGBB) or use the native color picker.',
-  },
-  {
-    question: 'Does CutColor generate AI background scenes or support batch editing?',
-    answer:
-      'No. CutColor is built specifically for single-image background removal, transparent PNG cutouts, and solid-color background replacement. It does not generate synthetic AI background scenes and does not support bulk/batch multi-image uploads.',
+      'Yes. Every image you export from CutColor—whether as a 32-bit transparent PNG or a 24-bit solid-color JPG—downloads at your original source pixel dimensions with zero watermarks, branding overlays, or artificial resolution caps, and without requiring an email login.',
   },
 ];
+
 

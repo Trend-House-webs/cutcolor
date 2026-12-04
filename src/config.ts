@@ -46,8 +46,9 @@ export const CONFIG = {
 /**
  * Single source of truth for per-route publication and last-modification dates.
  * Shared between scripts/prerender.ts (Article JSON-LD) and sitemap.xml generation.
- * Only routes modified on 2026-12-03 carry dateModified: '2026-12-03'.
  */
+import { EDITORIAL_ROUTES } from './config/editorial';
+
 export interface RouteDateMeta {
   datePublished: string;
   dateModified: string;
@@ -55,60 +56,16 @@ export interface RouteDateMeta {
   priority: string;
 }
 
-export const ROUTE_DATES: Record<string, RouteDateMeta> = {
-  '/': {
-    datePublished: '2026-10-20',
-    dateModified: '2026-12-03',
-    changefreq: 'weekly',
-    priority: '1.0',
-  },
-  '/how-it-works': {
-    datePublished: '2026-11-15',
-    dateModified: '2026-12-02',
-    changefreq: 'monthly',
-    priority: '0.9',
-  },
-  '/how-to-make-a-background-transparent': {
-    datePublished: '2026-11-15',
-    dateModified: '2026-12-03',
-    changefreq: 'monthly',
-    priority: '0.8',
-  },
-  '/white-background-for-product-photos': {
-    datePublished: '2026-11-15',
-    dateModified: '2026-12-03',
-    changefreq: 'monthly',
-    priority: '0.8',
-  },
-  '/change-photo-background-color': {
-    datePublished: '2026-11-15',
-    dateModified: '2026-12-03',
-    changefreq: 'monthly',
-    priority: '0.8',
-  },
-  '/about': {
-    datePublished: '2026-10-20',
-    dateModified: '2026-12-02',
-    changefreq: 'monthly',
-    priority: '0.7',
-  },
-  '/contact': {
-    datePublished: '2026-12-02',
-    dateModified: '2026-12-03',
-    changefreq: 'monthly',
-    priority: '0.7',
-  },
-  '/privacy': {
-    datePublished: '2026-10-20',
-    dateModified: '2026-12-02',
-    changefreq: 'monthly',
-    priority: '0.5',
-  },
-  '/terms': {
-    datePublished: '2026-10-20',
-    dateModified: '2026-12-02',
-    changefreq: 'monthly',
-    priority: '0.5',
-  },
-};
+export const ROUTE_DATES: Record<string, RouteDateMeta> = Object.fromEntries(
+  Object.entries(EDITORIAL_ROUTES).map(([routePath, meta]) => [
+    routePath,
+    {
+      datePublished: meta.datePublished,
+      dateModified: meta.dateModified,
+      changefreq: meta.changefreq,
+      priority: meta.priority,
+    },
+  ])
+);
+
 

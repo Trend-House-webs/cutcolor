@@ -15,9 +15,23 @@ import type { LegalDocType } from './components/LegalPages';
 import { ShowcaseSection } from './components/ShowcaseSection';
 import { UseCasesSection, UseCaseType } from './components/UseCasesSection';
 import { DEFAULT_EDITOR_IMAGE, NEUTRAL_ID_SAMPLE, SAMPLE_IMAGES } from './data/samples';
+import { EDITORIAL_ROUTES } from './config/editorial';
 import { ImageData, ViewState } from './types';
 import type { ProgressCallbackData } from './utils/imageProcessing';
 import { validateUploadFile } from './utils/fileValidation';
+
+const VIEW_TO_ROUTE_PATH: Partial<Record<ViewState, string>> = {
+  home: '/',
+  editor: '/',
+  'how-it-works': '/how-it-works',
+  'transparent-png-guide': '/how-to-make-a-background-transparent',
+  'white-background-guide': '/white-background-for-product-photos',
+  'change-color-guide': '/change-photo-background-color',
+  about: '/about',
+  contact: '/contact',
+  privacy: '/privacy',
+  terms: '/terms',
+};
 
 // Lazy-loaded modals and route components to eliminate unused JS on initial page load
 const LazyProcessingModal = React.lazy(() =>
@@ -161,6 +175,19 @@ export default function App({ initialView }: AppProps = {}) {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
   const customBlobUrlsRef = useRef<string[]>([]);
   const uploadOpIdRef = useRef<number>(0);
+
+  // Sync runtime head <title> and <meta name="description"> with EDITORIAL_ROUTES
+  React.useEffect(() => {
+    const routePath = VIEW_TO_ROUTE_PATH[currentView];
+    const meta = routePath ? EDITORIAL_ROUTES[routePath] : undefined;
+    if (meta && typeof document !== 'undefined') {
+      document.title = meta.title;
+      const descEl = document.querySelector('meta[name="description"]');
+      if (descEl) {
+        descEl.setAttribute('content', meta.description);
+      }
+    }
+  }, [currentView]);
 
   // Sync view state with browser Back/Forward navigation
   React.useEffect(() => {

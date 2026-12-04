@@ -65,33 +65,40 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       id="hero"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 relative z-10">
-        {/* Copy Anchor — Locked min-height to prevent font-swap vertical shift */}
+        {/* Copy Anchor — Locked min-height to prevent vertical shift */}
         <div className="text-center max-w-3xl mx-auto mb-8 md:mb-10 min-h-[152px] sm:min-h-[168px]">
           <p className="text-[12px] font-mono text-[#4B5563] font-medium tracking-wide mb-3">
             Browser-Based Background Remover · Local In-Memory Processing · No Upload Queue
           </p>
 
           <h1 className="text-[32px] sm:text-[44px] md:text-[50px] font-headline font-extrabold text-[#111827] tracking-tight leading-[1.15] mb-4 text-balance">
-            Free Background Remover &amp; Instant{' '}
-            <span className="text-[#4F46E5]">Color Changer</span>
+            Free Online Background Remover &amp;{' '}
+            <span className="text-[#4F46E5]">Solid Color Changer</span>
           </h1>
 
           <p className="text-[15px] sm:text-[17px] text-[#4B5563] max-w-2xl mx-auto leading-relaxed">
-            Cut out your image subject cleanly, download a{' '}
+            Remove an image background directly in your browser using client-side WebAssembly—no server photo uploads, no signup, and no watermark. Download a 32-bit{' '}
             <a
               href="/how-to-make-a-background-transparent"
               className="text-[#4F46E5] hover:underline font-medium"
             >
               transparent PNG
             </a>
+            , apply a{' '}
+            <a
+              href="/white-background-for-product-photos"
+              className="text-[#4F46E5] hover:underline font-medium"
+            >
+              white background for product photos
+            </a>
             , or{' '}
             <a
               href="/change-photo-background-color"
               className="text-[#4F46E5] hover:underline font-medium"
             >
-              change a photo background color online
+              change a photo background color
             </a>{' '}
-            to pure white or any custom HEX shade in seconds—directly in your browser with no signup and no watermark.
+            to any custom HEX shade (<a href="/how-it-works" className="text-[#4F46E5] hover:underline font-medium">see how it works</a>).
           </p>
         </div>
 

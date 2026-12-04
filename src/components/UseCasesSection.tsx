@@ -157,10 +157,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  Make a Photo Background Transparent
+                  How to Make a Photo Background Transparent
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  How 32-bit RGBA alpha channels work, why JPG flattens transparency to white, and how to check your downloaded PNG file.
+                  Why transparent images need 32-bit RGBA PNG, how to check the alpha channel, and how to avoid common edge problems.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
@@ -174,10 +174,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  Add a White Background to Product Photos
+                  Add a Pure White Background to a Product Photo
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  Remove a product photo background, choose pure white (#FFFFFF), review the edges, and export your image cleanly.
+                  Four steps to a #FFFFFF white product background, checking white edges before export, and what CutColor does not crop or certify.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
@@ -191,10 +191,10 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
             >
               <div>
                 <h3 className="font-headline font-semibold text-[16px] text-[#111827] group-hover:text-[#4F46E5] transition-colors mb-1.5">
-                  Change Photo Background Color Online
+                  Change a Photo Background to a Solid Color
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  Remove a photo background, choose from 17 solid colors or a custom HEX value, preview the edges, and export as PNG or JPG.
+                  Choose from 17 solid color presets or enter a custom HEX color, preview hair and object edges, and export as PNG or JPG.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">
@@ -211,7 +211,7 @@ export const UseCasesSection: React.FC<UseCasesSectionProps> = ({
                   How CutColor Works in Your Browser
                 </h3>
                 <p className="text-[13px] text-[#6B7280] leading-relaxed">
-                  Inside the client-side WebAssembly segmentation pipeline, full-resolution RGB preservation, and local memory privacy.
+                  Inside the client-side WebAssembly segmentation pipeline, first-run model caching, and our cutout evaluation test method.
                 </p>
               </div>
               <span className="mt-4 text-[13px] font-semibold text-[#4F46E5] inline-flex items-center gap-1">

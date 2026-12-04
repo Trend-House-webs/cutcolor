@@ -59,24 +59,31 @@ export const HowItWorksSection: React.FC = () => {
   return (
     <section className="py-16 md:py-24 bg-white border-b border-[#E5E7EB]" id="how-it-works">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-20">
-        {/* Section 1: H2 How to Cut Out an Image and Change Background Color (Ordered <ol> list) */}
+        {/* Section 1: H2 How to Remove a Photo Background (Ordered <ol> list) */}
         <div>
           <div className="max-w-3xl mb-10">
             <p className="text-[12px] font-semibold text-[#4F46E5] tracking-wide mb-1.5">
               4-Step Workflow
             </p>
             <h2 className="text-[26px] sm:text-[34px] font-headline font-bold text-[#111827] tracking-tight text-balance">
-              How to Cut Out an Image and Change Background Color
+              How to Remove a Photo Background
             </h2>
             <p className="text-[15px] text-[#4B5563] mt-2 leading-relaxed">
-              Remove a photo background and{' '}
+              Isolate your subject in browser memory,{' '}
+              <a
+                href="/how-to-make-a-background-transparent"
+                className="text-[#4F46E5] hover:underline font-medium"
+              >
+                make a photo background transparent
+              </a>
+              , or{' '}
               <a
                 href="/change-photo-background-color"
                 className="text-[#4F46E5] hover:underline font-medium"
               >
-                change a photo background color online
+                change a photo background to a solid color
               </a>{' '}
-              for free in four straightforward steps—no desktop editor or account signup required.
+              in four steps—no desktop software or account required.
             </p>
           </div>
 
@@ -107,24 +114,38 @@ export const HowItWorksSection: React.FC = () => {
           </ol>
         </div>
 
-        {/* Section 2: H2 Why Use CutColor for Background Removal & Color Swaps? */}
+        {/* Section 2: H2 Download a Transparent PNG or Choose a Solid Color */}
         <div className="pt-12 border-t border-[#E5E7EB]">
           <div className="max-w-3xl mb-10">
             <p className="text-[12px] font-semibold text-[#4F46E5] tracking-wide mb-1.5">
               Core Capabilities
             </p>
             <h2 className="text-[26px] sm:text-[34px] font-headline font-bold text-[#111827] tracking-tight text-balance">
-              Why Use CutColor for Background Removal &amp; Color Swaps?
+              Download a Transparent PNG or Choose a Solid Color
             </h2>
             <p className="text-[15px] text-[#4B5563] mt-2 leading-relaxed">
-              An online image cutout tool without watermarks engineered for fast{' '}
+              Export 32-bit RGBA{' '}
               <a
                 href="/how-to-make-a-background-transparent"
                 className="text-[#4F46E5] hover:underline font-medium"
               >
                 transparent PNG downloads
-              </a>{' '}
-              and instant solid background color changes.
+              </a>
+              ,{' '}
+              <a
+                href="/white-background-for-product-photos"
+                className="text-[#4F46E5] hover:underline font-medium"
+              >
+                add a pure white background to product photos
+              </a>
+              , or test 17 solid presets and custom HEX colors with{' '}
+              <a
+                href="/how-it-works"
+                className="text-[#4F46E5] hover:underline font-medium"
+              >
+                in-browser WebAssembly processing
+              </a>
+              .
             </p>
           </div>
 
